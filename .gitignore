@@ -371,3 +371,7 @@ healthchecksdb
 /SunnyUI.Demo/Bin/System.Runtime.CompilerServices.Unsafe.xml
 /SunnyUI.Demo/Bin/.gitee
 /desktop.ini
+
+# AI 工具生成的技能目录，不入库
+/.claude/skills/
+/.agents/skills/
