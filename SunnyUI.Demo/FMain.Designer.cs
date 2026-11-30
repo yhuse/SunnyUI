@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FMain));
-            this.uiContextMenuStrip1 = new Sunny.UI.UIContextMenuStrip();
+            this.uiContextMenuStrip1 = new Sunny.UI.UIContextMenuStrip(this.components);
             this.NHome = new System.Windows.Forms.ToolStripMenuItem();
             this.NAbout = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();

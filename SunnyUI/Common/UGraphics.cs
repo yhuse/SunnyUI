@@ -19,10 +19,10 @@
  * 2021-08-20: V3.0.6 整理了一些GDI绘图的常用方法扩展
  * 2023-03-28: V3.3.4 重构了一遍绘图方法
  * 2026-05-14: V3.9.6 缓存了常用的Pen和Brush对象，避免重复创建
+ * 2026-11-30: V3.9.9 缓存改为线程级，修复等待窗等多线程绘制时的GDI+对象冲突
 ******************************************************************************/
 
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -35,17 +35,33 @@ namespace Sunny.UI
     /// </summary>
     public static class GraphicsEx
     {
-        private static readonly ConcurrentDictionary<Color, Pen> Pens = new();
-        private static readonly ConcurrentDictionary<Color, Brush> Brushes = new();
+        // GDI+ 的 Pen/Brush 不是线程安全的，缓存必须线程私有。等待窗等窗体在独立线程上绘制，
+        // 进程级缓存会让两个线程同时使用同一个 GDI+ 对象，抛出“对象当前正在其他地方使用”。
+        [ThreadStatic] private static Dictionary<Color, Pen> _pens;
+        [ThreadStatic] private static Dictionary<Color, Brush> _brushes;
 
         public static Pen GetPen(Color color)
         {
-            return Pens.GetOrAdd(color, c => new Pen(c));
+            Dictionary<Color, Pen> pens = _pens ??= new Dictionary<Color, Pen>();
+            if (!pens.TryGetValue(color, out Pen pen))
+            {
+                pen = new Pen(color);
+                pens[color] = pen;
+            }
+
+            return pen;
         }
 
         public static Brush GetBrush(Color color)
         {
-            return Brushes.GetOrAdd(color, c => new SolidBrush(c));
+            Dictionary<Color, Brush> brushes = _brushes ??= new Dictionary<Color, Brush>();
+            if (!brushes.TryGetValue(color, out Brush brush))
+            {
+                brush = new SolidBrush(color);
+                brushes[color] = brush;
+            }
+
+            return brush;
         }
 
         public static string TruncateText(Graphics graphics, string text, Font font, float maxWidth)
@@ -1845,7 +1861,7 @@ namespace Sunny.UI
         /// <param name="penWidth">笔宽</param>
         public static void DrawArrow(this Graphics g, Color color, PointF center, float arrowSize, float arrowDir)
         {
-            using Pen pen = GetPen(color);
+            Pen pen = GetPen(color);
             PointF pfStart = new PointF(Convert.ToSingle(center.X + arrowSize * Math.Sin(arrowDir.Rad()) / 2),
                 Convert.ToSingle(center.Y - arrowSize * Math.Cos(arrowDir.Rad()) / 2));
             PointF pfEnd = new PointF(Convert.ToSingle(center.X - arrowSize * Math.Sin(arrowDir.Rad()) / 2),
