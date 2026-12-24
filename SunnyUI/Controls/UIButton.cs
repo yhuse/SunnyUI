@@ -378,7 +378,7 @@ namespace Sunny.UI
 
             if (Enabled && ShowTips && !string.IsNullOrEmpty(TipsText))
             {
-                e.Graphics.SetHighQuality();
+                e.Graphics.Smooth();
                 using var TempFont = TipsFont.DPIScaleFont(TipsFont.Size);
                 Size sf = TextRenderer.MeasureText(TipsText, TempFont);
                 int sfMax = Math.Max(sf.Width, sf.Height);
@@ -388,7 +388,7 @@ namespace Sunny.UI
                 using var brush = new SolidBrush(TipsColor);
                 e.Graphics.FillEllipse(brush, x - 1, y, sfMax, sfMax);
                 e.Graphics.DrawString(TipsText, TempFont, TipsForeColor, new Rectangle(x, y, sfMax, sfMax), ContentAlignment.MiddleCenter);
-                e.Graphics.SetDefaultQuality();
+                e.Graphics.Default();
             }
 
             if (Focused && ShowFocusLine)

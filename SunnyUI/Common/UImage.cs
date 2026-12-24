@@ -166,7 +166,7 @@ namespace Sunny.UI
             //截图画板
             Bitmap result = new Bitmap(size, size);
             using Graphics g = System.Drawing.Graphics.FromImage(result);
-            g.SetHighQuality();
+            g.Smooth();
 
             if (shape == UIShape.Circle)
             {
@@ -200,7 +200,7 @@ namespace Sunny.UI
             //截图画板
             Bitmap result = new Bitmap(image.Width, image.Height);
             Graphics g = System.Drawing.Graphics.FromImage(result);
-            g.SetHighQuality();
+            g.Smooth();
             //设置画板的截图路径
             g.SetClip(path);
             //对图片进行截图
@@ -646,7 +646,7 @@ namespace Sunny.UI
             var newRect = new Rectangle(rect.X + x, rect.Y + y, rect.Width - w, rect.Height - h);
             using var strokePen = new Pen(strokeColor, strokeThickness);
             using var brush = new SolidBrush(bodyColor);
-            g.SetDefaultQuality();
+            g.Default();
             g.FillRectangle(brush, newRect);
             g.DrawRectangle(strokePen, newRect);
         }
@@ -668,7 +668,7 @@ namespace Sunny.UI
             var newRect = new Rectangle(rect.X + x, rect.Y + y, rect.Width - w, rect.Height - h);
             using var strokePen = new Pen(strokeColor, strokeThickness);
             using var brush = new SolidBrush(bodyColor);
-            g.SetHighQuality();
+            g.Smooth();
             g.FillEllipse(brush, newRect);
             g.DrawEllipse(strokePen, newRect);
         }

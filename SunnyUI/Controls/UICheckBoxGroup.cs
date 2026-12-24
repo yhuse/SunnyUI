@@ -217,7 +217,7 @@ namespace Sunny.UI
 
             if (activeIndex >= 0 && CheckBoxRects.TryGetValue(activeIndex, out Rectangle boxRect))
             {
-                e.Graphics.SetDefaultQuality();
+                e.Graphics.Default();
                 e.Graphics.FillRectangle(brush.SetColor(hoverColor), boxRect);
             }
 
@@ -238,7 +238,7 @@ namespace Sunny.UI
                 left = rect.Left + 6;
                 Color color = Enabled ? checkBoxColor : foreDisableColor;
 
-                e.Graphics.SetHighQuality();
+                e.Graphics.Smooth();
                 if (this[i])
                 {
                     e.Graphics.FillRoundRectangle(brush.SetColor(color), new Rectangle((int)left, (int)top, ImageSize, ImageSize), 1);
@@ -255,7 +255,7 @@ namespace Sunny.UI
                 {
                     pen.SetColor(color);
                     e.Graphics.DrawRoundRectangle(pen, new Rectangle((int)left + 1, (int)top + 1, ImageSize - 2, ImageSize - 2), 1);
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     e.Graphics.DrawRectangle(pen, new Rectangle((int)left + 2, (int)top + 2, ImageSize - 4, ImageSize - 4));
                 }
 

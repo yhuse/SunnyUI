@@ -164,7 +164,7 @@ namespace Sunny.UI
                 TextFormatFlags.WordBreak | TextFormatFlags.TextBoxControl);
 
             using var brush = new SolidBrush(Color);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             e.Graphics.FillRectangle(brush, new RectangleF(0, Height - 76, Width, 76));
             e.Graphics.DrawFontImage(Symbol, 72, SymbolColor, new RectangleF(28, 62, 64, 64));
         }

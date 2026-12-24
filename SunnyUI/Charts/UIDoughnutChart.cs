@@ -176,7 +176,7 @@ namespace Sunny.UI
                 if (all.IsZero())
                 {
                     Angle angle = Angles[pieIndex][0];
-                    g.SetHighQuality();
+                    g.Smooth();
                     pen.SetColor(rectColor);
                     g.DrawEllipse(pen, new RectangleF(angle.Center.X - angle.Inner, angle.Center.Y - angle.Inner, angle.Inner * 2, angle.Inner * 2));
                     g.DrawEllipse(pen, new RectangleF(angle.Center.X - angle.Outer, angle.Center.Y - angle.Outer, angle.Outer * 2, angle.Outer * 2));
@@ -191,7 +191,7 @@ namespace Sunny.UI
                         if (data.StyleCustomMode) color = data.Color;
 
                         brush.SetColor(color);
-                        g.SetHighQuality();
+                        g.Smooth();
                         if (ActiveAzIndex == azIndex)
                             g.FillFan(brush, angle.Center, angle.Inner, angle.Outer + 5, angle.Start - 90, angle.Sweep);
                         else
@@ -210,7 +210,7 @@ namespace Sunny.UI
                 }
             }
 
-            g.SetDefaultQuality();
+            g.Default();
         }
 
         private readonly ConcurrentDictionary<int, ConcurrentDictionary<int, Angle>> Angles = new ConcurrentDictionary<int, ConcurrentDictionary<int, Angle>>();

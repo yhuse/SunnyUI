@@ -169,7 +169,7 @@ namespace Sunny.UI
             else
                 cColor = blinkState ? OnCenterColor : offCenterColor;
 
-            g.SetHighQuality();
+            g.Smooth();
             if (Shape == UIShape.Circle)
             {
                 if (Radius != ShowSize) Radius = ShowSize;
@@ -203,7 +203,7 @@ namespace Sunny.UI
             if (Shape == UIShape.Square)
             {
                 if (Radius != 0) Radius = 0;
-                g.SetHighQuality();
+                g.Smooth();
                 g.FillRoundRectangle(brush.SetColor(color), 2, 2, ShowSize - 4, ShowSize - 4, 5);
 
                 if (ShowCenterColor)
@@ -220,7 +220,7 @@ namespace Sunny.UI
                     gradientBrush.CenterPoint = new PointF(ShowSize / 2.0f, ShowSize / 2.0f);
                     gradientBrush.CenterColor = cColor;
                     gradientBrush.SurroundColors = surroundColor;
-                    g.SetHighQuality();
+                    g.Smooth();
                     g.FillPath(gradientBrush, CirclePath);
                 }
             }

@@ -262,7 +262,7 @@ namespace Sunny.UI
             Color color = Active ? ActiveColor : InActiveColor;
             if (!Enabled) color = rectDisableColor;
 
-            g.SetHighQuality();
+            g.Smooth();
             if (SwitchShape == UISwitchShape.Round)
             {
                 Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);

@@ -297,7 +297,7 @@ namespace Sunny.UI
             if (IsCircle)
             {
                 int size = Math.Min(Width, Height) - 2 - CircleRectWidth;
-                g.SetHighQuality();
+                g.Smooth();
                 brush.SetColor(GetFillColor());
                 g.FillEllipse(brush, (Width - size) / 2.0f - 1, (Height - size) / 2.0f - 1, size, size);
             }
@@ -328,9 +328,9 @@ namespace Sunny.UI
             {
                 int size = Math.Min(Width, Height) - 2 - CircleRectWidth;
                 using var pn = new Pen(GetRectColor(), CircleRectWidth);
-                g.SetHighQuality();
+                g.Smooth();
                 g.DrawEllipse(pn, (Width - size) / 2.0f - 1, (Height - size) / 2.0f - 1, size, size);
-                g.SetDefaultQuality();
+                g.Default();
             }
             else
             {

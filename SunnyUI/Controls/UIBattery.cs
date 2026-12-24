@@ -210,7 +210,7 @@ namespace Sunny.UI
         /// <inheritdoc/>
         protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
-            g.SetHighQuality();
+            g.Smooth();
             brush.SetColor(fillColor);
             g.FillPath(brush, path);
         }

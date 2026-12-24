@@ -68,7 +68,7 @@ namespace Sunny.UI
             }
 
             var rect = new Rectangle(0, TitleTop, Width - 1, Height - _titleTop - 1);
-            g.SetHighQuality();
+            g.Smooth();
             pen.SetColor(GetRectColor());
             if (Text.IsValid())
             {
@@ -103,7 +103,7 @@ namespace Sunny.UI
                     break;
             }
 
-            g.SetHighQuality();
+            g.Smooth();
             pen.SetColor(GetRectColor());
             if (RectSides.GetValue(ToolStripStatusLabelBorderSides.Top))
             {

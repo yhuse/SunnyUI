@@ -695,7 +695,7 @@ namespace Sunny.UI
             }
 
             using var pen = new Pen(Color.DarkGray);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             e.Graphics.DrawLine(pen, 6, 26, Width - 12, 26);
 
             bool maxDrawer = false;

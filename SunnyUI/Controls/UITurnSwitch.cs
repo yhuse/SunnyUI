@@ -286,7 +286,7 @@ namespace Sunny.UI
             Color color = Active ? ActiveColor : InActiveColor;
             if (!Enabled) color = rectDisableColor;
 
-            g.SetHighQuality();
+            g.Smooth();
             Point center = new Point(Width / 2, Height / 2);
             brush.SetColor(rectColor);
             g.FillEllipse(brush, new Rectangle(center.X - BackSize / 2, center.Y - BackSize / 2, BackSize, BackSize));

@@ -104,7 +104,7 @@ namespace Sunny.UI
 
             int idx = 0;
             using var brush = new SolidBrush(ForeColor);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             foreach (char c in Text)
             {
                 float charStart = left + (IntervalOn + IntervalIn) * 6 * idx;

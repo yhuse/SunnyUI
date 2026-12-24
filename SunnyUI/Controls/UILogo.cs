@@ -62,7 +62,7 @@ namespace Sunny.UI
             int n3 = -20;
 
             using SolidBrush brush = new SolidBrush(UIColor.Blue);
-            g.SetHighQuality();
+            g.Smooth();
             g.FillPie(brush.SetColor(UIColor.Blue), x, y, n1, n1, -30, 60);
             g.FillPie(brush.SetColor(UIColor.Gray), x, y, n1, n1, 30, 60);
             g.FillPie(brush.SetColor(UIColor.Red), x, y, n1, n1, 90, 60);
@@ -80,7 +80,7 @@ namespace Sunny.UI
 
             g.DrawLine(pen, x, y, x + len, y - len / 2 - 4);
             g.DrawLine(pen, x, y, x + len, y + len / 2 + 4);
-            g.SetDefaultQuality();
+            g.Default();
 
             g.DrawLine(pen, x, y, x, y - 60);
             g.DrawLine(pen, x, y, x, y + 60);

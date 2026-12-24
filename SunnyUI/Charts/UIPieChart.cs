@@ -168,9 +168,9 @@ namespace Sunny.UI
                 if (series.Count > 0)
                 {
                     RectangleF rect = GetSeriesRect(series[0]);
-                    g.SetHighQuality();
+                    g.Smooth();
                     g.DrawEllipse(pen.SetColor(Color.Red), rect);
-                    g.SetDefaultQuality();
+                    g.Default();
                 }
 
                 return;
@@ -188,7 +188,7 @@ namespace Sunny.UI
                     UIPieSeriesData data = pie.Data[azIndex];
                     if (data.StyleCustomMode) color = data.Color;
                     RectangleF rectx = new RectangleF(rect.X - 10, rect.Y - 10, rect.Width + 20, rect.Width + 20);
-                    g.SetHighQuality();
+                    g.Smooth();
                     g.FillPie(brush.SetColor(color), (ActivePieIndex == pieIndex && ActiveAzIndex == azIndex) ? rectx : rect, Angles[pieIndex][azIndex].Start - 90, Angles[pieIndex][azIndex].Sweep);
                     Angles[pieIndex][azIndex].TextSize = TextRenderer.MeasureText(Angles[pieIndex][azIndex].Text, TempFont);
 
@@ -233,7 +233,7 @@ namespace Sunny.UI
                 }
             }
 
-            g.SetDefaultQuality();
+            g.Default();
         }
 
         private readonly ConcurrentDictionary<int, ConcurrentDictionary<int, Angle>> Angles = new ConcurrentDictionary<int, ConcurrentDictionary<int, Angle>>();

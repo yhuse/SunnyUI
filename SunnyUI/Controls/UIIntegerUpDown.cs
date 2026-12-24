@@ -321,14 +321,14 @@ namespace Sunny.UI
             if (!Text.IsInt32()) Text = Value.ToString();
 
             Rectangle rect1 = new(0, 0, Height, Height - 1);
-            e.Graphics.SetHighQuality();
+            e.Graphics.Smooth();
             using var brush = new SolidBrush(GetSymbolBackColor(_inDown));
             using GraphicsPath path1 = rect1.CreateRoundedRectanglePath(Radius, UICornerRadiusSides.LeftTop | UICornerRadiusSides.LeftBottom, RectSize);
             e.Graphics.FillPath(brush, path1);
             Rectangle rect2 = new(Width - 1 - Height, 0, Height, Height - 1);
             using GraphicsPath path2 = rect2.CreateRoundedRectanglePath(Radius, UICornerRadiusSides.RightBottom | UICornerRadiusSides.RightTop, RectSize);
             e.Graphics.FillPath(brush.SetColor(GetSymbolBackColor(_inUp)), path2);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
 
             e.Graphics.DrawFontImage(361544, SymbolSize, GetSymbolForeColor(_inDown), rect1, 0, 1);
             e.Graphics.DrawFontImage(361543, SymbolSize, GetSymbolForeColor(_inUp), rect2, 0, 1);

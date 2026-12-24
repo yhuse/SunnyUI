@@ -191,7 +191,7 @@ namespace Sunny.UI
 
             using Pen pen = new Pen(rectColor);
             using SolidBrush brush = new SolidBrush(fillColor2);
-            g.SetHighQuality();
+            g.Smooth();
             g.FillRoundRectangle(brush, rect, Radius);
             g.DrawRoundRectangle(pen, rect, Radius);
             if (ShowValue && canShow)

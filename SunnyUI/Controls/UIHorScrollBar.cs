@@ -226,9 +226,9 @@ namespace Sunny.UI
                 }
             }
 
-            g.SetHighQuality();
+            g.Smooth();
             g.FillRoundRectangle(brush.SetColor(clr), rect, 5);
-            g.SetDefaultQuality();
+            g.Default();
         }
 
         private void DrawUpDownArrow(Graphics g, DrawItemState state, Rectangle rect, bool isUp)
@@ -245,10 +245,10 @@ namespace Sunny.UI
                 clr_arrow = fillPressColor;
             }
 
-            g.SetDefaultQuality();
+            g.Default();
             using var brush = new SolidBrush(fillColor);
             g.FillRectangle(brush, rect);
-            g.SetHighQuality();
+            g.Smooth();
             using var pen = new Pen(clr_arrow, 2);
             Point pt1, pt2, pt3;
             if (!isUp)
@@ -265,7 +265,7 @@ namespace Sunny.UI
             }
 
             g.DrawLines(pen, new[] { pt1, pt2, pt3 });
-            g.SetDefaultQuality();
+            g.Default();
         }
 
         public void SetValue(int value)

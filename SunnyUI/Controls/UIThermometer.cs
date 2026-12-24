@@ -116,7 +116,7 @@ namespace Sunny.UI
         protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             g.Clear(fillColor);
-            g.SetHighQuality();
+            g.Smooth();
             brush.SetColor(rectDisableColor);
             g.FillRoundRectangle(brush, new Rectangle(Width / 2 - LineSize / 2, 5, LineSize, Height - 1 - 10), LineSize);
 
@@ -128,7 +128,7 @@ namespace Sunny.UI
             }
 
             brush.SetColor(rectColor);
-            g.SetHighQuality();
+            g.Smooth();
             g.FillEllipse(brush, new Rectangle(Width / 2 - BallSize / 2, Height - BallSize - 1, BallSize, BallSize));
             g.FillRectangle(brush, new Rectangle(Width / 2 - LineSize / 2, Height - len - ballSize + LineSize / 2, LineSize, len + 2));
 

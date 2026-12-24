@@ -146,7 +146,7 @@ namespace Sunny.UI
             // Create an offscreen graphics object for double buffering
             using Bitmap offScreenBmp = new Bitmap(ClientRectangle.Width, ClientRectangle.Height);
             using var g = Graphics.FromImage(offScreenBmp);
-            g.SetHighQuality();
+            g.Smooth();
             // Draw the control
             drawControl(g, On);
             // Draw the image to the screen
@@ -173,7 +173,7 @@ namespace Sunny.UI
             // Draw the background ellipse
             var rectangle = new Rectangle(Padding.Left, Padding.Top, diameter, diameter);
             using var brush = new SolidBrush(darkColor);
-            g.SetHighQuality();
+            g.Smooth();
             g.FillEllipse(brush, rectangle);
 
             // Draw the glow gradient
@@ -182,7 +182,7 @@ namespace Sunny.UI
             using var pathBrush = new PathGradientBrush(path);
             pathBrush.CenterColor = lightColor;
             pathBrush.SurroundColors = new[] { Color.FromArgb(0, lightColor) };
-            g.SetHighQuality();
+            g.Smooth();
             g.FillEllipse(pathBrush, rectangle);
 
             // Draw the white reflection gradient
@@ -194,12 +194,12 @@ namespace Sunny.UI
             using var pathBrush1 = new PathGradientBrush(path);
             pathBrush1.CenterColor = _reflectionColor;
             pathBrush1.SurroundColors = _surroundColor;
-            g.SetHighQuality();
+            g.Smooth();
             g.FillEllipse(pathBrush1, whiteRect);
 
             // Draw the border
             g.SetClip(ClientRectangle);
-            g.SetHighQuality();
+            g.Smooth();
 
             if (On)
             {
@@ -207,7 +207,7 @@ namespace Sunny.UI
                 g.DrawEllipse(pn, rectangle);
             }
 
-            g.SetDefaultQuality();
+            g.Default();
         }
 
         private int blinkInterval = 1000;

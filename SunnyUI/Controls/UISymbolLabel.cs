@@ -205,7 +205,7 @@ namespace Sunny.UI
         protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             brush.SetColor(BackColor);
-            g.SetDefaultQuality();
+            g.Default();
             g.FillRectangle(brush, Bounds);
         }
 
@@ -230,9 +230,9 @@ namespace Sunny.UI
             {
                 int size = Math.Min(Width, Height) - 2 - CircleRectWidth;
                 using var pn = new Pen(GetRectColor(), CircleRectWidth);
-                g.SetHighQuality();
+                g.Smooth();
                 g.DrawEllipse(pn, (Width - size) / 2.0f, (Height - size) / 2.0f, size, size);
-                g.SetDefaultQuality();
+                g.Default();
             }
             else
             {

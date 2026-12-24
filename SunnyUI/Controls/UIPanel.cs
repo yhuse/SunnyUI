@@ -126,7 +126,7 @@ namespace Sunny.UI
             }
             else
             {
-                g.SetHighQuality();
+                g.Smooth();
                 var color = GetFillColor();
                 color = Color.FromArgb(_opacity, color.R, color.G, color.B);
                 brush.SetColor(color);

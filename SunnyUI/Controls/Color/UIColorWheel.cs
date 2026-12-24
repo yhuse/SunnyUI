@@ -149,9 +149,9 @@ namespace Sunny.UI
 
             e.Graphics.FillPie(m_brush, UIColorUtil.Rect(wheelRectangle), 0, 360);
             using var pen = new Pen(BackColor);
-            e.Graphics.Smooth(true);
+            e.Graphics.Smooth();
             e.Graphics.DrawEllipse(pen, wheelRectangle);
-            e.Graphics.Smooth(false);
+            e.Graphics.Default();
 
             DrawColorSelector(e.Graphics);
 
@@ -162,7 +162,7 @@ namespace Sunny.UI
                 ControlPaint.DrawFocusRectangle(e.Graphics, UIColorUtil.Rect(r));
             }
 
-            e.Graphics.Smooth(false);
+            e.Graphics.Default();
         }
 
         protected override void OnResize(EventArgs e)

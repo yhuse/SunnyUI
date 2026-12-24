@@ -487,15 +487,15 @@ namespace Sunny.UI
                 {
                     if (radius == 0)
                     {
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                         e.Graphics.FillRectangle(brush.SetColor(MenuHoverColor), rect);
                     }
                     else
                     {
-                        e.Graphics.SetHighQuality();
+                        e.Graphics.Smooth();
                         using var path = rect.CreateRoundedRectanglePath(Radius, UICornerRadiusSides.LeftTop | UICornerRadiusSides.RightTop);
                         e.Graphics.FillPath(brush.SetColor(MenuHoverColor), path);
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                     }
 
                     textColor = SelectedForeColor;
@@ -507,21 +507,21 @@ namespace Sunny.UI
                     {
                         if (radius == 0)
                         {
-                            e.Graphics.SetDefaultQuality();
+                            e.Graphics.Default();
                             e.Graphics.FillRectangle(brush.SetColor(MenuSelectedColor), rect.X, Height - NodeSize.Height, rect.Width, NodeSize.Height);
                         }
                         else
                         {
-                            e.Graphics.SetHighQuality();
+                            e.Graphics.Smooth();
                             using var path = new Rectangle(rect.X, Height - NodeSize.Height, rect.Width, NodeSize.Height).CreateRoundedRectanglePath(Radius, UICornerRadiusSides.LeftTop | UICornerRadiusSides.RightTop);
                             e.Graphics.FillPath(brush.SetColor(MenuSelectedColor), path);
-                            e.Graphics.SetDefaultQuality();
+                            e.Graphics.Default();
                         }
                     }
 
                     if (!NavBarMenu.Visible && SelectedHighColorSize > 0)
                     {
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                         e.Graphics.FillRectangle(brush.SetColor(SelectedHighColor), rect.X, Height - SelectedHighColorSize, rect.Width, SelectedHighColorSize);
                     }
 

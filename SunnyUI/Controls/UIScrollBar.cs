@@ -203,7 +203,7 @@ namespace Sunny.UI
             DrawValueBar(e.Graphics, value_state, brush);
             if (ShowLeftLine)
             {
-                e.Graphics.SetDefaultQuality();
+                e.Graphics.Default();
                 using var pen = new Pen(RectColor);
                 e.Graphics.DrawLine(pen, 0, 0, 0, Height);
             }
@@ -249,7 +249,7 @@ namespace Sunny.UI
                 }
             }
 
-            g.SetHighQuality();
+            g.Smooth();
             g.FillRoundRectangle(brush.SetColor(clr), rect, 5);
         }
 
@@ -267,10 +267,10 @@ namespace Sunny.UI
                 clr_arrow = fillPressColor;
             }
 
-            g.SetDefaultQuality();
+            g.Default();
             using var brush = new SolidBrush(fillColor);
             g.FillRectangle(brush, rect);
-            g.SetHighQuality();
+            g.Smooth();
             using var pen = new Pen(clr_arrow, 2);
             Point pt1, pt2, pt3;
             if (!isUp)
@@ -287,7 +287,7 @@ namespace Sunny.UI
             }
 
             g.DrawLines(pen, new[] { pt1, pt2, pt3 });
-            g.SetDefaultQuality();
+            g.Default();
         }
 
         public void SetValue(int value)

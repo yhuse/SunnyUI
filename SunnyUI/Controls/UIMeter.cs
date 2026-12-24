@@ -230,7 +230,7 @@ public class UIMeter : UIUserControl
 
         using SolidBrush brush = new SolidBrush(ArcColor);
         //绘制圆弧
-        e.Graphics.SetHighQuality();
+        e.Graphics.Smooth();
         e.Graphics.FillFan(brush, center, InnerSize, OuterSize, StartAngle - 90, totalAngle);
 
         foreach (var scope in _scopes)
@@ -295,7 +295,7 @@ public class UIMeter : UIUserControl
             float va = MinValue + scaleValue * i;
             pt1 = center.CalcAzRangePoint(InnerSize - ScaleInterval, ag);
             pt2 = center.CalcAzRangePoint(InnerSize - ScaleInterval - ScaleLength, ag);
-            e.Graphics.SetHighQuality();
+            e.Graphics.Smooth();
             e.Graphics.DrawLine(pen1, pt1, pt2);
 
             pt1 = center.CalcAzRangePoint(InnerSize - ScaleTextInterval, ag);
@@ -309,23 +309,23 @@ public class UIMeter : UIUserControl
                 float dag = ag + scaleSubAngle * j;
                 pt1 = center.CalcAzRangePoint(InnerSize - ScaleInterval, dag);
                 pt2 = center.CalcAzRangePoint(InnerSize - ScaleInterval - ScaleSubLength, dag);
-                e.Graphics.SetHighQuality();
+                e.Graphics.Smooth();
                 e.Graphics.DrawLine(pen2, pt1, pt2);
             }
         }
 
         //绘制指针
-        e.Graphics.SetHighQuality();
+        e.Graphics.Smooth();
         e.Graphics.FillFan(brush.SetColor(NeedleColor), center, NeedleInner, _needleOuter, 0, 360);
         float valueAngle = StartAngle + (Value - _minValue) / totalValue * totalAngle;
         pt1 = center.CalcAzRangePoint(_needleOuter, valueAngle - 25);
         pt2 = center.CalcAzRangePoint(_needleOuter, valueAngle + 25);
         PointF pt3 = center.CalcAzRangePoint(_needleLength, valueAngle);
 
-        e.Graphics.SetHighQuality();
+        e.Graphics.Smooth();
         e.Graphics.FillClosedCurve(brush.SetColor(NeedleColor), [pt1, pt2, pt3]);
-        e.Graphics.SetHighQuality();
+        e.Graphics.Smooth();
         e.Graphics.FillEllipse(brush.SetColor(BackColor), new Rectangle(center.X - _needleInner, center.Y - _needleInner, _needleInner * 2, _needleInner * 2));
-        e.Graphics.SetDefaultQuality();
+        e.Graphics.Default();
     }
 }

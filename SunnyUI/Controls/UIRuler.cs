@@ -97,7 +97,7 @@ namespace Sunny.UI
             double value = StartValue;
 
             using Pen pen = new Pen(LineColor);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             //水平显示
             if (Direction == UITrackBar.BarDirection.Horizontal)
             {

@@ -298,7 +298,7 @@ namespace Sunny.UI
             int w = Width;
             int h = Height;
             using var brush = new SolidBrush(BackColor);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             //背景
             e.Graphics.FillRectangle(brush, 0, 0, w, h);
             //外边框

@@ -332,7 +332,7 @@ namespace Sunny.UI
             Rectangle rect = new Rectangle(e.Bounds.X, e.Bounds.Y, e.Bounds.Width - 1, e.Bounds.Height - 1);
             string showText = DisplayMember.IsNullOrEmpty() ? Items[e.Index].ToString() : GetItemText(Items[e.Index]);
 
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             using var brush = new SolidBrush(BackColor);
             if (!otherState)
             {

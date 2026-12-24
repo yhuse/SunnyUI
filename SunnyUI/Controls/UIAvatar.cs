@@ -302,7 +302,7 @@ namespace Sunny.UI
         {
             Rectangle rect = new Rectangle((Width - avatarSize) / 2, (Height - avatarSize) / 2, avatarSize, avatarSize);
             brush.SetColor(fillColor);
-            g.SetHighQuality();
+            g.Smooth();
             switch (Shape)
             {
                 case UIShape.Circle:
@@ -363,7 +363,7 @@ namespace Sunny.UI
                 e.Graphics.DrawImage(bmp, (Width - avatarSize) / 2 + 1 + ImageOffset.X, (Height - avatarSize) / 2 + 1 + ImageOffset.Y);
                 bmp.Dispose();
                 scaleImage.Dispose();
-                e.Graphics.SetHighQuality();
+                e.Graphics.Smooth();
 
                 using Pen pn = new Pen(BackColor, 4);
                 if (Shape == UIShape.Circle)
@@ -376,7 +376,7 @@ namespace Sunny.UI
                     e.Graphics.DrawRoundRectangle(pn, (Width - avatarSize) / 2 + 1 + ImageOffset.X, (Height - avatarSize) / 2 + 1 + ImageOffset.Y, size, size, 5);
                 }
 
-                e.Graphics.SetDefaultQuality();
+                e.Graphics.Default();
             }
 
             if (Icon == UIIcon.Symbol)

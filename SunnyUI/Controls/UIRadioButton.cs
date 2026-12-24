@@ -211,7 +211,7 @@ namespace Sunny.UI
 
             Color color = Enabled ? fillColor : foreDisableColor;
             brush.SetColor(color);
-            g.SetHighQuality();
+            g.Smooth();
             if (Checked)
             {
                 g.FillEllipse(brush, left, top, ImageSize, ImageSize);

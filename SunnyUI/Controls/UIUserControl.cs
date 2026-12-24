@@ -380,7 +380,7 @@ namespace Sunny.UI
 
             Pen pen = new Pen(UIColor.White);
             SolidBrush brush = new SolidBrush(UIColor.Blue);
-            e.Graphics.SetHighQuality();
+            e.Graphics.Smooth();
 
             try
             {
@@ -418,7 +418,7 @@ namespace Sunny.UI
         protected virtual void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             Color color = GetFillColor();
-            g.SetHighQuality();
+            g.Smooth();
             if (fillColorGradient)
             {
                 LinearGradientBrush br;
@@ -496,7 +496,7 @@ namespace Sunny.UI
                 bool ShowRectRight = RectSides.GetValue(ToolStripStatusLabelBorderSides.Right);
                 //IsRadius为False时，显示下侧边线
                 bool ShowRectBottom = RectSides.GetValue(ToolStripStatusLabelBorderSides.Bottom);
-                g.SetDefaultQuality();
+                g.Default();
 
                 if (ShowRectLeft)
                     g.DrawLine(pen, RectSize - 1, 0, RectSize - 1, Height);
@@ -509,7 +509,7 @@ namespace Sunny.UI
             }
             else
             {
-                g.SetHighQuality();
+                g.Smooth();
                 g.DrawPath(pen, path);
                 PaintRectDisableSides(g, pen);
             }
@@ -539,7 +539,7 @@ namespace Sunny.UI
             if (!showRadius) return;
 
             pen.SetColor(GetFillColor());
-            g.SetDefaultQuality();
+            g.Default();
             if (!ShowRectLeft && !RadiusLeftBottom && !RadiusLeftTop)
             {
                 g.DrawLine(pen, RectSize - 1, 0, RectSize - 1, Height);

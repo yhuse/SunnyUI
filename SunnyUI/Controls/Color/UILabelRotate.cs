@@ -111,7 +111,7 @@ namespace Sunny.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             using var brush = new SolidBrush(BackColor);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             e.Graphics.FillRectangle(brush, ClientRectangle);
 
             RectangleF lr = ClientRectangleF;

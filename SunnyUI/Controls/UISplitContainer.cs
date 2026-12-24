@@ -367,7 +367,7 @@ namespace Sunny.UI
             Rectangle rect = SplitterRectangle;
             bool bHorizontal = Orientation == Orientation.Horizontal;
             using var brush = new SolidBrush(BarColor);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             e.Graphics.FillRectangle(brush, rect);
             if (_collapsePanel == UICollapsePanel.None)
             {
@@ -379,9 +379,9 @@ namespace Sunny.UI
             Rectangle arrowRect = CalcArrowRect(CollapseRect);
             Color handleRectColor = _uiControlState == UIControlState.Hover ? handleHoverColor : HandleColor;
             Point[] points = GetHandlePoints();
-            e.Graphics.SetHighQuality();
+            e.Graphics.Smooth();
             e.Graphics.FillPolygon(brush.SetColor(handleRectColor), points);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
 
             if (SplitterWidth >= 9)
             {

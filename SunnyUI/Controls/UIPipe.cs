@@ -189,7 +189,7 @@ namespace Sunny.UI
                 for (int i = 0; i < Width; i++)
                 {
                     pen.SetColor(colors[i]);
-                    g.SetDefaultQuality();
+                    g.Default();
                     g.DrawLine(pen, Width - 1, i, Width, i);
                 }
             }
@@ -202,7 +202,7 @@ namespace Sunny.UI
                     if (idx >= 0 && idx < Width)
                     {
                         pen.SetColor(colors[idx]);
-                        g.SetDefaultQuality();
+                        g.Default();
                         g.DrawLine(pen, 0, i - 1, 1, i - 1);
                     }
                 }
@@ -213,7 +213,7 @@ namespace Sunny.UI
                 for (int i = 0; i < Width; i++)
                 {
                     pen.SetColor(colors[i]);
-                    g.SetDefaultQuality();
+                    g.Default();
                     g.DrawLine(pen, Width - 1, Height - i - 1, Width, Height - i - 1);
                 }
             }
@@ -226,7 +226,7 @@ namespace Sunny.UI
                     if (idx >= 0 && idx < Width)
                     {
                         pen.SetColor(colors[idx]);
-                        g.SetDefaultQuality();
+                        g.Default();
                         g.DrawLine(pen, 0, Height - i, 1, Height - i);
                     }
                 }
@@ -263,9 +263,9 @@ namespace Sunny.UI
                     rectColor,
                     fillColor))
                 {
-                    g1.SetHighQuality();
+                    g1.Smooth();
                     g1.FillPath(lgb, path);
-                    g1.SetDefaultQuality();
+                    g1.Default();
                     g.DrawImage(bmp, new Rectangle(0, 0, Width, h), new Rectangle(0, 0, Width, h), GraphicsUnit.Pixel);
                 }
 
@@ -273,9 +273,9 @@ namespace Sunny.UI
                 using (Graphics g1 = bmp.Graphics())
                 using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, h - 1), new Point(0, Height), fillColor, rectColor))
                 {
-                    g1.SetHighQuality();
+                    g1.Smooth();
                     g1.FillPath(lgb, path);
-                    g1.SetDefaultQuality();
+                    g1.Default();
 
                     g.DrawImage(bmp, new Rectangle(0, h, Width, Height - h), new Rectangle(0, h, Width, Height - h), GraphicsUnit.Pixel);
                 }
@@ -298,9 +298,9 @@ namespace Sunny.UI
                 using (Graphics g1 = bmp.Graphics())
                 using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, 0), new Point(w, 0), rectColor, fillColor))
                 {
-                    g1.SetHighQuality();
+                    g1.Smooth();
                     g1.FillPath(lgb, path);
-                    g1.SetDefaultQuality();
+                    g1.Default();
                     g.DrawImage(bmp, new Rectangle(0, 0, w, Height), new Rectangle(0, 0, w, Height), GraphicsUnit.Pixel);
                     if (Height >= Width * 2 + 4)
                         for (int i = 0; i < w; i++)
@@ -313,9 +313,9 @@ namespace Sunny.UI
                 using (Graphics g1 = bmp.Graphics())
                 using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(w - 1, 0), new Point(Width, 0), fillColor, rectColor))
                 {
-                    g1.SetHighQuality();
+                    g1.Smooth();
                     g1.FillPath(lgb, path);
-                    g1.SetDefaultQuality();
+                    g1.Default();
 
                     g.DrawImage(bmp, new Rectangle(w, 0, Width - w, Height), new Rectangle(w, 0, Width - w, Height), GraphicsUnit.Pixel);
                     if (Height >= Width * 2 + 4)
@@ -333,21 +333,21 @@ namespace Sunny.UI
                     for (int i = 1; i < w; i++)
                     {
                         using Pen pn = new Pen(colors[i], 2);
-                        g.SetHighQuality();
+                        g.Smooth();
                         g.DrawArc(pn, new Rectangle(i, i, Width - i * 2, Width - i * 2), 180, 90);
                     }
 
                     for (int i = 0; i < w; i++)
                     {
                         pen.SetColor(colors[i]);
-                        g.SetDefaultQuality();
+                        g.Default();
                         g.DrawLine(pen, w, i, Width, i);
                     }
 
                     for (int i = w; i < Width; i++)
                     {
                         pen.SetColor(colors[i]);
-                        g.SetDefaultQuality();
+                        g.Default();
                         g.DrawLine(pen, w + (i - w), i, Width, i);
                     }
                 }
@@ -357,7 +357,7 @@ namespace Sunny.UI
                     for (int i = 1; i < w; i++)
                     {
                         using Pen pn = new Pen(colors[i], 2);
-                        g.SetHighQuality();
+                        g.Smooth();
                         g.DrawArc(pn, new Rectangle(i - 1, i, Width - i * 2, Width - i * 2), 270, 90);
                     }
 
@@ -367,7 +367,7 @@ namespace Sunny.UI
                         if (idx >= 0 && idx < Width)
                         {
                             pen.SetColor(colors[idx]);
-                            g.SetDefaultQuality();
+                            g.Default();
                             g.DrawLine(pen, 0, i - 1, w, i - 1);
                         }
                     }
@@ -378,7 +378,7 @@ namespace Sunny.UI
                         if (idx >= 0 && idx < Width)
                         {
                             pen.SetColor(colors[idx]);
-                            g.SetDefaultQuality();
+                            g.Default();
                             g.DrawLine(pen, 0, i - 1, Width - i, i - 1);
                         }
                     }
@@ -389,21 +389,21 @@ namespace Sunny.UI
                     for (int i = 1; i < w; i++)
                     {
                         using Pen pn = new Pen(colors[i], 2);
-                        g.SetHighQuality();
+                        g.Smooth();
                         g.DrawArc(pn, new Rectangle(i, Height - Width + i - 1, Width - i * 2, Width - i * 2), 90, 90);
                     }
 
                     for (int i = 0; i < w; i++)
                     {
                         pen.SetColor(colors[i]);
-                        g.SetDefaultQuality();
+                        g.Default();
                         g.DrawLine(pen, w, Height - i - 1, Width, Height - i - 1);
                     }
 
                     for (int i = w; i < Width; i++)
                     {
                         pen.SetColor(colors[i]);
-                        g.SetDefaultQuality();
+                        g.Default();
                         g.DrawLine(pen, w + (i - w), Height - i - 1, Width, Height - i - 1);
                     }
                 }
@@ -413,7 +413,7 @@ namespace Sunny.UI
                     for (int i = 1; i < w; i++)
                     {
                         using Pen pn = new Pen(colors[i], 2);
-                        g.SetHighQuality();
+                        g.Smooth();
                         g.DrawArc(pn, new Rectangle(i - 1, Height - Width - 1 + i, Width - i * 2, Width - i * 2), 0, 90);
                     }
 
@@ -423,7 +423,7 @@ namespace Sunny.UI
                         if (idx >= 0 && idx < Width)
                         {
                             pen.SetColor(colors[idx]);
-                            g.SetDefaultQuality();
+                            g.Default();
                             g.DrawLine(pen, 0, Height - i, w, Height - i);
                         }
                     }
@@ -434,7 +434,7 @@ namespace Sunny.UI
                         if (idx >= 0 && idx < Width)
                         {
                             pen.SetColor(colors[idx]);
-                            g.SetDefaultQuality();
+                            g.Default();
                             g.DrawLine(pen, 0, Height - i, Width - i, Height - i);
                         }
                     }
@@ -466,7 +466,7 @@ namespace Sunny.UI
                         linked[pipe] = CreatePipeBack(pipe);
                     }
 
-                    g.SetDefaultQuality();
+                    g.Default();
                     if (pipe.Left > Left && pipe.Left < Right && pipe.Right > Right)
                     {
                         int h = pipe.Height / 2;
@@ -568,9 +568,9 @@ namespace Sunny.UI
                 rectColor,
                 fillColor))
             {
-                g1.SetHighQuality();
+                g1.Smooth();
                 g1.FillPath(lgb, path);
-                g1.SetDefaultQuality();
+                g1.Default();
                 g.DrawImage(bmp, new Rectangle(0, 0, pipe.Width, h), new Rectangle(0, 0, pipe.Width, h), GraphicsUnit.Pixel);
             }
 
@@ -581,9 +581,9 @@ namespace Sunny.UI
                 fillColor,
                 rectColor))
             {
-                g1.SetHighQuality();
+                g1.Smooth();
                 g1.FillPath(lgb, path);
-                g1.SetDefaultQuality();
+                g1.Default();
 
                 g.DrawImage(bmp, new Rectangle(0, h, pipe.Width, pipe.Height - h), new Rectangle(0, h, pipe.Width, pipe.Height - h), GraphicsUnit.Pixel);
             }
@@ -628,7 +628,7 @@ namespace Sunny.UI
                     if (isShow)
                     {
                         brush.SetColor(color);
-                        g.SetHighQuality();
+                        g.Smooth();
                         g.FillRoundRectangle(brush, rect, Math.Min(rect.Width, rect.Height));
                     }
 
@@ -684,7 +684,7 @@ namespace Sunny.UI
                     if (isShow)
                     {
                         brush.SetColor(color);
-                        g.SetHighQuality();
+                        g.Smooth();
                         g.FillRoundRectangle(brush, rect, Math.Min(rect.Width, rect.Height));
                     }
 

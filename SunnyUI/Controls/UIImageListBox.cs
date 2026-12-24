@@ -828,7 +828,7 @@ namespace Sunny.UI
                 Color foreColor = isSelected ? ItemSelectForeColor : ForeColor;
                 Rectangle rect = new Rectangle(e.Bounds.X, e.Bounds.Y, e.Bounds.Width - 1, e.Bounds.Height - 1);
                 using var brush = new SolidBrush(BackColor);
-                e.Graphics.SetDefaultQuality();
+                e.Graphics.Default();
 
                 if (!otherState)
                 {

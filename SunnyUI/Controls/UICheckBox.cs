@@ -204,7 +204,7 @@ namespace Sunny.UI
             float top = (Height - ImageSize) / 2.0f;
             float left = Text.IsValid() ? ImageInterval : (Width - ImageSize) / 2.0f;
             Color color = Enabled ? fillColor : foreDisableColor;
-            g.SetHighQuality();
+            g.Smooth();
 
             if (Checked)
             {
@@ -217,15 +217,15 @@ namespace Sunny.UI
 
                 PointF[] CheckMarkLine = { pt1, pt2, pt3 };
                 using Pen pn = new Pen(color, 2);
-                g.SetHighQuality();
+                g.Smooth();
                 g.DrawLines(pn, CheckMarkLine);
-                g.SetDefaultQuality();
+                g.Default();
             }
             else
             {
                 pen.SetColor(color);
                 g.DrawRoundRectangle(pen, new Rectangle((int)left + 1, (int)top + 1, ImageSize - 2, ImageSize - 2), 1);
-                g.SetDefaultQuality();
+                g.Default();
                 g.DrawRectangle(pen, new Rectangle((int)left + 2, (int)top + 2, ImageSize - 4, ImageSize - 4));
             }
         }

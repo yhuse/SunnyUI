@@ -469,7 +469,7 @@ namespace Sunny.UI
         protected virtual void DrawToolTip(Graphics g, Pen pen, SolidBrush brush)
         {
             if (selectIndex < 0) return;
-            g.SetDefaultQuality();
+            g.Default();
             if (Option.ToolTip.AxisPointer.Type == UIAxisPointerType.Line)
             {
                 float x = DrawOrigin.X + SelectIndex * DrawBarWidth + DrawBarWidth / 2.0f;
@@ -489,7 +489,7 @@ namespace Sunny.UI
         protected virtual void DrawAxis(Graphics g, Pen pen, SolidBrush brush)
         {
             using var TempFont = Font.DPIScaleFont(UIStyles.DefaultSubFontSize);
-            g.SetDefaultQuality();
+            g.Default();
             g.FillRectangle(brush.SetColor(FillColor), Option.Grid.Left, 1, Width - Option.Grid.Left - Option.Grid.Right, Option.Grid.Top);
             g.FillRectangle(brush, Option.Grid.Left, Height - Option.Grid.Bottom, Width - Option.Grid.Left - Option.Grid.Right, Option.Grid.Bottom - 1);
 
@@ -610,7 +610,7 @@ namespace Sunny.UI
         {
             if (series == null || series.Count == 0) return;
             using var TempFont = Font.DPIScaleFont(UIStyles.DefaultSubFontSize);
-            g.SetDefaultQuality();
+            g.Default();
             for (int i = 0; i < Bars.Count; i++)
             {
                 var bars = Bars[i];

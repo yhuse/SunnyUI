@@ -527,14 +527,14 @@ namespace Sunny.UI
             {
                 Color color = RectColor;
                 color = Enabled ? color : UIDisableColor.Fill;
-                e.Graphics.SetDefaultQuality();
+                e.Graphics.Default();
                 e.Graphics.DrawRectangle(pen.SetColor(color), new Rectangle(0, 0, Width - 1, Height - 1));
             }
 
             if (isLightMode)
             {
                 pen.SetColor(GridColor);
-                e.Graphics.SetDefaultQuality();
+                e.Graphics.Default();
                 e.Graphics.DrawLine(pen, 0, ColumnHeadersHeight - 1, Width, ColumnHeadersHeight - 1);
             }
         }

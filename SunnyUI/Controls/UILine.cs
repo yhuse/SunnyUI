@@ -218,7 +218,7 @@ namespace Sunny.UI
                         case ContentAlignment.MiddleLeft:
                         case ContentAlignment.MiddleCenter:
                         case ContentAlignment.MiddleRight:
-                            g.SetDefaultQuality();
+                            g.Default();
                             g.DrawLine(pen2, Padding.Left, top, x, top);
                             g.DrawLine(pen2, x + sf.Width + 2, top, Width - 2 - Padding.Left - Padding.Right, top);
                             break;
@@ -231,7 +231,7 @@ namespace Sunny.UI
                             }
                             else
                             {
-                                g.SetDefaultQuality();
+                                g.Default();
                                 g.DrawLine(pen2, Padding.Left, top, Width - 2 - Padding.Left - Padding.Right, top);
                             }
                             break;
@@ -247,13 +247,13 @@ namespace Sunny.UI
                     }
                     else
                     {
-                        g.SetDefaultQuality();
+                        g.Default();
                         g.DrawLine(pen2, Padding.Left, top, Width - 2 - Padding.Left - Padding.Right, top);
                     }
                 }
 
                 brush.SetColor(rectColor);
-                g.SetHighQuality();
+                g.Smooth();
                 switch (startCap)
                 {
                     case UILineCap.Square:
@@ -332,7 +332,7 @@ namespace Sunny.UI
             else
             {
                 int left = (Width - lineSize) / 2;
-                g.SetDefaultQuality();
+                g.Default();
                 g.DrawLine(pen2, left, Padding.Top, left, Height - Padding.Top - Padding.Bottom);
             }
         }

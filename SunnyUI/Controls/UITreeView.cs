@@ -1197,7 +1197,7 @@ namespace Sunny.UI
                         }
 
                         var checkboxColor = ForeColor;
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                         using var brush = new SolidBrush(UIColor.Blue);
                         using var pen = new Pen(brush.Color);
 
@@ -1266,7 +1266,7 @@ namespace Sunny.UI
                             {
                                 if (!e.Node.Checked)
                                 {
-                                    e.Graphics.SetDefaultQuality();
+                                    e.Graphics.Default();
                                     e.Graphics.DrawRectangle(pen.SetColor(checkboxColor),
                                         new Rectangle(checkBoxLeft + 2, e.Bounds.Y + (ItemHeight - 12) / 2 - 1, 12, 12));
                                 }
@@ -1279,9 +1279,9 @@ namespace Sunny.UI
 
                                     PointF[] CheckMarkLine = { pt1, pt2, pt3 };
 
-                                    e.Graphics.SetHighQuality();
+                                    e.Graphics.Smooth();
                                     e.Graphics.DrawLines(pn, CheckMarkLine);
-                                    e.Graphics.SetDefaultQuality();
+                                    e.Graphics.Default();
                                     e.Graphics.DrawRectangle(pen.SetColor(checkboxColor), new Rectangle(checkBoxLeft + 2, e.Bounds.Y + (ItemHeight - 12) / 2 - 1, 12, 12));
                                 }
 
@@ -1291,7 +1291,7 @@ namespace Sunny.UI
                                     //location.Offset(-29, 10);
                                     var location = new Point(checkBoxLeft + 5, e.Bounds.Y + (ItemHeight - 12) / 2 + 2);
                                     var size = new Size(7, 7);
-                                    e.Graphics.SetDefaultQuality();
+                                    e.Graphics.Default();
                                     e.Graphics.FillRectangle(brush.SetColor(checkboxColor), new Rectangle(location, size)); //这里绘制的是正方形
 
                                 }
@@ -1365,7 +1365,7 @@ namespace Sunny.UI
                         {
                             if (ShowLinesEx)
                             {
-                                e.Graphics.SetDefaultQuality();
+                                e.Graphics.Default();
                                 e.Graphics.FillRectangle(brush.SetColor(Color.White), new Rectangle(lineX - 4, lineY - 4, 8, 8));
                                 e.Graphics.DrawRectangle(pen.SetColor(UIFontColor.Primary), new Rectangle(lineX - 4, lineY - 4, 8, 8));
                                 e.Graphics.DrawLine(pen, lineX - 2, lineY, lineX + 2, lineY);

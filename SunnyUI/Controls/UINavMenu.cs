@@ -716,7 +716,7 @@ namespace Sunny.UI
                 }
 
                 using var brush = new SolidBrush(SelectedColor);
-                e.Graphics.SetDefaultQuality();
+                e.Graphics.Default();
                 if (e.Node == SelectedNode)
                 {
                     if (SelectedColorGradient)
@@ -841,7 +841,7 @@ namespace Sunny.UI
                     if (TreeNodeSymbols.ContainsKey(e.Node)) tipsLeft -= TreeNodeSymbols[e.Node].Count * 30;
                     int tipsTop = e.Bounds.Y + (ItemHeight - sfMax) / 2;
 
-                    e.Graphics.SetHighQuality();
+                    e.Graphics.Smooth();
                     if (MenuHelper[e.Node] != null)
                     {
                         if (MenuHelper[e.Node].TipsCustom)
@@ -855,7 +855,7 @@ namespace Sunny.UI
                             e.Graphics.DrawString(MenuHelper.GetTipsText(e.Node), TempFont, TipsForeColor, new Rectangle(tipsLeft, tipsTop, sfMax, sfMax), ContentAlignment.MiddleCenter);
                         }
                     }
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                 }
             }
 

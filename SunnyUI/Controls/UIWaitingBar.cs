@@ -88,9 +88,9 @@ namespace Sunny.UI
             base.OnPaint(e);
 
             using SolidBrush brush = new SolidBrush(fillColor2);
-            e.Graphics.SetHighQuality();
+            e.Graphics.Smooth();
             e.Graphics.FillRoundRectangle(brush, (int)dz + 1, 1, sliderWidth, Height - 3, Radius);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
         }
 
         //d是度数，不是弧度

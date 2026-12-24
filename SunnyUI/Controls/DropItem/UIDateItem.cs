@@ -766,7 +766,7 @@ namespace Sunny.UI
             }
 
             using var pen = new Pen(Color.LightGray);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             e.Graphics.DrawLine(pen, 8, 30 * SizeMultiple - 4, p3.Width - 8, 30 * SizeMultiple - 4);
 
             bool maxDrawer = false;
@@ -781,7 +781,7 @@ namespace Sunny.UI
 
                 if (days[i].DateString() == date.DateString())
                 {
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     pen.SetColor(b1.FillPressColor);
                     e.Graphics.DrawRectangle(pen, new Rectangle(left + 1, top + 30 * SizeMultiple + 1, width - 2, height - 2));
                 }
@@ -801,7 +801,7 @@ namespace Sunny.UI
             {
                 using Font SubFont = this.Font.DPIScaleFont(SizeMultiple == 1 ? 10.5f : 15.75f);
                 using var brush = new SolidBrush(p3.FillColor);
-                e.Graphics.SetDefaultQuality();
+                e.Graphics.Default();
                 e.Graphics.FillRectangle(brush, p3.Width - width * 4 + 1, p3.Height - height + 1, width * 4 - 2, height - 2);
                 e.Graphics.DrawString(UIStyles.CurrentResources.Today + "  " + DateTime.Now.DateString(), SubFont, isToday ? b1.FillPressColor : Color.DarkGray, new Rectangle(p3.Width - width * 4, p3.Height - height - 1, Width, height), ContentAlignment.MiddleLeft);
                 SizeF sf = TextRenderer.MeasureText(UIStyles.CurrentResources.Today, SubFont);

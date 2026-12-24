@@ -304,7 +304,7 @@ namespace Sunny.UI
 
             if (MousePoint.InRect(DrawRect))
             {
-                g.SetDefaultQuality();
+                g.Default();
                 pen.SetColor(MouseLineColor);
                 switch (MouseLine)
                 {
@@ -324,7 +324,7 @@ namespace Sunny.UI
 
         private void DrawAxis(Graphics g, Pen pen, SolidBrush brush)
         {
-            g.SetDefaultQuality();
+            g.Default();
             pen.SetColor(ForeColor);
             if (Option.Grid.LeftShow)
                 g.DrawLine(pen, Option.Grid.Left, Option.Grid.Top, Option.Grid.Left, Height - Option.Grid.Bottom);
@@ -355,13 +355,13 @@ namespace Sunny.UI
             if (Option.XAxis.ShowArrow)
             {
                 Point pt1 = new Point(Width - Option.Grid.Right + Option.XAxis.ShowArrowSize, Height - Option.Grid.Bottom);
-                g.SetDefaultQuality();
+                g.Default();
                 g.DrawLine(pen, Option.Grid.Left, Height - Option.Grid.Bottom, pt1.X, pt1.Y);
                 Point pt2 = new Point(pt1.X - 10, pt1.Y - 4);
                 Point pt3 = new Point(pt1.X - 10, pt1.Y + 4);
-                g.SetHighQuality();
+                g.Smooth();
                 g.FillPolygon(brush.SetColor(ForeColor), new PointF[] { pt1, pt2, pt3 });
-                g.SetDefaultQuality();
+                g.Default();
 
                 if (Option.XAxis.Unit.IsValid())
                 {
@@ -372,13 +372,13 @@ namespace Sunny.UI
             if (Option.YAxis.ShowArrow)
             {
                 Point pt1 = new Point(Option.Grid.Left, Option.Grid.Top - Option.YAxis.ShowArrowSize);
-                g.SetDefaultQuality();
+                g.Default();
                 g.DrawLine(pen, pt1.X, pt1.Y, Option.Grid.Left, Height - Option.Grid.Bottom);
                 Point pt2 = new Point(pt1.X - 4, pt1.Y + 10);
                 Point pt3 = new Point(pt1.X + 4, pt1.Y + 10);
-                g.SetHighQuality();
+                g.Smooth();
                 g.FillPolygon(brush.SetColor(ForeColor), new PointF[] { pt1, pt2, pt3 });
-                g.SetDefaultQuality();
+                g.Default();
 
                 if (Option.YAxis.Unit.IsValid())
                 {
@@ -389,13 +389,13 @@ namespace Sunny.UI
             if (Option.HaveY2 && Option.Y2Axis.ShowArrow)
             {
                 Point pt1 = new Point(Width - Option.Grid.Right, Option.Grid.Top - Option.Y2Axis.ShowArrowSize);
-                g.SetDefaultQuality();
+                g.Default();
                 g.DrawLine(pen, pt1.X, pt1.Y, Width - Option.Grid.Right, Height - Option.Grid.Bottom);
                 Point pt2 = new Point(pt1.X - 4, pt1.Y + 10);
                 Point pt3 = new Point(pt1.X + 4, pt1.Y + 10);
-                g.SetHighQuality();
+                g.Smooth();
                 g.FillPolygon(brush.SetColor(ForeColor), new PointF[] { pt1, pt2, pt3 });
-                g.SetDefaultQuality();
+                g.Default();
 
                 if (Option.Y2Axis.Unit.IsValid())
                 {
@@ -452,7 +452,7 @@ namespace Sunny.UI
 
                     if (Option.XAxis.AxisTick.Show)
                     {
-                        g.SetDefaultQuality();
+                        g.Default();
                         if (Option.YDataOrder == UIYDataOrder.Asc)
                             g.DrawLine(pen, x, DrawOrigin.Y, x, DrawOrigin.Y + Option.XAxis.AxisTick.Length);
                         else
@@ -506,7 +506,7 @@ namespace Sunny.UI
 
                     if (Option.YAxis.AxisTick.Show)
                     {
-                        g.SetDefaultQuality();
+                        g.Default();
                         g.DrawLine(pen, DrawOrigin.X, y, DrawOrigin.X - Option.YAxis.AxisTick.Length, y);
                     }
 
@@ -559,7 +559,7 @@ namespace Sunny.UI
 
                     if (Option.Y2Axis.AxisTick.Show)
                     {
-                        g.SetDefaultQuality();
+                        g.Default();
                         g.DrawLine(pen, Width - Option.Grid.Right, y, Width - Option.Grid.Right + Option.YAxis.AxisTick.Length, y);
                     }
                 }
@@ -580,7 +580,7 @@ namespace Sunny.UI
 
             if (series.Points.Count == 1)
             {
-                g.SetHighQuality();
+                g.Smooth();
                 g.DrawPoint(brush.SetColor(color), series.Points[0], 4);
                 return;
             }
@@ -590,7 +590,7 @@ namespace Sunny.UI
                 using Pen pen2 = new Pen(color, series.Width);
                 pen2.DashStyle = series.DashStyle;
                 if (series.DashPattern.IsValid()) pen2.DashPattern = series.DashPattern;
-                g.SetHighQuality();
+                g.Smooth();
 
                 if (series is UISwitchLineSeries lineSeries)
                 {
@@ -599,9 +599,9 @@ namespace Sunny.UI
                     points.AddRange(lineSeries.Points);
                     points.Add(new PointF(lineSeries.Points[series.Points.Count - 1].X, lineSeries.YOffsetPos));
                     using var path = points.ToArray().Path();
-                    g.SetHighQuality();
+                    g.Smooth();
                     g.FillPath(brush.SetColor(color), path);
-                    g.SetDefaultQuality();
+                    g.Default();
                     g.DrawLine(pen.SetColor(color), points[0], points[points.Count - 1]);
                     points.Clear();
                 }
@@ -630,7 +630,7 @@ namespace Sunny.UI
                     }
                 }
 
-                g.SetDefaultQuality();
+                g.Default();
             }
         }
 
@@ -763,7 +763,7 @@ namespace Sunny.UI
                                     PointF pt3 = new PointF(p.X + series.SymbolSize, p.Y);
                                     PointF pt4 = new PointF(p.X, p.Y + series.SymbolSize);
                                     PointF[] pts = { pt1, pt2, pt3, pt4, pt1 };
-                                    g.SetHighQuality();
+                                    g.Smooth();
                                     using GraphicsPath path = pts.Path();
                                     g.FillPath(brush.SetColor(FillColor), path);
                                     g.DrawPath(pn, path);
@@ -775,19 +775,19 @@ namespace Sunny.UI
                                     PointF pt2 = new PointF(p.X - series.SymbolSize * 0.866f, p.Y + series.SymbolSize * 0.5f);
                                     PointF pt3 = new PointF(p.X + series.SymbolSize * 0.866f, p.Y + series.SymbolSize * 0.5f);
                                     PointF[] pts = { pt1, pt2, pt3, pt1 };
-                                    g.SetHighQuality();
+                                    g.Smooth();
                                     using GraphicsPath path = pts.Path();
                                     g.FillPath(brush.SetColor(FillColor), path);
                                     g.DrawPath(pn, path);
                                 }
                                 break;
                             case UILinePointSymbol.Circle:
-                                g.SetHighQuality();
+                                g.Smooth();
                                 g.FillEllipse(brush.SetColor(FillColor), p.X - series.SymbolSize, p.Y - series.SymbolSize, series.SymbolSize * 2, series.SymbolSize * 2);
                                 g.DrawEllipse(pn, p.X - series.SymbolSize, p.Y - series.SymbolSize, series.SymbolSize * 2, series.SymbolSize * 2);
                                 break;
                             case UILinePointSymbol.Round:
-                                g.SetHighQuality();
+                                g.Smooth();
                                 g.FillEllipse(brush.SetColor(color), p.X - series.SymbolSize, p.Y - series.SymbolSize, series.SymbolSize * 2, series.SymbolSize * 2);
                                 break;
                             case UILinePointSymbol.Plus:
@@ -795,7 +795,7 @@ namespace Sunny.UI
                                 g.DrawLine(pn, p.X, p.Y - series.SymbolSize, p.X, p.Y + series.SymbolSize);
                                 break;
                             case UILinePointSymbol.Star:
-                                g.SetHighQuality();
+                                g.Smooth();
                                 g.DrawLine(pn, p.X, p.Y - series.SymbolSize, p.X, p.Y + series.SymbolSize);
                                 g.DrawLine(pn, p.X - series.SymbolSize * 0.866f, p.Y + series.SymbolSize * 0.5f,
                                     p.X + series.SymbolSize * 0.866f, p.Y - series.SymbolSize * 0.5f);
@@ -805,7 +805,7 @@ namespace Sunny.UI
                         }
                     }
 
-                    g.SetDefaultQuality();
+                    g.Default();
                 }
             }
         }
@@ -1368,7 +1368,7 @@ namespace Sunny.UI
             if (IsMouseDown)
             {
                 Color color = Color.FromArgb(50, UIColor.Blue);
-                g.SetDefaultQuality();
+                g.Default();
 
                 switch (MouseDownType)
                 {

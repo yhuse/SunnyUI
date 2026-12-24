@@ -685,7 +685,7 @@ namespace Sunny.UI
             {
                 if (AllowShowTitle)
                 {
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     if (TitlePainting != null)
                     {
                         ColorEventArgs ce = new ColorEventArgs(TitleFillColor);
@@ -700,7 +700,7 @@ namespace Sunny.UI
 
                 if (RectSides != ToolStripStatusLabelBorderSides.None)
                 {
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     pen.SetColor(RectColor);
                     if (RectSides.GetValue(ToolStripStatusLabelBorderSides.Left))
                         e.Graphics.DrawLine(pen, 0, 0, 0, Height - 1);
@@ -732,12 +732,12 @@ namespace Sunny.UI
                 {
                     if (InControlBox)
                     {
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                         brush.SetColor(ControlBoxCloseFillHoverColor);
                         e.Graphics.FillRectangle(brush, ControlBoxRect);
                     }
 
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     pen.SetColor(controlBoxForeColor);
                     e.Graphics.DrawLine(pen,
                         ControlBoxRect.Left + ControlBoxRect.Width / 2 - 5,
@@ -755,14 +755,14 @@ namespace Sunny.UI
                 {
                     if (InExtendBox)
                     {
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                         brush.SetColor(ControlBoxFillHoverColor);
                         e.Graphics.FillRectangle(brush, ExtendBoxRect);
                     }
 
                     if (ExtendSymbol == 0)
                     {
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                         pen.SetColor(controlBoxForeColor);
                         e.Graphics.DrawLine(pen,
                             ExtendBoxRect.Left + ExtendBoxRect.Width / 2 - 5 - 1,
@@ -782,7 +782,7 @@ namespace Sunny.UI
                     }
                 }
 
-                e.Graphics.SetDefaultQuality();
+                e.Graphics.Default();
             }
             catch (Exception ex)
             {

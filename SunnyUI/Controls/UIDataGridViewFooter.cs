@@ -95,7 +95,7 @@ namespace Sunny.UI
             if (dgv.ColumnCount <= 0) return;
             if (dgv.RowCount <= 0) return;
 
-            g.SetDefaultQuality();
+            g.Default();
             pen.SetColor(dgv.GridColor);
 
             foreach (DataGridViewColumn column in dgv.Columns)

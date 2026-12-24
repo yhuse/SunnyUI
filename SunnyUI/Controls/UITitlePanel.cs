@@ -143,11 +143,11 @@ namespace Sunny.UI
 
             Color color = Enabled ? TitleColor : UIDisableColor.Fill;
             brush.SetColor(color);
-            g.SetHighQuality();
+            g.Smooth();
             g.FillPath(brush, path1);
             if (Height > TitleHeight)
             {
-                g.SetDefaultQuality();
+                g.Default();
                 pen.SetColor(RectColor);
                 g.DrawLine(pen, 0, TitleHeight, Width, TitleHeight);
             }
@@ -156,7 +156,7 @@ namespace Sunny.UI
             g.DrawString(Text, Font, color, new Rectangle(_titleInterval, 0, Width - _titleInterval * 2 - (ShowCollapse || ShowClose ? 24 : 0), TitleHeight), TextAlignment);
 
             brush.SetColor(UIStyles.ActiveStyleColor.ButtonFillHoverColor);
-            g.SetHighQuality();
+            g.Smooth();
             if (ShowCollapse)
             {
                 if (InControlBox)

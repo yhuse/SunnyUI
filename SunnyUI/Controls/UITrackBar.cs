@@ -159,7 +159,7 @@ namespace Sunny.UI
         protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             g.Clear(fillColor);
-            g.SetHighQuality();
+            g.Smooth();
             if (Direction == BarDirection.Horizontal)
             {
                 brush.SetColor(rectDisableColor);
@@ -202,9 +202,9 @@ namespace Sunny.UI
                 g.FillRoundRectangle(brush, new Rectangle(pos, (Height - BarSize) / 2, 10, BarSize), 5);
 
                 using Pen pn = new Pen(rectColor, 2);
-                g.SetHighQuality();
+                g.Smooth();
                 g.DrawRoundRectangle(pn, new Rectangle(pos + 1, (Height - BarSize) / 2 + 1, 8, BarSize - 2), 5);
-                g.SetDefaultQuality();
+                g.Default();
             }
 
             if (Direction == BarDirection.Vertical)
@@ -223,9 +223,9 @@ namespace Sunny.UI
                 g.FillRoundRectangle(brush, new Rectangle((Width - BarSize) / 2, Height - len - 10 - 1, BarSize, 10), 5);
 
                 using Pen pn = new Pen(rectColor, 2);
-                g.SetHighQuality();
+                g.Smooth();
                 g.DrawRoundRectangle(pn, new Rectangle((Width - BarSize) / 2 + 1, Height - len - 10, BarSize - 2, 8), 5);
-                g.SetDefaultQuality();
+                g.Default();
             }
 
             if (Direction == BarDirection.VerticalDown)
@@ -244,9 +244,9 @@ namespace Sunny.UI
                 g.FillRoundRectangle(brush, new Rectangle((Width - BarSize) / 2, len, BarSize, 10), 5);
 
                 using Pen pn = new Pen(rectColor, 2);
-                g.SetHighQuality();
+                g.Smooth();
                 g.DrawRoundRectangle(pn, new Rectangle((Width - BarSize) / 2 + 1, len + 1, BarSize - 2, 8), 5);
-                g.SetDefaultQuality();
+                g.Default();
             }
         }
 

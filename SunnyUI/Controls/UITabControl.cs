@@ -714,7 +714,7 @@ namespace Sunny.UI
 
                 Size sf = TextRenderer.MeasureText(TabPages[index].Text, Font);
                 // 绘制标题
-                e.Graphics.SetDefaultQuality();
+                e.Graphics.Default();
                 e.Graphics.FillRectangle(brush.SetColor(tabBackColor), TabRect);
 
                 // 绘制背景
@@ -767,10 +767,10 @@ namespace Sunny.UI
                     int x = TabRect.Width - 1 - 2 - sfMax;
                     if (showActiveCloseButton || ShowCloseButton) x -= 24;
                     int y = 1 + 1;
-                    e.Graphics.SetHighQuality();
+                    e.Graphics.Smooth();
                     e.Graphics.FillEllipse(brush.SetColor(TipsColor), TabRect.Left + x - 1, y, sfMax, sfMax);
                     e.Graphics.DrawString(TipsText, TempFont, TipsForeColor, new Rectangle(TabRect.Left + x, y, sfMax, sfMax), ContentAlignment.MiddleCenter);
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                 }
 
                 if (index <= TabCount - 2 && ShowTabDivider)
@@ -779,7 +779,7 @@ namespace Sunny.UI
                         tabUnSelectedForeColor.B);
                     if (index != tabIdx)
                     {
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                         using Pen pen = new Pen(color);
                         e.Graphics.DrawLine(pen, TabRect.Right - 1, TabRect.Center().Y - TabRect.Height / 4.0f,
                             TabRect.Right - 1, TabRect.Center().Y + TabRect.Height / 4.0f);

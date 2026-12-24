@@ -126,7 +126,7 @@ namespace Sunny.UI
             int left = 16 + Value * (Width - 32) / Maximum;
             int width = BoundsWidth * (Width - 32) / Maximum;
 
-            g.SetHighQuality();
+            g.Smooth();
             int h = Math.Min(Height, FillHeight);
             brush.SetColor(clr);
             g.FillRoundRectangle(brush, new Rectangle(left, Height / 2 - h / 2, width, h), 5);
@@ -216,10 +216,10 @@ namespace Sunny.UI
                 clrArrow = fillPressColor;
             }
 
-            g.SetDefaultQuality();
+            g.Default();
             using var brush = new SolidBrush(fillColor);
             g.FillRectangle(brush, isUp ? GetUpRect() : GetDownRect());
-            g.SetHighQuality();
+            g.Smooth();
             using var pen = new Pen(clrArrow, 2);
             Point pt1, pt2, pt3;
             if (!isUp)
@@ -236,7 +236,7 @@ namespace Sunny.UI
             }
 
             g.DrawLines(pen, new[] { pt1, pt2, pt3 });
-            g.SetDefaultQuality();
+            g.Default();
         }
 
         private bool inLeftArea, inRightArea, inCenterArea;

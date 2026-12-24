@@ -156,7 +156,7 @@ namespace Sunny.UI
             {
                 if (ShowTitle)
                 {
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     e.Graphics.FillRectangle(brush, 0, 0, Width, TitleHeight);
                     e.Graphics.DrawLine(pen, 0, titleHeight, Width, titleHeight);
                 }
@@ -201,7 +201,7 @@ namespace Sunny.UI
 
                 if (ControlBoxLeft != Width)
                 {
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     e.Graphics.FillRectangle(brush.SetColor(TitleColor), new Rectangle(ControlBoxLeft, 1, Width, TitleHeight - 2));
                 }
 
@@ -209,7 +209,7 @@ namespace Sunny.UI
                 {
                     if (InControlBox)
                     {
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                         brush.SetColor(ControlBoxCloseFillHoverColor);
                         if (WindowState == FormWindowState.Maximized)
                         {
@@ -221,7 +221,7 @@ namespace Sunny.UI
                         }
                     }
 
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     pen.SetColor(controlBoxForeColor);
                     e.Graphics.DrawLine(pen,
                         ControlBoxRect.Left + ControlBoxRect.Width / 2 - 5,
@@ -239,12 +239,12 @@ namespace Sunny.UI
                 {
                     if (InMaxBox)
                     {
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                         e.Graphics.FillRectangle(brush.SetColor(ControlBoxFillHoverColor), MaximizeBoxRect);
                     }
 
                     pen.SetColor(controlBoxForeColor);
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     if (WindowState == FormWindowState.Maximized)
                     {
                         e.Graphics.DrawRectangle(pen,
@@ -290,11 +290,11 @@ namespace Sunny.UI
                 {
                     if (InMinBox)
                     {
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                         e.Graphics.FillRectangle(brush.SetColor(ControlBoxFillHoverColor), MinimizeBoxRect);
                     }
 
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     pen.SetColor(controlBoxForeColor);
                     e.Graphics.DrawLine(pen,
                         MinimizeBoxRect.Left + MinimizeBoxRect.Width / 2 - 6,
@@ -307,13 +307,13 @@ namespace Sunny.UI
                 {
                     if (InExtendBox)
                     {
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                         e.Graphics.FillRectangle(brush.SetColor(ControlBoxFillHoverColor), ExtendBoxRect);
                     }
 
                     if (ExtendSymbol == 0)
                     {
-                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.Default();
                         pen.SetColor(controlBoxForeColor);
                         e.Graphics.DrawLine(pen,
                             ExtendBoxRect.Left + ExtendBoxRect.Width / 2 - 5 - 1,
@@ -333,7 +333,7 @@ namespace Sunny.UI
                     }
                 }
 
-                e.Graphics.SetDefaultQuality();
+                e.Graphics.Default();
             }
             catch (Exception ex)
             {

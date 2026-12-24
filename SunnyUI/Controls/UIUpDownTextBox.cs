@@ -324,7 +324,7 @@ namespace Sunny.UI
                 //IsRadius为False时，显示下侧边线
                 bool ShowRectBottom = RectSides.GetValue(ToolStripStatusLabelBorderSides.Bottom);
 
-                g.SetDefaultQuality();
+                g.Default();
                 if (ShowRectLeft)
                     g.DrawLine(pen, RectSize - 1, 0, RectSize - 1, Height);
                 if (ShowRectTop)
@@ -336,7 +336,7 @@ namespace Sunny.UI
             }
             else
             {
-                g.SetHighQuality();
+                g.Smooth();
                 g.DrawPath(pen, path);
                 PaintRectDisableSides(g, pen);
             }
@@ -365,7 +365,7 @@ namespace Sunny.UI
             var showRadius = RadiusSides > 0 && Radius > 0;//肯定少有一个角显示圆角
             if (!showRadius) return;
 
-            g.SetDefaultQuality();
+            g.Default();
             pen.SetColor(GetFillColor());
             if (!ShowRectLeft && !RadiusLeftBottom && !RadiusLeftTop)
             {

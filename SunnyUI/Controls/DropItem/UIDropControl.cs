@@ -454,7 +454,7 @@ namespace Sunny.UI
                     g.DrawString(Watermark, Font, WatermarkColor, ClientRectangle, TextAlignment, 5);
             }
 
-            g.SetHighQuality();
+            g.Smooth();
             brush.SetColor(GetFillColor());
             g.FillEllipse(brush, new Rectangle(Width - Padding.Right - 1, 2, Padding.Right - 1, Height - 4));
             Color color = GetRectColor();

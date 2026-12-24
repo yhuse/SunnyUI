@@ -135,7 +135,7 @@ namespace Sunny.UI
         /// <inheritdoc/>
         protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
-            g.SetHighQuality();
+            g.Smooth();
             brush.SetColor(fillColor);
             g.FillPath(brush, path);
         }
@@ -296,13 +296,13 @@ namespace Sunny.UI
                 {
                     if (legend.Style == UILegendStyle.Rectangle)
                     {
-                        g.SetHighQuality();
+                        g.Smooth();
                         g.FillRoundRectangle(brush.SetColor(color), (int)startLeft, (int)top + 1, 18,
                             (int)oneHeight - 2, 5);
-                        g.SetDefaultQuality();
+                        g.Default();
                     }
 
-                    g.SetDefaultQuality();
+                    g.Default();
                     if (legend.Style == UILegendStyle.Line)
                         g.DrawLine(pen.SetColor(color), startLeft, top + oneHeight / 2, startLeft + 18, top + oneHeight / 2);
 
@@ -315,13 +315,13 @@ namespace Sunny.UI
                 {
                     if (legend.Style == UILegendStyle.Rectangle)
                     {
-                        g.SetHighQuality();
+                        g.Smooth();
                         g.FillRoundRectangle(brush.SetColor(color), (int)left, (int)startTop + 1, 18,
                             (int)oneHeight - 2, 5);
-                        g.SetDefaultQuality();
+                        g.Default();
                     }
 
-                    g.SetDefaultQuality();
+                    g.Default();
                     if (legend.Style == UILegendStyle.Line)
                         g.DrawLine(pen.SetColor(color), left, startTop, left + 18, startTop + oneHeight / 2);
 

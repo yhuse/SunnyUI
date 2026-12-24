@@ -219,9 +219,9 @@ namespace Sunny.UI
                     using (Graphics g1 = bmp.Graphics())
                     using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, 0), new Point(w, 0), rectColor, fillColor))
                     {
-                        g1.SetHighQuality();
+                        g1.Smooth();
                         g1.FillRectangle(lgb, new Rectangle(0, 0, w, Height * 2));
-                        g1.SetDefaultQuality();
+                        g1.Default();
                         e.Graphics.DrawImage(bmp, new Rectangle(Width - w * 2 - 8, -5, w, Height + 50), new Rectangle(0, 5, w, Height + 20), GraphicsUnit.Pixel);
                     }
 
@@ -229,13 +229,13 @@ namespace Sunny.UI
                     using (Graphics g1 = bmp.Graphics())
                     using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, 0), new Point(w, 0), fillColor, rectColor))
                     {
-                        g1.SetHighQuality();
+                        g1.Smooth();
                         g1.FillRectangle(lgb, new Rectangle(0, 0, w, Height * 2));
-                        g1.SetDefaultQuality();
+                        g1.Default();
                         e.Graphics.DrawImage(bmp, new Rectangle(Width - w - 8, -5, w, Height + 50), new Rectangle(0, 5, w, Height + 20), GraphicsUnit.Pixel);
                     }
 
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     e.Graphics.DrawRectangle(pen.SetColor(RectColor), new Rectangle(Width - pipeSize - 8, 0, pipeSize - 1, Height - 1));
 
                     rect = new Rectangle(Width - pipeSize - 8 - 2, 4, pipeSize + 4, 6);
@@ -266,7 +266,7 @@ namespace Sunny.UI
                     pt3 = new Point(Width - pipeSize - 8 + 2, Height / 2 + 4 + 5);
                     pt4 = new Point(Width - pipeSize - 8 - 7, Height / 2 + 4);
 
-                    e.Graphics.SetHighQuality();
+                    e.Graphics.Smooth();
                     e.Graphics.FillPolygon(brush.SetColor(rectColor), new PointF[] { pt1, pt2, pt3, pt4, pt1 });
 
                     break;
@@ -275,9 +275,9 @@ namespace Sunny.UI
                     using (Graphics g1 = bmp.Graphics())
                     using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, 0), new Point(0, w), rectColor, fillColor))
                     {
-                        g1.SetHighQuality();
+                        g1.Smooth();
                         g1.FillRectangle(lgb, new Rectangle(0, 0, Width * 2, w));
-                        g1.SetDefaultQuality();
+                        g1.Default();
                         e.Graphics.DrawImage(bmp, new Rectangle(-5, 8, Width + 50, w), new Rectangle(5, 0, Width + 20, w), GraphicsUnit.Pixel);
                     }
 
@@ -285,13 +285,13 @@ namespace Sunny.UI
                     using (Graphics g1 = bmp.Graphics())
                     using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, 0), new Point(0, w), fillColor, rectColor))
                     {
-                        g1.SetHighQuality();
+                        g1.Smooth();
                         g1.FillRectangle(lgb, new Rectangle(0, 0, Width * 2, w));
-                        g1.SetDefaultQuality();
+                        g1.Default();
                         e.Graphics.DrawImage(bmp, new Rectangle(-5, w + 8, Width + 50, w), new Rectangle(5, 0, Width + 20, w), GraphicsUnit.Pixel);
                     }
 
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     e.Graphics.DrawRectangle(pen.SetColor(RectColor), new Rectangle(0, 8, Width - 1, pipeSize - 1));
 
                     rect = new Rectangle(4, 8 - 2, 6, pipeSize + 4);
@@ -322,7 +322,7 @@ namespace Sunny.UI
                     pt3 = new Point(Width / 2 + 4 + 5, pipeSize + 8 - 2);
                     pt4 = new Point(Width / 2 + 4, pipeSize + 8 + 7);
 
-                    e.Graphics.SetHighQuality();
+                    e.Graphics.Smooth();
                     e.Graphics.FillPolygon(brush.SetColor(rectColor), new PointF[] { pt1, pt2, pt3, pt4, pt1 });
                     break;
                 case UIValveDirection.Right:
@@ -330,9 +330,9 @@ namespace Sunny.UI
                     using (Graphics g1 = bmp.Graphics())
                     using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, 0), new Point(w, 0), rectColor, fillColor))
                     {
-                        g1.SetHighQuality();
+                        g1.Smooth();
                         g1.FillRectangle(lgb, new Rectangle(0, 0, w, Height * 2));
-                        g1.SetDefaultQuality();
+                        g1.Default();
                         e.Graphics.DrawImage(bmp, new Rectangle(8, -5, w, Height + 50), new Rectangle(0, 5, w, Height + 20), GraphicsUnit.Pixel);
                     }
 
@@ -340,13 +340,13 @@ namespace Sunny.UI
                     using (Graphics g1 = bmp.Graphics())
                     using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, 0), new Point(w, 0), fillColor, rectColor))
                     {
-                        g1.SetHighQuality();
+                        g1.Smooth();
                         g1.FillRectangle(lgb, new Rectangle(0, 0, w, Height * 2));
-                        g1.SetDefaultQuality();
+                        g1.Default();
                         e.Graphics.DrawImage(bmp, new Rectangle(w + 8, -5, w, Height + 50), new Rectangle(0, 5, w, Height + 20), GraphicsUnit.Pixel);
                     }
 
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     e.Graphics.DrawRectangle(pen.SetColor(RectColor), new Rectangle(8, 0, pipeSize - 1, Height - 1));
 
                     rect = new Rectangle(8 - 2, 4, pipeSize + 4, 6);
@@ -376,7 +376,7 @@ namespace Sunny.UI
                     pt2 = new Point(pipeSize + 8 - 2, Height / 2 - 5 - 5);
                     pt3 = new Point(pipeSize + 8 - 2, Height / 2 + 4 + 5);
                     pt4 = new Point(pipeSize + 8 + 7, Height / 2 + 4);
-                    e.Graphics.SetHighQuality();
+                    e.Graphics.Smooth();
                     e.Graphics.FillPolygon(brush.SetColor(rectColor), new PointF[] { pt1, pt2, pt3, pt4, pt1 });
                     break;
                 case UIValveDirection.Top:
@@ -384,9 +384,9 @@ namespace Sunny.UI
                     using (Graphics g1 = bmp.Graphics())
                     using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, 0), new Point(0, w), rectColor, fillColor))
                     {
-                        g1.SetHighQuality();
+                        g1.Smooth();
                         g1.FillRectangle(lgb, new Rectangle(0, 0, Width * 2, w));
-                        g1.SetDefaultQuality();
+                        g1.Default();
                         e.Graphics.DrawImage(bmp, new Rectangle(-5, Height - w * 2 - 8, Width + 50, w), new Rectangle(5, 0, Width + 20, w), GraphicsUnit.Pixel);
                     }
 
@@ -394,13 +394,13 @@ namespace Sunny.UI
                     using (Graphics g1 = bmp.Graphics())
                     using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, 0), new Point(0, w), fillColor, rectColor))
                     {
-                        g1.SetHighQuality();
+                        g1.Smooth();
                         g1.FillRectangle(lgb, new Rectangle(0, 0, Width * 2, w));
-                        g1.SetDefaultQuality();
+                        g1.Default();
                         e.Graphics.DrawImage(bmp, new Rectangle(-5, Height - w - 8, Width + 50, w), new Rectangle(5, 0, Width + 20, w), GraphicsUnit.Pixel);
                     }
 
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     e.Graphics.DrawRectangle(pen.SetColor(RectColor), new Rectangle(0, Height - pipeSize - 8, Width - 1, pipeSize - 1));
 
                     rect = new Rectangle(4, Height - pipeSize - 8 - 2, 6, pipeSize + 4);
@@ -430,7 +430,7 @@ namespace Sunny.UI
                     pt2 = new Point(Width / 2 - 5 - 5, Height - pipeSize - 8 + 2);
                     pt3 = new Point(Width / 2 + 4 + 5, Height - pipeSize - 8 + 2);
                     pt4 = new Point(Width / 2 + 4, Height - pipeSize - 8 - 7);
-                    e.Graphics.SetHighQuality();
+                    e.Graphics.Smooth();
                     e.Graphics.FillPolygon(brush.SetColor(rectColor), new PointF[] { pt1, pt2, pt3, pt4, pt1 });
                     break;
             }

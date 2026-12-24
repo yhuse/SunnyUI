@@ -189,7 +189,7 @@ namespace Sunny.UI
 
             //画图片背景线
             using Pen pen = new Pen(Color.Black);
-            g.SetHighQuality();
+            g.Smooth();
             for (int i = 0; i < 5; i++)
             {
                 int x1 = random.Next(image.Width);
@@ -199,7 +199,7 @@ namespace Sunny.UI
 
                 g.DrawLine(pen, x1, y1, x2, y2);
             }
-            g.SetDefaultQuality();
+            g.Default();
 
             //画图片的前景噪音点
             for (int i = 0; i < 30; i++)
@@ -228,7 +228,7 @@ namespace Sunny.UI
             // 将位图背景填充为白色
             using Graphics graph = Graphics.FromImage(destBmp);
             using var brush = new SolidBrush(fillColor);
-            graph.SetDefaultQuality();
+            graph.Default();
             graph.FillRectangle(brush, 0, 0, destBmp.Width, destBmp.Height);
             double dBaseAxisLen = bXDir ? (double)destBmp.Height : (double)destBmp.Width;
             for (int i = 0; i < destBmp.Width; i++)

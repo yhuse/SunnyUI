@@ -379,7 +379,7 @@ namespace Sunny.UI
 
                 if (index == SelectedIndex)
                 {
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     // 绘制Tab选中背景色
                     e.Graphics.FillRectangle(brush.SetColor(TabSelectedColor), TabRect.X, TabRect.Y, TabRect.Width, TabRect.Height + 4);
 

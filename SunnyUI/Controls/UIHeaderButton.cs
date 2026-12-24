@@ -646,7 +646,7 @@ namespace Sunny.UI
 
             Color color = GetForeColor();
             using var brush = new SolidBrush(color);
-            e.Graphics.SetHighQuality();
+            e.Graphics.Smooth();
             switch (textImageRelation)
             {
                 case TextImageRelation.TextAboveImage:
@@ -753,7 +753,7 @@ namespace Sunny.UI
 
             if (Enabled && ShowTips && !string.IsNullOrEmpty(TipsText))
             {
-                e.Graphics.SetHighQuality();
+                e.Graphics.Smooth();
                 using var TempFont = TipsFont.DPIScaleFont(TipsFont.Size);
                 Size sf = TextRenderer.MeasureText(TipsText, TempFont);
                 int sfMax = Math.Max(sf.Width, sf.Height);
@@ -763,7 +763,7 @@ namespace Sunny.UI
                 e.Graphics.DrawString(TipsText, TempFont, TipsForeColor, new Rectangle(x, y, sfMax, sfMax), ContentAlignment.MiddleCenter);
             }
 
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
         }
 
         [DefaultValue(null)]

@@ -140,7 +140,7 @@ namespace Sunny.UI
             }
 
             using var brush = new SolidBrush(MarkColor);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             switch (markPos)
             {
                 case UIMarkPos.Left: e.Graphics.FillRectangle(brush, 0, 0, MarkSize, Height); break;

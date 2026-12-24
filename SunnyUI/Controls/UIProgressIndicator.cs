@@ -95,13 +95,13 @@ namespace Sunny.UI
         protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             int circleSize = Math.Min(Width, Height).Div(6);
-            g.SetHighQuality();
+            g.Smooth();
 
             if (image == null)
             {
                 image = new Bitmap(Width, Height);
                 using Graphics ig = image.Graphics();
-                ig.SetHighQuality();
+                ig.Smooth();
                 for (int i = 0; i < 8; i++)
                 {
                     Point pt = GetPoint(i, circleSize);

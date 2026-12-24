@@ -210,7 +210,7 @@ namespace Sunny.UI
             var bounds = new Rectangle(e.Bounds.Left, e.Bounds.Top, e.Bounds.Width - 1, e.Bounds.Height - 1);
             using var pen = new Pen(RectColor);
             using var brush = new SolidBrush(BackColor);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             e.Graphics.FillRectangle(brush, bounds);
             e.Graphics.DrawRectangle(pen, bounds);
             using var TempFont = Font.DPIScaleFont(Font.Size);
@@ -239,7 +239,7 @@ namespace Sunny.UI
                 if (titleSize.Height > 0)
                 {
                     pen.SetColor(ForeColor);
-                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.Default();
                     e.Graphics.DrawLine(pen, symbolWidth == 0 ? 5 : symbolWidth + 5, 5 + titleSize.Height + 3,
                         e.Bounds.Width - 5, 5 + titleSize.Height + 3);
                 }

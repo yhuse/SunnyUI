@@ -209,7 +209,7 @@ namespace Sunny.UI
             ToolStripMenuItem stripItem = (ToolStripMenuItem)e.Item;
             Rectangle backRect = new Rectangle(e.Item.Bounds.Left + 2, e.Item.Bounds.Top - 2, e.Item.Bounds.Width - 4, e.Item.Bounds.Height);
             using var brush = new SolidBrush(ColorTable.MenuItemSelected);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             if (e.Item.Enabled)
             {
                 if (e.Item.Selected)

@@ -144,26 +144,6 @@ namespace Sunny.UI
         }
 
         /// <summary>
-        /// 开启高质量绘图
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="smooth">是否平滑</param>
-        /// <returns>绘图图面</returns>
-        public static Graphics Smooth(this Graphics g, bool smooth = true)
-        {
-            if (smooth)
-            {
-                g.SetHighQuality();
-            }
-            else
-            {
-                g.SetDefaultQuality();
-            }
-
-            return g;
-        }
-
-        /// <summary>
         /// 创建圆角路径
         /// </summary>
         /// <param name="g">绘图图面</param>
@@ -446,7 +426,7 @@ namespace Sunny.UI
         /// 设置GDI高质量模式抗锯齿
         /// </summary>
         /// <param name="g"></param>
-        public static Graphics SetHighQuality(this Graphics g)
+        public static Graphics Smooth(this Graphics g)
         {
             if (g == null) return null;
             //使绘图质量最高，即消除锯齿
@@ -460,7 +440,7 @@ namespace Sunny.UI
         /// 设置GDI默认值
         /// </summary>
         /// <param name="g"></param>
-        public static Graphics SetDefaultQuality(this Graphics g)
+        public static Graphics Default(this Graphics g)
         {
             if (g == null) return null;
             if (g.SmoothingMode != SmoothingMode.Default) g.SmoothingMode = SmoothingMode.Default;

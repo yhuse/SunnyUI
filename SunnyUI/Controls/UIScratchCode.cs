@@ -333,7 +333,7 @@ public partial class UIScratchCode : UIControl
         //图片背景色
         g.Clear(fillColor);
         using Pen pen = new Pen(rectColor);
-        g.SetHighQuality();
+        g.Smooth();
         g.DrawRoundRectangle(pen, new Rectangle(0, 0, image.Width - 1, image.Height - 1), Radius);
 
         //画图片背景线
@@ -347,7 +347,7 @@ public partial class UIScratchCode : UIControl
 
             g.DrawLine(pen, x1, y1, x2, y2);
         }
-        g.SetDefaultQuality();
+        g.Default();
 
         //画图片的前景噪音点
         for (int i = 0; i < 30; i++)

@@ -603,7 +603,7 @@ namespace Sunny.UI
 
             Color c = Color.FromArgb((int)Math.Floor(255f * m_opacity), m_selectedColor);
             using var brush = new SolidBrush(c);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
             e.Graphics.FillRectangle(brush, r);
 
             r.X += r.Width;
