@@ -454,68 +454,6 @@ namespace Sunny.UI
         }
 
         /// <summary>
-        /// 绘制闭合曲线
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="points">点列表</param>
-        /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawClosedCurve(this Graphics g, Color color, Point[] points, bool smooth = true)
-        {
-            g.Smooth(smooth);
-            g.DrawClosedCurve(GetPen(color), points);
-            g.Smooth(false);
-        }
-
-        /// <summary>
-        /// 绘制闭合曲线
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="points">点列表</param>
-        /// <param name="tension">张力</param>
-        /// <param name="fillmode">填充模式</param>
-        /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawClosedCurve(this Graphics g, Color color, Point[] points, float tension, FillMode fillmode, bool smooth = true)
-        {
-            g.Smooth(smooth);
-            g.DrawClosedCurve(GetPen(color), points, tension, fillmode);
-            g.Smooth(false);
-        }
-
-        /// <summary>
-        /// 填充闭合曲线
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="points">点列表</param>
-        /// <param name="smooth">平滑</param>
-        public static void FillClosedCurve(this Graphics g, Color color, Point[] points, bool smooth = true)
-        {
-            g.Smooth(smooth);
-            g.FillClosedCurve(GetBrush(color), points);
-            g.Smooth(false);
-        }
-
-        /// <summary>
-        /// 填充闭合曲线
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="points">点列表</param>
-        /// <param name="fillmode">填充模式</param>
-        /// <param name="tension">张力</param>
-        /// <param name="smooth">平滑</param>
-        public static void FillClosedCurve(this Graphics g, Color color, Point[] points, FillMode fillmode, float tension, bool smooth = true)
-        {
-            g.Smooth(smooth);
-            g.FillClosedCurve(GetBrush(color), points, fillmode, tension);
-            g.Smooth(false);
-        }
-
-        /// <summary>
         /// 填充路径
         /// </summary>
         /// <param name="g">绘图图元</param>

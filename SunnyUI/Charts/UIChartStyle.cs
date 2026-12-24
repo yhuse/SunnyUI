@@ -33,26 +33,20 @@ namespace Sunny.UI
 
         public int ColorCount => 11;
 
-        public virtual Color[] SeriesColor
+        public Color[] SeriesColor = new[]
         {
-            get
-            {
-                return new[]
-                {
-                    Color.FromArgb(241,42,38),
-                    Color.FromArgb(43,71,85),
-                    Color.FromArgb(69,161,168),
-                    Color.FromArgb(229,125,96),
-                    Color.FromArgb(125,200,175),
-                    Color.FromArgb(101,159,132),
-                    Color.FromArgb(216,130,27),
-                    Color.FromArgb(195,160,152),
-                    Color.FromArgb(109,112,115),
-                    Color.FromArgb(79,101,112),
-                    Color.FromArgb(193,204,211)
-                };
-            }
-        }
+            Color.FromArgb(241,42,38),
+            Color.FromArgb(43,71,85),
+            Color.FromArgb(69,161,168),
+            Color.FromArgb(229,125,96),
+            Color.FromArgb(125,200,175),
+            Color.FromArgb(101,159,132),
+            Color.FromArgb(216,130,27),
+            Color.FromArgb(195,160,152),
+            Color.FromArgb(109,112,115),
+            Color.FromArgb(79,101,112),
+            Color.FromArgb(193,204,211)
+        };
 
         public Color GetColor(int index)
         {
@@ -66,26 +60,20 @@ namespace Sunny.UI
 
     public class UILightChartStyle : UIChartStyle
     {
-        public override Color[] SeriesColor
-        {
-            get
+        public new Color[] SeriesColor = new[]
             {
-                return new[]
-                {
-                    Color.FromArgb(0,163,219),
-                    Color.FromArgb(0,199,235),
-                    Color.FromArgb(0,227,230),
-                    Color.FromArgb(131,232,187),
-                    Color.FromArgb(255,217,91),
-                    Color.FromArgb(255,153,120),
-                    Color.FromArgb(255,104,139),
-                    Color.FromArgb(245,89,168),
-                    Color.FromArgb(247,139,205),
-                    Color.FromArgb(241,185,242),
-                    Color.FromArgb(156,149,245)
-                };
-            }
-        }
+            Color.FromArgb(0,163,219),
+            Color.FromArgb(0,199,235),
+            Color.FromArgb(0,227,230),
+            Color.FromArgb(131,232,187),
+            Color.FromArgb(255,217,91),
+            Color.FromArgb(255,153,120),
+            Color.FromArgb(255,104,139),
+            Color.FromArgb(245,89,168),
+            Color.FromArgb(247,139,205),
+            Color.FromArgb(241,185,242),
+            Color.FromArgb(156,149,245)
+            };
     }
 
     public class UIDarkChartStyle : UIChartStyle
@@ -96,11 +84,7 @@ namespace Sunny.UI
 
         public override Color ToolTipShadowColor => Color.FromArgb(81, 81, 81);
 
-        public override Color[] SeriesColor
-        {
-            get
-            {
-                return new[]
+        public new Color[] SeriesColor = new[]
                 {
                     Color.FromArgb(242,99,95),
                     Color.FromArgb(103,154,160),
@@ -114,9 +98,8 @@ namespace Sunny.UI
                     Color.FromArgb(124,203,143),
                     Color.FromArgb(255,154,59)
                 };
-            }
-        }
     }
+
 
     public class UILiveChartStyle : UIChartStyle
     {
@@ -126,11 +109,7 @@ namespace Sunny.UI
 
         public override Color ToolTipShadowColor => Color.FromArgb(81, 81, 81);
 
-        public override Color[] SeriesColor
-        {
-            get
-            {
-                return new[]
+        public new Color[] SeriesColor = new[]
                 {
                     Color.FromArgb(33, 149, 242),
                     Color.FromArgb(254, 192, 7),
@@ -144,7 +123,5 @@ namespace Sunny.UI
                     Color.FromArgb(0,149,135),
                     Color.FromArgb(255,154,59)
                 };
-            }
-        }
     }
 }
