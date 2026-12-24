@@ -35,6 +35,22 @@ namespace Sunny.UI
     /// </summary>
     public static class GraphicsEx
     {
+        public static SolidBrush SetColor(this SolidBrush brush, Color color)
+        {
+            if (brush == null) return new SolidBrush(color);
+
+            brush.Color = color;
+            return brush;
+        }
+
+        public static Pen SetColor(this Pen pen, Color color)
+        {
+            if (pen == null) return new Pen(color);
+
+            pen.Color = color;
+            return pen;
+        }
+
         // GDI+ 的 Pen/Brush 不是线程安全的，缓存必须线程私有。等待窗等窗体在独立线程上绘制，
         // 进程级缓存会让两个线程同时使用同一个 GDI+ 对象，抛出“对象当前正在其他地方使用”。
         [ThreadStatic] private static Dictionary<Color, Pen> _pens;
@@ -1423,6 +1439,29 @@ namespace Sunny.UI
         /// 填充扇面区域
         /// </summary>
         /// <param name="g">绘图图元</param>
+        /// <param name="brush">笔刷</param>
+        /// <param name="center">中心点</param>
+        /// <param name="d1">距离1</param>
+        /// <param name="d2">距离2</param>
+        /// <param name="startAngle">起始角度</param>
+        /// <param name="sweepAngle">扫过角度</param>
+        public static void FillFan(this Graphics g, SolidBrush brush, Point center, float d1, float d2, float startAngle, float sweepAngle)
+        {
+            if (d1.Equals(0))
+            {
+                g.FillPie(brush, center.X - d2, center.Y - d2, d2 * 2, d2 * 2, startAngle, sweepAngle);
+            }
+            else
+            {
+                using GraphicsPath path = g.CreateFanPath(center, d1, d2, startAngle, sweepAngle);
+                g.FillPath(brush, path);
+            }
+        }
+
+        /// <summary>
+        /// 填充扇面区域
+        /// </summary>
+        /// <param name="g">绘图图元</param>
         /// <param name="color">颜色</param>
         /// <param name="center">中心点</param>
         /// <param name="d1">距离1</param>
@@ -1440,6 +1479,29 @@ namespace Sunny.UI
             {
                 using GraphicsPath path = g.CreateFanPath(center, d1, d2, startAngle, sweepAngle);
                 g.FillPath(color, path, smooth);
+            }
+        }
+
+        /// <summary>
+        /// 填充扇面区域
+        /// </summary>
+        /// <param name="g">绘图图元</param>
+        /// <param name="brush">笔刷</param>
+        /// <param name="center">中心点</param>
+        /// <param name="d1">距离1</param>
+        /// <param name="d2">距离2</param>
+        /// <param name="startAngle">起始角度</param>
+        /// <param name="sweepAngle">扫过角度</param>
+        public static void FillFan(this Graphics g, SolidBrush brush, PointF center, float d1, float d2, float startAngle, float sweepAngle)
+        {
+            if (d1.Equals(0))
+            {
+                g.FillPie(brush, center.X - d2, center.Y - d2, d2 * 2, d2 * 2, startAngle, sweepAngle);
+            }
+            else
+            {
+                using GraphicsPath path = g.CreateFanPath(center, d1, d2, startAngle, sweepAngle);
+                g.FillPath(brush, path);
             }
         }
 

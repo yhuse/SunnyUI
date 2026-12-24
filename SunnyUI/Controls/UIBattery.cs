@@ -207,22 +207,16 @@ namespace Sunny.UI
             fillColor = uiColor.BatteryFillColor;
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
-            g.FillPath(fillColor, path);
+            g.SetHighQuality();
+            brush.SetColor(fillColor);
+            g.FillPath(brush, path);
         }
 
-        /// <summary>
-        /// 绘制前景颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFore(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             var fa_battery_empty = 0xf244;
             var fa_battery_quarter = 0xf243;

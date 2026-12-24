@@ -208,7 +208,8 @@ namespace Sunny.UI
             }
         }
 
-        protected override void OnPaintFore(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             if (ShowText)
             {
@@ -235,12 +236,8 @@ namespace Sunny.UI
 
         public event OnValueChanged ValueChanged;
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             int iin = Math.Min(inner, outer);
             int iou = Math.Max(inner, outer);
@@ -252,8 +249,11 @@ namespace Sunny.UI
             inner = iin;
             outer = iou;
 
-            g.FillFan(ProcessBackColor, ClientRectangle.Center(), Inner, Outer, StartAngle - 90, SweepAngle);
-            g.FillFan(ProcessColor, ClientRectangle.Center(), Inner, Outer, StartAngle - 90, Value * 1.0f / Maximum * SweepAngle);
+            brush.SetColor(ProcessBackColor);
+            g.FillFan(brush, ClientRectangle.Center(), Inner, Outer, StartAngle - 90, SweepAngle);
+
+            brush.SetColor(ProcessColor);
+            g.FillFan(brush, ClientRectangle.Center(), Inner, Outer, StartAngle - 90, Value * 1.0f / Maximum * SweepAngle);
         }
 
         /// <summary>

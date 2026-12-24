@@ -186,12 +186,8 @@ namespace Sunny.UI
         /// </summary>
         public event EventHandler CheckedChanged;
 
-        /// <summary>
-        /// 绘制前景颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFore(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             //填充文字
             Color color = ForeColor;
@@ -200,21 +196,20 @@ namespace Sunny.UI
             g.DrawString(Text, Font, color, rect, ContentAlignment.MiddleLeft);
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             int ImageSize = CheckBoxSize;
             //图标
             float top = (Height - ImageSize) / 2.0f;
             float left = Text.IsValid() ? ImageInterval : (Width - ImageSize) / 2.0f;
             Color color = Enabled ? fillColor : foreDisableColor;
+            g.SetHighQuality();
+
             if (Checked)
             {
-                g.FillRoundRectangle(color, new Rectangle((int)left, (int)top, ImageSize, ImageSize), 1);
+                brush.SetColor(color);
+                g.FillRoundRectangle(brush, new Rectangle((int)left, (int)top, ImageSize, ImageSize), 1);
                 color = BackColor.IsValid() ? BackColor : Color.White;
                 Point pt2 = new Point((int)(left + ImageSize * 2 / 5.0f), (int)(top + ImageSize * 3 / 4.0f) - (ImageSize.Div(10)));
                 Point pt1 = new Point((int)left + 2 + ImageSize.Div(10), pt2.Y - (pt2.X - 2 - ImageSize.Div(10) - (int)left));
@@ -228,9 +223,10 @@ namespace Sunny.UI
             }
             else
             {
-                Pen pn = GraphicsEx.GetPen(color);
-                g.DrawRoundRectangle(pn, new Rectangle((int)left + 1, (int)top + 1, ImageSize - 2, ImageSize - 2), 1);
-                g.DrawRectangle(pn, new Rectangle((int)left + 2, (int)top + 2, ImageSize - 4, ImageSize - 4));
+                pen.SetColor(color);
+                g.DrawRoundRectangle(pen, new Rectangle((int)left + 1, (int)top + 1, ImageSize - 2, ImageSize - 2), 1);
+                g.SetDefaultQuality();
+                g.DrawRectangle(pen, new Rectangle((int)left + 2, (int)top + 2, ImageSize - 4, ImageSize - 4));
             }
         }
 

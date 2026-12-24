@@ -18,7 +18,7 @@
  *
  * 2021-04-20: V3.0.3 增加文件说明
  * 2021-09-24: V3.0.7 文字显示方向与Column列显示方向一致
- * 2021-11-22: V3.0.9 修复一处可能不显示的问题 
+ * 2021-11-22: V3.0.9 修复一处可能不显示的问题
  * 2022-09-05: V3.2.3 重构文字显示
  * 2023-05-15: V3.3.6 重构DrawString函数
  * 2024-06-01: V3.6.6 增加绑定列的ColumnName或者DataPropertyName都可以显示
@@ -88,79 +88,79 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 绘制前景颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFore(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
-            if (dgv != null && dgv.ColumnCount > 0 && dgv.RowCount > 0)
+            if (dgv == null) return;
+            if (dgv.ColumnCount <= 0) return;
+            if (dgv.RowCount <= 0) return;
+
+            g.SetDefaultQuality();
+            pen.SetColor(dgv.GridColor);
+
+            foreach (DataGridViewColumn column in dgv.Columns)
             {
-                foreach (DataGridViewColumn column in dgv.Columns)
+                bool ShowGridLine = dgv.CellBorderStyle == DataGridViewCellBorderStyle.Single;
+                Rectangle rect = dgv.GetColumnDisplayRectangle(column.Index, false);
+                if (rect.Width == 0) continue;
+                rect = new Rectangle(rect.Right - column.Width, rect.Top, column.Width, rect.Height);
+                int minLeft = ShowGridLine ? 1 : 0;
+
+                if (rect.Left == minLeft && rect.Width == 0) continue;
+                if (rect.Left >= minLeft && ShowGridLine)
                 {
-                    bool ShowGridLine = dgv.CellBorderStyle == DataGridViewCellBorderStyle.Single;
-                    Rectangle rect = dgv.GetColumnDisplayRectangle(column.Index, false);
-                    if (rect.Width == 0) continue;
-                    rect = new Rectangle(rect.Right - column.Width, rect.Top, column.Width, rect.Height);
-                    int minleft = ShowGridLine ? 1 : 0;
+                    g.DrawLine(pen, rect.Left - minLeft, 0, rect.Left - minLeft, Height);
+                    g.DrawLine(pen, rect.Right - minLeft, 0, rect.Right - minLeft, Height);
+                }
 
-                    if (rect.Left == minleft && rect.Width == 0) continue;
-                    if (rect.Left >= minleft && ShowGridLine)
-                    {
-                        g.DrawLine(dgv.GridColor, rect.Left - minleft, 0, rect.Left - minleft, Height);
-                        g.DrawLine(dgv.GridColor, rect.Right - minleft, 0, rect.Right - minleft, Height);
-                    }
+                string str = this[column.Name];
+                if (str.IsNullOrEmpty()) str = this[column.DataPropertyName];
+                if (str.IsNullOrEmpty()) continue;
 
-                    string str = this[column.Name];
-                    if (str.IsNullOrEmpty()) str = this[column.DataPropertyName];
-                    if (str.IsNullOrEmpty()) continue;
+                var align = column.DefaultCellStyle.Alignment;
+                if (rect.Left == 0 && rect.Width == 0) continue;
+                switch (align)
+                {
+                    case DataGridViewContentAlignment.NotSet:
+                    case DataGridViewContentAlignment.TopLeft:
+                    case DataGridViewContentAlignment.MiddleLeft:
+                    case DataGridViewContentAlignment.BottomLeft:
+                        if (rect.Left == minLeft && rect.Width < column.Width)
+                        {
+                            g.DrawString(str, Font, ForeColor, new Rectangle(rect.Width - column.Width, 0, Width, Height), ContentAlignment.MiddleLeft);
+                        }
+                        else
+                        {
+                            g.DrawString(str, Font, ForeColor, new Rectangle(rect.Left, 0, Width, Height), ContentAlignment.MiddleLeft);
+                        }
 
-                    var align = column.DefaultCellStyle.Alignment;
-                    if (rect.Left == 0 && rect.Width == 0) continue;
-                    switch (align)
-                    {
-                        case DataGridViewContentAlignment.NotSet:
-                        case DataGridViewContentAlignment.TopLeft:
-                        case DataGridViewContentAlignment.MiddleLeft:
-                        case DataGridViewContentAlignment.BottomLeft:
-                            if (rect.Left == minleft && rect.Width < column.Width)
-                            {
-                                g.DrawString(str, Font, ForeColor, new Rectangle(rect.Width - column.Width, 0, Width, Height), ContentAlignment.MiddleLeft);
-                            }
-                            else
-                            {
-                                g.DrawString(str, Font, ForeColor, new Rectangle(rect.Left, 0, Width, Height), ContentAlignment.MiddleLeft);
-                            }
+                        break;
+                    case DataGridViewContentAlignment.TopCenter:
+                    case DataGridViewContentAlignment.MiddleCenter:
+                    case DataGridViewContentAlignment.BottomCenter:
+                        if (rect.Left == minLeft && rect.Width < column.Width)
+                        {
+                            g.DrawString(str, Font, ForeColor, new Rectangle(rect.Width - column.Width, 0, column.Width, Height), ContentAlignment.MiddleCenter);
+                        }
+                        else
+                        {
+                            g.DrawString(str, Font, ForeColor, new Rectangle(rect.Left, 0, column.Width, Height), ContentAlignment.MiddleCenter);
+                        }
 
-                            break;
-                        case DataGridViewContentAlignment.TopCenter:
-                        case DataGridViewContentAlignment.MiddleCenter:
-                        case DataGridViewContentAlignment.BottomCenter:
-                            if (rect.Left == minleft && rect.Width < column.Width)
-                            {
-                                g.DrawString(str, Font, ForeColor, new Rectangle(rect.Width - column.Width, 0, column.Width, Height), ContentAlignment.MiddleCenter);
-                            }
-                            else
-                            {
-                                g.DrawString(str, Font, ForeColor, new Rectangle(rect.Left, 0, column.Width, Height), ContentAlignment.MiddleCenter);
-                            }
+                        break;
+                    case DataGridViewContentAlignment.TopRight:
+                    case DataGridViewContentAlignment.MiddleRight:
+                    case DataGridViewContentAlignment.BottomRight:
+                        if (rect.Left == minLeft && rect.Width < column.Width)
+                        {
+                            g.DrawString(str, Font, ForeColor, new Rectangle(rect.Left, 0, column.Width, Height), ContentAlignment.MiddleRight);
+                        }
+                        else
+                        {
+                            g.DrawString(str, Font, ForeColor, new Rectangle(rect.Left, 0, column.Width, Height), ContentAlignment.MiddleRight);
+                        }
 
-                            break;
-                        case DataGridViewContentAlignment.TopRight:
-                        case DataGridViewContentAlignment.MiddleRight:
-                        case DataGridViewContentAlignment.BottomRight:
-                            if (rect.Left == minleft && rect.Width < column.Width)
-                            {
-                                g.DrawString(str, Font, ForeColor, new Rectangle(rect.Left, 0, column.Width, Height), ContentAlignment.MiddleRight);
-                            }
-                            else
-                            {
-                                g.DrawString(str, Font, ForeColor, new Rectangle(rect.Left, 0, column.Width, Height), ContentAlignment.MiddleRight);
-                            }
-
-                            break;
-                    }
+                        break;
                 }
             }
         }

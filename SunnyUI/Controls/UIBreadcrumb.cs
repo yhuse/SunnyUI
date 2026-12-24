@@ -158,12 +158,8 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             float width = 0;
             if (Items.Count == 0)
@@ -180,7 +176,8 @@ namespace Sunny.UI
                 points.Add(new PointF(3 + Height / 2.0f, Height / 2.0f));
                 points.Add(new PointF(3, 0));
 
-                g.FillPolygon(GraphicsEx.GetBrush(SelectedColor), points.ToArray());
+                brush.SetColor(SelectedColor);
+                g.FillPolygon(brush, points.ToArray());
                 g.DrawString(Text, Font, ForeColor, ClientRectangle, ContentAlignment.MiddleCenter);
             }
             else
@@ -246,7 +243,8 @@ namespace Sunny.UI
 
                     Color color = index <= ItemIndex ? SelectedColor : UnSelectedColor;
                     if (ItemsColor.TryGetValue(index, out var cc)) color = cc;
-                    g.FillPolygon(GraphicsEx.GetBrush(color), points.ToArray());
+                    brush.SetColor(color);
+                    g.FillPolygon(brush, points.ToArray());
                     g.DrawString(item.ToString(), Font, index <= ItemIndex ? ForeColor : UnSelectedForeColor,
                         new Rectangle(begin, 0, itemWidth, Height), ContentAlignment.MiddleCenter);
                     begin = begin + itemWidth - 3 - Height / 2 + Interval;

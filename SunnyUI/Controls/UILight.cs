@@ -84,12 +84,8 @@ namespace Sunny.UI
             set => base.ShowText = value;
         }
 
-        /// <summary>
-        /// 绘制前景颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFore(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             var rect = new Rectangle(Padding.Left, Padding.Top, Width - Padding.Left - Padding.Right, Height - Padding.Top - Padding.Bottom);
             g.DrawString(Text, Font, ForeColor, rect, TextAlign);
@@ -152,12 +148,8 @@ namespace Sunny.UI
             Invalidate();
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             int ShowSize = Math.Min(Width, Height);
 
@@ -177,13 +169,12 @@ namespace Sunny.UI
             else
                 cColor = blinkState ? OnCenterColor : offCenterColor;
 
-
+            g.SetHighQuality();
             if (Shape == UIShape.Circle)
             {
                 if (Radius != ShowSize) Radius = ShowSize;
                 using GraphicsPath CirclePath = new GraphicsPath();
                 CirclePath.AddEllipse(2, 2, ShowSize - 4, ShowSize - 4);
-                g.Smooth();
 
                 if (ShowCenterColor)
                 {
@@ -197,13 +188,15 @@ namespace Sunny.UI
                 }
                 else
                 {
-                    g.FillPath(color, CirclePath);
+                    brush.SetColor(color);
+                    g.FillPath(brush, CirclePath);
                 }
 
                 if (ShowLightLine)
                 {
                     int size = (ShowSize - 4) / 5;
-                    g.DrawArc(cColor, size, size, ShowSize - size * 2, ShowSize - size * 2, 45, -155);
+                    pen.SetColor(cColor);
+                    g.DrawArc(pen, size, size, ShowSize - size * 2, ShowSize - size * 2, 45, -155);
                 }
             }
 
@@ -221,8 +214,6 @@ namespace Sunny.UI
                     };
 
                     CirclePath.AddLines(p);
-                    g.Smooth();
-
                     Color[] surroundColor = new Color[] { color };
                     using PathGradientBrush gradientBrush = new PathGradientBrush(path);
                     gradientBrush.CenterPoint = new PointF(ShowSize / 2.0f, ShowSize / 2.0f);

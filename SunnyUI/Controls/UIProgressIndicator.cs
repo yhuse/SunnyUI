@@ -91,14 +91,11 @@ namespace Sunny.UI
 
         private Image image;
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             int circleSize = Math.Min(Width, Height).Div(6);
+            g.SetHighQuality();
 
             if (image == null)
             {
@@ -107,17 +104,20 @@ namespace Sunny.UI
                 for (int i = 0; i < 8; i++)
                 {
                     Point pt = GetPoint(i, circleSize);
-                    ig.FillEllipse(Color.FromArgb(192, foreColor), pt.X, pt.Y, circleSize, circleSize);
+                    brush.SetColor(Color.FromArgb(192, foreColor));
+                    ig.FillEllipse(brush, pt.X, pt.Y, circleSize, circleSize);
                 }
             }
 
             g.DrawImage(image, 0, 0);
 
             int idx = Index.Mod(8);
-            g.FillEllipse(foreColor, GetPoint(idx, circleSize).X, GetPoint(idx, circleSize).Y, circleSize, circleSize);
+            brush.SetColor(foreColor);
+            g.FillEllipse(brush, GetPoint(idx, circleSize).X, GetPoint(idx, circleSize).Y, circleSize, circleSize);
 
             idx = (Index + 8 - 1).Mod(8);
-            g.FillEllipse(Color.FromArgb(224, foreColor), GetPoint(idx, circleSize).X, GetPoint(idx, circleSize).Y, circleSize, circleSize);
+            brush.SetColor(Color.FromArgb(224, foreColor));
+            g.FillEllipse(brush, GetPoint(idx, circleSize).X, GetPoint(idx, circleSize).Y, circleSize, circleSize);
         }
 
         private Point GetPoint(int index, int circleSize)

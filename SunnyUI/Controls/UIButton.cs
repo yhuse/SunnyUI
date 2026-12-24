@@ -286,18 +286,14 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             if (FillColorGradient)
             {
                 if (IsHover || IsPress || Selected || Disabled)
                 {
-                    base.OnPaintFill(g, path);
+                    base.OnPaintFill(g, path, pen, brush);
                 }
                 else
                 {
@@ -328,7 +324,7 @@ namespace Sunny.UI
             }
             else
             {
-                base.OnPaintFill(g, path);
+                base.OnPaintFill(g, path, pen, brush);
             }
         }
 

@@ -162,29 +162,21 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 绘制边框颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintRect(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintRect(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             //
         }
 
-        /// <summary>
-        /// 绘制前景颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFore(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             SizeF sf = new SizeF(0, 0);
             float x = 0;
-            using Pen pen = new Pen(rectColor, lineSize);
+            using Pen pen2 = new Pen(rectColor, lineSize);
             if (LineDashStyle != UILineDashStyle.None)
             {
-                pen.DashStyle = (DashStyle)((int)LineDashStyle);
+                pen2.DashStyle = (DashStyle)((int)LineDashStyle);
             }
 
             if (Direction == LineDirection.Horizontal)
@@ -226,8 +218,8 @@ namespace Sunny.UI
                         case ContentAlignment.MiddleLeft:
                         case ContentAlignment.MiddleCenter:
                         case ContentAlignment.MiddleRight:
-                            g.DrawLine(pen, Padding.Left, top, x, top);
-                            g.DrawLine(pen, x + sf.Width + 2, top, Width - 2 - Padding.Left - Padding.Right, top);
+                            g.DrawLine(pen2, Padding.Left, top, x, top);
+                            g.DrawLine(pen2, x + sf.Width + 2, top, Width - 2 - Padding.Left - Padding.Right, top);
                             break;
                         default:
                             if (LineColorGradient)
@@ -238,7 +230,7 @@ namespace Sunny.UI
                             }
                             else
                             {
-                                g.DrawLine(pen, Padding.Left, top, Width - 2 - Padding.Left - Padding.Right, top);
+                                g.DrawLine(pen2, Padding.Left, top, Width - 2 - Padding.Left - Padding.Right, top);
                             }
                             break;
                     }
@@ -253,15 +245,17 @@ namespace Sunny.UI
                     }
                     else
                     {
-                        g.DrawLine(pen, Padding.Left, top, Width - 2 - Padding.Left - Padding.Right, top);
+                        g.DrawLine(pen2, Padding.Left, top, Width - 2 - Padding.Left - Padding.Right, top);
                     }
                 }
 
+                brush.SetColor(rectColor);
+                g.SetHighQuality();
                 switch (startCap)
                 {
                     case UILineCap.Square:
                         top = Height / 2 - LineCapSize - 1;
-                        g.FillRectangle(rectColor, new RectangleF(0, top, LineCapSize * 2, LineCapSize * 2));
+                        g.FillRectangle(brush, new RectangleF(0, top, LineCapSize * 2, LineCapSize * 2));
                         break;
                     case UILineCap.Diamond:
                         {
@@ -273,7 +267,7 @@ namespace Sunny.UI
                                 new PointF(LineCapSize * 2,  cy),                 // 右顶点（朝线体）
                                 new PointF(LineCapSize,      cy + LineCapSize),   // 下顶点
                             };
-                            g.FillPolygon(rectColor, pts);
+                            g.FillPolygon(brush, pts);
                         }
                         break;
                     case UILineCap.Triangle:
@@ -285,12 +279,12 @@ namespace Sunny.UI
                                 new PointF(LineCapSize * 2,  cy - LineCapSize - 1),        // 底边左上
                                 new PointF(LineCapSize * 2,  cy + LineCapSize),            // 底边左下
                             };
-                            g.FillPolygon(rectColor, pts);
+                            g.FillPolygon(brush, pts);
                         }
                         break;
                     case UILineCap.Circle:
                         top = Height / 2 - LineCapSize - 1;
-                        g.FillEllipse(rectColor, new RectangleF(0, top, LineCapSize * 2, LineCapSize * 2));
+                        g.FillEllipse(brush, new RectangleF(0, top, LineCapSize * 2, LineCapSize * 2));
                         break;
                 }
 
@@ -299,7 +293,7 @@ namespace Sunny.UI
                     case UILineCap.Square:
                         top = Height / 2 - LineCapSize;
                         if (lineSize.Mod(2) == 1) top -= 1;
-                        g.FillRectangle(rectColor, new RectangleF(Width - LineCapSize * 2 - 1, top, LineCapSize * 2, LineCapSize * 2));
+                        g.FillRectangle(brush, new RectangleF(Width - LineCapSize * 2 - 1, top, LineCapSize * 2, LineCapSize * 2));
                         break;
                     case UILineCap.Diamond:
                         {
@@ -311,7 +305,7 @@ namespace Sunny.UI
                                 new PointF(Width - 1,                   cy),                       // 右顶点（朝外）
                                 new PointF(Width - LineCapSize - 1,     cy + LineCapSize),         // 下顶点
                             };
-                            g.FillPolygon(rectColor, pts);
+                            g.FillPolygon(brush, pts);
                         }
                         break;
                     case UILineCap.Triangle:
@@ -323,19 +317,19 @@ namespace Sunny.UI
                                 new PointF(Width - LineCapSize * 2 - 1,     cy - LineCapSize - 1),        // 底边右上
                                 new PointF(Width - LineCapSize * 2 - 1,     cy + LineCapSize),            // 底边右下
                             };
-                            g.FillPolygon(rectColor, pts);
+                            g.FillPolygon(brush, pts);
                         }
                         break;
                     case UILineCap.Circle:
                         top = Height / 2 - LineCapSize - 1;
-                        g.FillEllipse(rectColor, new RectangleF(Width - LineCapSize * 2 - 1, top, LineCapSize * 2, LineCapSize * 2));
+                        g.FillEllipse(brush, new RectangleF(Width - LineCapSize * 2 - 1, top, LineCapSize * 2, LineCapSize * 2));
                         break;
                 }
             }
             else
             {
                 int left = (Width - lineSize) / 2;
-                g.DrawLine(pen, left, Padding.Top, left, Height - Padding.Top - Padding.Bottom);
+                g.DrawLine(pen2, left, Padding.Top, left, Height - Padding.Top - Padding.Bottom);
             }
         }
 

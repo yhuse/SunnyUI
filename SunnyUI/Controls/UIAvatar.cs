@@ -297,23 +297,20 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             Rectangle rect = new Rectangle((Width - avatarSize) / 2, (Height - avatarSize) / 2, avatarSize, avatarSize);
-
+            brush.SetColor(fillColor);
+            g.SetHighQuality();
             switch (Shape)
             {
                 case UIShape.Circle:
-                    g.FillEllipse(fillColor, rect);
+                    g.FillEllipse(brush, rect);
                     break;
 
                 case UIShape.Square:
-                    g.FillRoundRectangle(fillColor, rect, 5);
+                    g.FillRoundRectangle(brush, rect, 5);
                     break;
             }
         }

@@ -191,12 +191,8 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 绘制前景颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFore(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             //填充文字
             Color color = foreColor;
@@ -205,12 +201,8 @@ namespace Sunny.UI
             g.DrawString(Text, Font, color, rect, ContentAlignment.MiddleLeft);
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             int ImageSize = RadioButtonSize;
             //图标
@@ -218,17 +210,22 @@ namespace Sunny.UI
             float left = Text.IsValid() ? ImageInterval : (Width - ImageSize) / 2.0f;
 
             Color color = Enabled ? fillColor : foreDisableColor;
+            brush.SetColor(color);
+            g.SetHighQuality();
             if (Checked)
             {
-                g.FillEllipse(color, left, top, ImageSize, ImageSize);
+                g.FillEllipse(brush, left, top, ImageSize, ImageSize);
                 float pointSize = ImageSize - 4;
-                g.FillEllipse(BackColor.IsValid() ? BackColor : Color.White,
+
+                brush.SetColor(BackColor.IsValid() ? BackColor : Color.White);
+                g.FillEllipse(brush,
                     left + ImageSize / 2.0f - pointSize / 2.0f,
                     top + ImageSize / 2.0f - pointSize / 2.0f,
                     pointSize, pointSize);
 
                 pointSize = ImageSize - 8;
-                g.FillEllipse(color,
+                brush.SetColor(color);
+                g.FillEllipse(brush,
                     left + ImageSize / 2.0f - pointSize / 2.0f,
                     top + ImageSize / 2.0f - pointSize / 2.0f,
                     pointSize, pointSize);
@@ -236,9 +233,7 @@ namespace Sunny.UI
             else
             {
                 using Pen pn = new Pen(color, 2);
-                g.SetHighQuality();
                 g.DrawEllipse(pn, left + 1, top + 1, ImageSize - 2, ImageSize - 2);
-                g.SetDefaultQuality();
             }
         }
 

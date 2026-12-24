@@ -291,21 +291,19 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             if (IsCircle)
             {
                 int size = Math.Min(Width, Height) - 2 - CircleRectWidth;
-                g.FillEllipse(GetFillColor(), (Width - size) / 2.0f - 1, (Height - size) / 2.0f - 1, size, size);
+                g.SetHighQuality();
+                brush.SetColor(GetFillColor());
+                g.FillEllipse(brush, (Width - size) / 2.0f - 1, (Height - size) / 2.0f - 1, size, size);
             }
             else
             {
-                base.OnPaintFill(g, path);
+                base.OnPaintFill(g, path, pen, brush);
             }
         }
 
@@ -323,12 +321,8 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 绘制边框颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintRect(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintRect(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             if (IsCircle)
             {
@@ -340,7 +334,7 @@ namespace Sunny.UI
             }
             else
             {
-                base.OnPaintRect(g, path);
+                base.OnPaintRect(g, path, pen, brush);
             }
         }
 

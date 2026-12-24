@@ -105,22 +105,18 @@ namespace Sunny.UI
 
         public int RightButtonPos => Height - 16;
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
-            base.OnPaintFill(g, path);
+            base.OnPaintFill(g, path, pen, brush);
             g.Clear(fillColor);
 
-            DrawUpDownArrow(g, true);
-            DrawUpDownArrow(g, false);
-            DrawValueBar(g);
+            DrawUpDownArrow(g, true, brush);
+            DrawUpDownArrow(g, false, brush);
+            DrawValueBar(g, brush);
         }
 
-        private void DrawValueBar(Graphics g)
+        private void DrawValueBar(Graphics g, SolidBrush brush)
         {
             Color clr = foreColor;
             if (inCenterArea && IsPress)
@@ -132,9 +128,9 @@ namespace Sunny.UI
             int height = BoundsHeight * (Height - 32) / Maximum;
 
             g.SetHighQuality();
+            brush.SetColor(clr);
             int w = Math.Max(6, fillWidth);
-            g.FillRoundRectangle(clr, new Rectangle(Width / 2 - w / 2, top, w, height), 5);
-            g.SetDefaultQuality();
+            g.FillRoundRectangle(brush, new Rectangle(Width / 2 - w / 2, top, w, height), 5);
         }
 
         private Rectangle GetUpRect()
@@ -214,7 +210,7 @@ namespace Sunny.UI
             Invalidate();
         }
 
-        private void DrawUpDownArrow(Graphics g, bool isUp)
+        private void DrawUpDownArrow(Graphics g, bool isUp, SolidBrush brush)
         {
             Color clr_arrow = foreColor;
             if ((inLeftArea || inRightArea) && IsPress)
@@ -222,7 +218,10 @@ namespace Sunny.UI
                 clr_arrow = fillPressColor;
             }
 
-            g.FillRectangle(fillColor, isUp ? GetUpRect() : GetDownRect());
+            g.SetDefaultQuality();
+            brush.SetColor(fillColor);
+            g.FillRectangle(brush, isUp ? GetUpRect() : GetDownRect());
+
             g.SetHighQuality();
             using var pen = new Pen(clr_arrow, 2);
             Point pt1, pt2, pt3;
@@ -240,7 +239,6 @@ namespace Sunny.UI
             }
 
             g.DrawLines(pen, new[] { pt1, pt2, pt3 });
-            g.SetDefaultQuality();
         }
 
         private bool inLeftArea, inRightArea, inCenterArea;

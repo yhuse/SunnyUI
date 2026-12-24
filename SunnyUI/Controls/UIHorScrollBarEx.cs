@@ -104,23 +104,18 @@ namespace Sunny.UI
 
         public int RightButtonPos => Width - 16;
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
-            base.OnPaintFill(g, path);
+            base.OnPaintFill(g, path, pen, brush);
             g.Clear(fillColor);
 
             DrawUpDownArrow(g, true);
             DrawUpDownArrow(g, false);
-
-            DrawValueBar(g);
+            DrawValueBar(g, pen, brush);
         }
 
-        private void DrawValueBar(Graphics g)
+        private void DrawValueBar(Graphics g, Pen pen, SolidBrush brush)
         {
             Color clr = foreColor;
             if (inCenterArea && IsPress)
@@ -133,8 +128,8 @@ namespace Sunny.UI
 
             g.SetHighQuality();
             int h = Math.Min(Height, FillHeight);
-            g.FillRoundRectangle(clr, new Rectangle(left, Height / 2 - h / 2, width, h), 5);
-            g.SetDefaultQuality();
+            brush.SetColor(clr);
+            g.FillRoundRectangle(brush, new Rectangle(left, Height / 2 - h / 2, width, h), 5);
         }
 
         private Rectangle GetUpRect()

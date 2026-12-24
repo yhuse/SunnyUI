@@ -41,7 +41,7 @@ namespace Sunny.UI
     public sealed class UISwitch : UIControl
     {
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="sender">对象</param>
         /// <param name="value">开关值</param>
@@ -256,50 +256,51 @@ namespace Sunny.UI
             Invalidate();
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             Color color = Active ? ActiveColor : InActiveColor;
             if (!Enabled) color = rectDisableColor;
 
+            g.SetHighQuality();
             if (SwitchShape == UISwitchShape.Round)
             {
                 Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
                 using GraphicsPath path1 = rect.CreateTrueRoundedRectanglePath(rect.Height);
-                g.FillPath(color, path1, true);
+                brush.SetColor(color);
+                g.FillPath(brush, path);
 
                 int width = Width - 3 - 1 - 3 - (rect.Height - 6);
+                brush.SetColor(fillColor.IsValid() ? fillColor : Color.White);
                 if (!Active)
                 {
-                    g.FillEllipse(fillColor.IsValid() ? fillColor : Color.White, 3, 3, rect.Height - 6, rect.Height - 6);
-                    g.DrawString(InActiveText, Font, fillColor.IsValid() ? fillColor : Color.White, new Rectangle(3 + rect.Height - 6, 0, width, rect.Height), ContentAlignment.MiddleCenter);
+                    g.FillEllipse(brush, 3, 3, rect.Height - 6, rect.Height - 6);
+                    g.DrawString(InActiveText, Font, brush.Color, new Rectangle(3 + rect.Height - 6, 0, width, rect.Height), ContentAlignment.MiddleCenter);
                 }
                 else
                 {
-                    g.FillEllipse(fillColor.IsValid() ? fillColor : Color.White, Width - 3 - 1 - (rect.Height - 6), 3, rect.Height - 6, rect.Height - 6);
-                    g.DrawString(ActiveText, Font, fillColor.IsValid() ? fillColor : Color.White, new Rectangle(3, 0, width, rect.Height), ContentAlignment.MiddleCenter);
+                    g.FillEllipse(brush, Width - 3 - 1 - (rect.Height - 6), 3, rect.Height - 6, rect.Height - 6);
+                    g.DrawString(ActiveText, Font, brush.Color, new Rectangle(3, 0, width, rect.Height), ContentAlignment.MiddleCenter);
                 }
             }
 
             if (SwitchShape == UISwitchShape.Square)
             {
                 Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
-                g.FillRoundRectangle(color, rect, Radius);
+                brush.SetColor(color);
+                g.FillRoundRectangle(brush, rect, Radius);
 
                 int width = Width - 3 - 1 - 3 - (rect.Height - 6);
+                brush.SetColor(fillColor.IsValid() ? fillColor : Color.White);
                 if (!Active)
                 {
-                    g.FillRoundRectangle(fillColor.IsValid() ? fillColor : Color.White, 3, 3, rect.Height - 6, rect.Height - 6, Radius);
-                    g.DrawString(InActiveText, Font, fillColor.IsValid() ? fillColor : Color.White, new Rectangle(3 + rect.Height - 6, 0, width, rect.Height), ContentAlignment.MiddleCenter);
+                    g.FillRoundRectangle(brush, 3, 3, rect.Height - 6, rect.Height - 6, Radius);
+                    g.DrawString(InActiveText, Font, brush.Color, new Rectangle(3 + rect.Height - 6, 0, width, rect.Height), ContentAlignment.MiddleCenter);
                 }
                 else
                 {
-                    g.FillRoundRectangle(fillColor.IsValid() ? fillColor : Color.White, Width - 3 - 1 - (rect.Height - 6), 3, rect.Height - 6, rect.Height - 6, Radius);
-                    g.DrawString(ActiveText, Font, fillColor.IsValid() ? fillColor : Color.White, new Rectangle(3, 0, width, rect.Height), ContentAlignment.MiddleCenter);
+                    g.FillRoundRectangle(brush, Width - 3 - 1 - (rect.Height - 6), 3, rect.Height - 6, rect.Height - 6, Radius);
+                    g.DrawString(ActiveText, Font, brush.Color, new Rectangle(3, 0, width, rect.Height), ContentAlignment.MiddleCenter);
                 }
             }
         }

@@ -132,14 +132,12 @@ namespace Sunny.UI
             set => SetFillColor(value);
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
-            g.FillPath(fillColor, path);
+            g.SetHighQuality();
+            brush.SetColor(fillColor);
+            g.FillPath(brush, path);
         }
 
         private UIOption _option;

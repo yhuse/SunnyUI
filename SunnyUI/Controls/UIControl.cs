@@ -394,26 +394,109 @@ namespace Sunny.UI
 
             Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
             using GraphicsPath path = rect.CreateRoundedRectanglePath(radius, RadiusSides, RectSize);
+            Pen pen = new Pen(UIColor.White);
+            SolidBrush brush = new SolidBrush(UIColor.Blue);
+            e.Graphics.SetHighQuality();
 
-            //填充背景色
-            if (ShowFill && fillColor.IsValid())
+            try
             {
-                OnPaintFill(e.Graphics, path);
+                //填充背景色
+                if (ShowFill && fillColor.IsValid())
+                {
+                    OnPaintFill(e.Graphics, path, pen, brush);
+                }
+
+                //填充边框色
+                if (ShowRect)
+                {
+                    OnPaintRect(e.Graphics, path, pen, brush);
+                }
+
+                //填充文字
+                if (ShowText)
+                {
+                    OnPaintFore(e.Graphics, path, pen, brush);
+                }
             }
-
-            //填充边框色
-            if (ShowRect)
+            catch
             {
-                OnPaintRect(e.Graphics, path);
+                //忽略绘图异常
             }
-
-            //填充文字
-            if (ShowText)
+            finally
             {
-                OnPaintFore(e.Graphics, path);
+                pen.Dispose();
+                brush.Dispose();
             }
 
             base.OnPaint(e);
+        }
+
+        /// <summary>
+        /// 绘制填充
+        /// </summary>
+        /// <param name="g">GDI绘图图面</param>
+        /// <param name="path">路径</param>
+        /// <param name="pen">画笔</param>
+        /// <param name="brush">画刷</param>
+        protected virtual void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
+        {
+            Color color = GetFillColor();
+            brush.SetColor(color);
+            g.SetHighQuality();
+            g.FillPath(brush, path);
+        }
+
+        /// <summary>
+        /// 绘制边框颜色
+        /// </summary>
+        /// <param name="g">绘图图面</param>
+        /// <param name="path">绘图路径</param>
+        /// <param name="pen">画笔</param>
+        /// <param name="brush">画刷</param>
+        protected virtual void OnPaintRect(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
+        {
+            radius = Math.Min(radius, Math.Min(Width, Height));
+            pen.SetColor(GetRectColor());
+            if (RadiusSides == UICornerRadiusSides.None || Radius == 0)
+            {
+                //IsRadius为False时，显示左侧边线
+                bool ShowRectLeft = RectSides.GetValue(ToolStripStatusLabelBorderSides.Left);
+                //IsRadius为False时，显示上侧边线
+                bool ShowRectTop = RectSides.GetValue(ToolStripStatusLabelBorderSides.Top);
+                //IsRadius为False时，显示右侧边线
+                bool ShowRectRight = RectSides.GetValue(ToolStripStatusLabelBorderSides.Right);
+                //IsRadius为False时，显示下侧边线
+                bool ShowRectBottom = RectSides.GetValue(ToolStripStatusLabelBorderSides.Bottom);
+
+                g.SetDefaultQuality();
+                if (ShowRectLeft)
+                    g.DrawLine(pen, RectSize - 1, 0, RectSize - 1, Height);
+                if (ShowRectTop)
+                    g.DrawLine(pen, 0, RectSize - 1, Width, RectSize - 1);
+                if (ShowRectRight)
+                    g.DrawLine(pen, Width - 1, 0, Width - 1, Height);
+                if (ShowRectBottom)
+                    g.DrawLine(pen, 0, Height - 1, Width, Height - 1);
+            }
+            else
+            {
+                g.SetHighQuality();
+                g.DrawPath(pen, path);
+                PaintRectDisableSides(g, pen);
+            }
+        }
+
+        /// <summary>
+        /// 绘制字体
+        /// </summary>
+        /// <param name="g">GDI绘图图面</param>
+        /// <param name="path">路径</param>
+        /// <param name="pen">画笔</param>
+        /// <param name="brush">画刷</param>
+        protected virtual void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
+        {
+            Rectangle rect = new Rectangle(Padding.Left, Padding.Top, Width - Padding.Left - Padding.Right, Height - Padding.Top - Padding.Bottom);
+            g.DrawString(Text, Font, GetForeColor(), rect, TextAlign);
         }
 
         /// <summary>
@@ -490,24 +573,13 @@ namespace Sunny.UI
         }
 
         /// <summary>
-        /// 绘制填充
-        /// </summary>
-        /// <param name="g">GDI绘图图面</param>
-        /// <param name="path">路径</param>
-        protected virtual void OnPaintFill(Graphics g, GraphicsPath path)
-        {
-            Color color = GetFillColor();
-            g.FillPath(color, path);
-        }
-
-        /// <summary>
         /// 边框宽度
         /// </summary>
         [Description("边框宽度"), Category("SunnyUI")]
         [DefaultValue(1)]
         public const int RectSize = 1;
 
-        private void PaintRectDisableSides(Graphics g)
+        private void PaintRectDisableSides(Graphics g, Pen pen)
         {
             //IsRadius为False时，显示左侧边线
             bool ShowRectLeft = RectSides.GetValue(ToolStripStatusLabelBorderSides.Left);
@@ -530,71 +602,28 @@ namespace Sunny.UI
             var ShowRadius = RadiusSides > 0 && Radius > 0;//肯定少有一个角显示圆角
             if (!ShowRadius) return;
 
+            g.SetDefaultQuality();
+            pen.SetColor(GetFillColor());
+
             if (!ShowRectLeft && !RadiusLeftBottom && !RadiusLeftTop)
             {
-                g.DrawLine(GetFillColor(), RectSize - 1, 0, RectSize - 1, Height, false);
+                g.DrawLine(pen, RectSize - 1, 0, RectSize - 1, Height);
             }
 
             if (!ShowRectTop && !RadiusRightTop && !RadiusLeftTop)
             {
-                g.DrawLine(GetFillColor(), 0, RectSize - 1, Width, RectSize - 1, false);
+                g.DrawLine(pen, 0, RectSize - 1, Width, RectSize - 1);
             }
 
             if (!ShowRectRight && !RadiusRightTop && !RadiusRightBottom)
             {
-                g.DrawLine(GetFillColor(), Width - 1, 0, Width - 1, Height, false);
+                g.DrawLine(pen, Width - 1, 0, Width - 1, Height);
             }
 
             if (!ShowRectBottom && !RadiusLeftBottom && !RadiusRightBottom)
             {
-                g.DrawLine(GetFillColor(), 0, Height - 1, Width, Height - 1, false);
+                g.DrawLine(pen, 0, Height - 1, Width, Height - 1);
             }
-        }
-
-        /// <summary>
-        /// 绘制边框颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected virtual void OnPaintRect(Graphics g, GraphicsPath path)
-        {
-            radius = Math.Min(radius, Math.Min(Width, Height));
-            if (RadiusSides == UICornerRadiusSides.None || Radius == 0)
-            {
-                //IsRadius为False时，显示左侧边线
-                bool ShowRectLeft = RectSides.GetValue(ToolStripStatusLabelBorderSides.Left);
-                //IsRadius为False时，显示上侧边线
-                bool ShowRectTop = RectSides.GetValue(ToolStripStatusLabelBorderSides.Top);
-                //IsRadius为False时，显示右侧边线
-                bool ShowRectRight = RectSides.GetValue(ToolStripStatusLabelBorderSides.Right);
-                //IsRadius为False时，显示下侧边线
-                bool ShowRectBottom = RectSides.GetValue(ToolStripStatusLabelBorderSides.Bottom);
-
-                if (ShowRectLeft)
-                    g.DrawLine(GetRectColor(), RectSize - 1, 0, RectSize - 1, Height, false);
-                if (ShowRectTop)
-                    g.DrawLine(GetRectColor(), 0, RectSize - 1, Width, RectSize - 1, false);
-                if (ShowRectRight)
-                    g.DrawLine(GetRectColor(), Width - 1, 0, Width - 1, Height, false);
-                if (ShowRectBottom)
-                    g.DrawLine(GetRectColor(), 0, Height - 1, Width, Height - 1, false);
-            }
-            else
-            {
-                g.DrawPath(GetRectColor(), path, true);
-                PaintRectDisableSides(g);
-            }
-        }
-
-        /// <summary>
-        /// 绘制字体
-        /// </summary>
-        /// <param name="g">GDI绘图图面</param>
-        /// <param name="path">路径</param>
-        protected virtual void OnPaintFore(Graphics g, GraphicsPath path)
-        {
-            Rectangle rect = new Rectangle(Padding.Left, Padding.Top, Width - Padding.Left - Padding.Right, Height - Padding.Top - Padding.Bottom);
-            g.DrawString(Text, Font, GetForeColor(), rect, TextAlign);
         }
 
         protected override void OnTextChanged(EventArgs e)

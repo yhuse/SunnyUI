@@ -280,21 +280,22 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             Color color = Active ? ActiveColor : InActiveColor;
             if (!Enabled) color = rectDisableColor;
 
+            g.SetHighQuality();
             Point center = new Point(Width / 2, Height / 2);
-            g.FillEllipse(rectColor, new Rectangle(center.X - BackSize / 2, center.Y - BackSize / 2, BackSize, BackSize));
+            brush.SetColor(rectColor);
+            g.FillEllipse(brush, new Rectangle(center.X - BackSize / 2, center.Y - BackSize / 2, BackSize, BackSize));
+
             int size = backSize - 10;
-            g.FillEllipse(Color.White, new Rectangle(center.X - size / 2, center.Y - size / 2, size, size));
-            g.FillEllipse(FillColor, new Rectangle(center.X - backInnerSize / 2, center.Y - backInnerSize / 2, backInnerSize, backInnerSize));
+            brush.SetColor(Color.White);
+            g.FillEllipse(brush, new Rectangle(center.X - size / 2, center.Y - size / 2, size, size));
+            brush.SetColor(FillColor);
+            g.FillEllipse(brush, new Rectangle(center.X - backInnerSize / 2, center.Y - backInnerSize / 2, backInnerSize, backInnerSize));
 
             int size2 = 6;
             using Pen pn = new Pen(rectColor, 2);
@@ -302,19 +303,22 @@ namespace Sunny.UI
             if (Active)
             {
                 PointF[] points = GetHandles(ActiveAngle);
-                g.FillPolygon(HandleColor, points);
+                brush.SetColor(handleColor);
+                g.FillPolygon(brush, points);
                 g.DrawPolygon(pn, points);
                 pt = center.CalcAzRangePoint(BackSize / 2 - size2, ActiveAngle);
             }
             else
             {
                 PointF[] points = GetHandles(InActiveAngle);
-                g.FillPolygon(HandleColor, points);
+                brush.SetColor(handleColor);
+                g.FillPolygon(brush, points);
                 g.DrawPolygon(pn, points);
                 pt = center.CalcAzRangePoint(BackSize / 2 - size2, InActiveAngle);
             }
 
-            g.FillEllipse(color, pt.X - size2, pt.Y - size2, size2 * 2, size2 * 2);
+            brush.SetColor(color);
+            g.FillEllipse(brush, pt.X - size2, pt.Y - size2, size2 * 2, size2 * 2);
             Size sz = TextRenderer.MeasureText(ActiveText, Font);
             pt = center.CalcAzRangePoint(BackSize / 2 + size2 + 4 + sz.Width / 2, ActiveAngle);
             g.DrawString(ActiveText, Font, ActiveColor, new Rectangle((int)(pt.X - sz.Width / 2), (int)(pt.Y - sz.Height / 2), sz.Width, sz.Height), ContentAlignment.MiddleCenter);

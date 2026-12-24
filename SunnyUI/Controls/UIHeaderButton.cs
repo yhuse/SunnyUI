@@ -511,17 +511,12 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             if (!selected)
             {
-                Color color = GetFillColor();
-                g.Clear(color);
+                g.Clear(GetFillColor());
             }
             else
             {
@@ -679,7 +674,7 @@ namespace Sunny.UI
                     break;
                 case TextImageRelation.ImageBeforeText:
                     {
-                        #region  图片在前   
+                        #region  图片在前
                         //字体图标
                         if (Symbol > 0 && Image == null)
                         {

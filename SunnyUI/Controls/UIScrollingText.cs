@@ -148,12 +148,8 @@ namespace Sunny.UI
             Invalidate();
         }
 
-        /// <summary>
-        /// 绘制前景颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFore(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             if (Active)
             {
@@ -196,7 +192,7 @@ namespace Sunny.UI
             }
             else
             {
-                base.OnPaintFore(g, path);
+                base.OnPaintFore(g, path, pen, brush);
             }
         }
 

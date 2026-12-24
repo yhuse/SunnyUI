@@ -176,69 +176,67 @@ namespace Sunny.UI
 
         Color[] colors;
 
-        /// <summary>
-        /// 绘制边框颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintRect(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintRect(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
-            base.OnPaintRect(g, path);
+            base.OnPaintRect(g, path, pen, brush);
 
             if (Direction == UILine.LineDirection.Horizontal) return;
             if (Height < Width * 2 + 4) return;
 
-            if (RadiusSides.HasFlag(UICornerRadiusSides.LeftTop) &&
-                    !RadiusSides.HasFlag(UICornerRadiusSides.RightTop))
+            g.SetDefaultQuality();
+
+            if (RadiusSides.HasFlag(UICornerRadiusSides.LeftTop) && !RadiusSides.HasFlag(UICornerRadiusSides.RightTop))
             {
                 for (int i = 0; i < Width; i++)
                 {
-                    g.DrawLine(colors[i], Width - 1, i, Width, i);
+                    pen.SetColor(colors[i]);
+                    g.DrawLine(pen, Width - 1, i, Width, i);
                 }
             }
 
-            if (!RadiusSides.HasFlag(UICornerRadiusSides.LeftTop) &&
-                RadiusSides.HasFlag(UICornerRadiusSides.RightTop))
-            {
-                for (int i = 0; i < Width; i++)
-                {
-                    int idx = Width - i;
-                    if (idx >= 0 && idx < Width)
-                        g.DrawLine(colors[idx], 0, i - 1, 1, i - 1);
-                }
-            }
-
-            if (RadiusSides.HasFlag(UICornerRadiusSides.LeftBottom) &&
-                !RadiusSides.HasFlag(UICornerRadiusSides.RightBottom))
-            {
-                for (int i = 0; i < Width; i++)
-                {
-                    g.DrawLine(colors[i], Width - 1, Height - i - 1, Width, Height - i - 1);
-                }
-            }
-
-            if (!RadiusSides.HasFlag(UICornerRadiusSides.LeftBottom) &&
-                RadiusSides.HasFlag(UICornerRadiusSides.RightBottom))
+            if (!RadiusSides.HasFlag(UICornerRadiusSides.LeftTop) && RadiusSides.HasFlag(UICornerRadiusSides.RightTop))
             {
                 for (int i = 0; i < Width; i++)
                 {
                     int idx = Width - i;
                     if (idx >= 0 && idx < Width)
-                        g.DrawLine(colors[idx], 0, Height - i, 1, Height - i);
+                    {
+                        pen.SetColor(colors[idx]);
+                        g.DrawLine(pen, 0, i - 1, 1, i - 1);
+                    }
                 }
             }
 
-            PaintLinkedRect(g);
+            if (RadiusSides.HasFlag(UICornerRadiusSides.LeftBottom) && !RadiusSides.HasFlag(UICornerRadiusSides.RightBottom))
+            {
+                for (int i = 0; i < Width; i++)
+                {
+                    pen.SetColor(colors[i]);
+                    g.DrawLine(pen, Width - 1, Height - i - 1, Width, Height - i - 1);
+                }
+            }
+
+            if (!RadiusSides.HasFlag(UICornerRadiusSides.LeftBottom) && RadiusSides.HasFlag(UICornerRadiusSides.RightBottom))
+            {
+                for (int i = 0; i < Width; i++)
+                {
+                    int idx = Width - i;
+                    if (idx >= 0 && idx < Width)
+                    {
+                        pen.SetColor(colors[idx]);
+                        g.DrawLine(pen, 0, Height - i, 1, Height - i);
+                    }
+                }
+            }
+
+            PaintLinkedRect(g, pen);
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
-            base.OnPaintFill(g, path);
+            base.OnPaintFill(g, path, pen, brush);
             if (colors == null || colors.Length != Width)
                 colors = new Color[Width];
 
@@ -271,10 +269,7 @@ namespace Sunny.UI
 
                 using (Bitmap bmp = new Bitmap(Width, Height))
                 using (Graphics g1 = bmp.Graphics())
-                using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, h - 1),
-                    new Point(0, Height),
-                    fillColor,
-                    rectColor))
+                using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, h - 1), new Point(0, Height), fillColor, rectColor))
                 {
                     g1.SetHighQuality();
                     g1.FillPath(lgb, path);
@@ -289,8 +284,7 @@ namespace Sunny.UI
             {
                 if (Height > Width)
                 {
-                    if (Radius != Width)
-                        Radius = Width;
+                    if (Radius != Width) Radius = Width;
                 }
                 else
                 {
@@ -300,10 +294,7 @@ namespace Sunny.UI
                 int w = Width.Div(2) + Width.Mod(2);
                 using (Bitmap bmp = new Bitmap(Width, Height))
                 using (Graphics g1 = bmp.Graphics())
-                using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, 0),
-                    new Point(w, 0),
-                    rectColor,
-                    fillColor))
+                using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(0, 0), new Point(w, 0), rectColor, fillColor))
                 {
                     g1.SetHighQuality();
                     g1.FillPath(lgb, path);
@@ -312,17 +303,13 @@ namespace Sunny.UI
                     if (Height >= Width * 2 + 4)
                         for (int i = 0; i < w; i++)
                         {
-
                             colors[i] = bmp.GetPixel(i, Width + 2);
                         }
                 }
 
                 using (Bitmap bmp = new Bitmap(Width, Height))
                 using (Graphics g1 = bmp.Graphics())
-                using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(w - 1, 0),
-                    new Point(Width, 0),
-                       fillColor,
-                    rectColor))
+                using (LinearGradientBrush lgb = new LinearGradientBrush(new Point(w - 1, 0), new Point(Width, 0), fillColor, rectColor))
                 {
                     g1.SetHighQuality();
                     g1.FillPath(lgb, path);
@@ -343,18 +330,20 @@ namespace Sunny.UI
                 {
                     for (int i = 1; i < w; i++)
                     {
-                        using Pen pen = new Pen(colors[i], 2);
-                        g.DrawArc(pen, new Rectangle(i, i, Width - i * 2, Width - i * 2), 180, 90);
+                        using Pen pn = new Pen(colors[i], 2);
+                        g.DrawArc(pn, new Rectangle(i, i, Width - i * 2, Width - i * 2), 180, 90);
                     }
 
                     for (int i = 0; i < w; i++)
                     {
-                        g.DrawLine(colors[i], w, i, Width, i);
+                        pen.SetColor(colors[i]);
+                        g.DrawLine(pen, w, i, Width, i);
                     }
 
                     for (int i = w; i < Width; i++)
                     {
-                        g.DrawLine(colors[i], w + (i - w), i, Width, i);
+                        pen.SetColor(colors[i]);
+                        g.DrawLine(pen, w + (i - w), i, Width, i);
                     }
                 }
 
@@ -362,22 +351,28 @@ namespace Sunny.UI
                 {
                     for (int i = 1; i < w; i++)
                     {
-                        using Pen pen = new Pen(colors[i], 2);
-                        g.DrawArc(pen, new Rectangle(i - 1, i, Width - i * 2, Width - i * 2), 270, 90);
+                        using Pen pn = new Pen(colors[i], 2);
+                        g.DrawArc(pn, new Rectangle(i - 1, i, Width - i * 2, Width - i * 2), 270, 90);
                     }
 
                     for (int i = 0; i < w; i++)
                     {
                         int idx = Width - i;
                         if (idx >= 0 && idx < Width)
-                            g.DrawLine(colors[idx], 0, i - 1, w, i - 1);
+                        {
+                            pen.SetColor(colors[idx]);
+                            g.DrawLine(pen, 0, i - 1, w, i - 1);
+                        }
                     }
 
                     for (int i = w; i < Width; i++)
                     {
                         int idx = Width - i;
                         if (idx >= 0 && idx < Width)
-                            g.DrawLine(colors[idx], 0, i - 1, Width - i, i - 1);
+                        {
+                            pen.SetColor(colors[idx]);
+                            g.DrawLine(pen, 0, i - 1, Width - i, i - 1);
+                        }
                     }
                 }
 
@@ -385,18 +380,20 @@ namespace Sunny.UI
                 {
                     for (int i = 1; i < w; i++)
                     {
-                        using Pen pen = new Pen(colors[i], 2);
-                        g.DrawArc(pen, new Rectangle(i, Height - Width + i - 1, Width - i * 2, Width - i * 2), 90, 90);
+                        using Pen pn = new Pen(colors[i], 2);
+                        g.DrawArc(pn, new Rectangle(i, Height - Width + i - 1, Width - i * 2, Width - i * 2), 90, 90);
                     }
 
                     for (int i = 0; i < w; i++)
                     {
-                        g.DrawLine(colors[i], w, Height - i - 1, Width, Height - i - 1);
+                        pen.SetColor(colors[i]);
+                        g.DrawLine(pen, w, Height - i - 1, Width, Height - i - 1);
                     }
 
                     for (int i = w; i < Width; i++)
                     {
-                        g.DrawLine(colors[i], w + (i - w), Height - i - 1, Width, Height - i - 1);
+                        pen.SetColor(colors[i]);
+                        g.DrawLine(pen, w + (i - w), Height - i - 1, Width, Height - i - 1);
                     }
                 }
 
@@ -404,31 +401,37 @@ namespace Sunny.UI
                 {
                     for (int i = 1; i < w; i++)
                     {
-                        using Pen pen = new Pen(colors[i], 2);
-                        g.DrawArc(pen, new Rectangle(i - 1, Height - Width - 1 + i, Width - i * 2, Width - i * 2), 0, 90);
+                        using Pen pn = new Pen(colors[i], 2);
+                        g.DrawArc(pn, new Rectangle(i - 1, Height - Width - 1 + i, Width - i * 2, Width - i * 2), 0, 90);
                     }
 
                     for (int i = 0; i < w; i++)
                     {
                         int idx = Width - i;
                         if (idx >= 0 && idx < Width)
-                            g.DrawLine(colors[idx], 0, Height - i, w, Height - i);
+                        {
+                            pen.SetColor(colors[idx]);
+                            g.DrawLine(pen, 0, Height - i, w, Height - i);
+                        }
                     }
 
                     for (int i = w; i < Width; i++)
                     {
                         int idx = Width - i;
                         if (idx >= 0 && idx < Width)
-                            g.DrawLine(colors[idx], 0, Height - i, Width - i, Height - i);
+                        {
+                            pen.SetColor(colors[idx]);
+                            g.DrawLine(pen, 0, Height - i, Width - i, Height - i);
+                        }
                     }
                 }
             }
 
-            PaintLinked(g);
-            PaintFlow(g);
+            PaintLinked(g, pen);
+            PaintFlow(g, brush);
         }
 
-        private void PaintLinked(Graphics g)
+        private void PaintLinked(Graphics g, Pen pen)
         {
             foreach (var pipe in linked.Keys)
             {
@@ -457,14 +460,16 @@ namespace Sunny.UI
                         {
                             int ww = i;
                             if (ww >= w) ww = w;
-                            g.DrawLine(linked[pipe].GetPixel(2, i), Width - ww, pipe.Top + i - this.Top, Width, pipe.Top + i - this.Top);
+                            pen.SetColor(linked[pipe].GetPixel(2, i));
+                            g.DrawLine(pen, Width - ww, pipe.Top + i - this.Top, Width, pipe.Top + i - this.Top);
                         }
 
                         for (int i = h; i < pipe.Height; i++)
                         {
                             int ww = pipe.Height - i - 1;
                             if (ww >= w) ww = w;
-                            g.DrawLine(linked[pipe].GetPixel(2, i), Width - ww, pipe.Top + i - this.Top, Width, pipe.Top + i - this.Top);
+                            pen.SetColor(linked[pipe].GetPixel(2, i));
+                            g.DrawLine(pen, Width - ww, pipe.Top + i - this.Top, Width, pipe.Top + i - this.Top);
                         }
                     }
 
@@ -476,21 +481,23 @@ namespace Sunny.UI
                         {
                             int ww = i;
                             if (ww >= w) ww = w;
-                            g.DrawLine(linked[pipe].GetPixel(2, i), 0, pipe.Top + i - this.Top, ww - 1, pipe.Top + i - this.Top);
+                            pen.SetColor(linked[pipe].GetPixel(2, i));
+                            g.DrawLine(pen, 0, pipe.Top + i - this.Top, ww - 1, pipe.Top + i - this.Top);
                         }
 
                         for (int i = h; i < pipe.Height; i++)
                         {
                             int ww = pipe.Height - i - 1;
                             if (ww >= w) ww = w;
-                            g.DrawLine(linked[pipe].GetPixel(2, i), 0, pipe.Top + i - this.Top, ww - 1, pipe.Top + i - this.Top);
+                            pen.SetColor(linked[pipe].GetPixel(2, i));
+                            g.DrawLine(pen, 0, pipe.Top + i - this.Top, ww - 1, pipe.Top + i - this.Top);
                         }
                     }
                 }
             }
         }
 
-        private void PaintLinkedRect(Graphics g)
+        private void PaintLinkedRect(Graphics g, Pen pen)
         {
             foreach (var pipe in linked.Keys)
             {
@@ -515,7 +522,8 @@ namespace Sunny.UI
                     {
                         for (int i = 0; i < pipe.Height; i++)
                         {
-                            g.DrawLine(linked[pipe].GetPixel(2, i), Width - 1, pipe.Top + i - this.Top, Width + 1, pipe.Top + i - this.Top);
+                            pen.SetColor(linked[pipe].GetPixel(2, i));
+                            g.DrawLine(pen, Width - 1, pipe.Top + i - this.Top, Width + 1, pipe.Top + i - this.Top);
                         }
                     }
 
@@ -523,7 +531,8 @@ namespace Sunny.UI
                     {
                         for (int i = 0; i < pipe.Height; i++)
                         {
-                            g.DrawLine(linked[pipe].GetPixel(2, i), -1, pipe.Top + i - this.Top, 0, pipe.Top + i - this.Top);
+                            pen.SetColor(linked[pipe].GetPixel(2, i));
+                            g.DrawLine(pen, -1, pipe.Top + i - this.Top, 0, pipe.Top + i - this.Top);
                         }
                     }
                 }
@@ -569,7 +578,7 @@ namespace Sunny.UI
 
         private int FlowPos;
 
-        private void PaintFlow(Graphics g)
+        private void PaintFlow(Graphics g, SolidBrush brush)
         {
             if (DesignMode) return;
             if (!Active) return;
@@ -603,7 +612,8 @@ namespace Sunny.UI
 
                     if (isShow)
                     {
-                        g.FillRoundRectangle(color, rect, Math.Min(rect.Width, rect.Height));
+                        brush.SetColor(color);
+                        g.FillRoundRectangle(brush, rect, Math.Min(rect.Width, rect.Height));
                     }
 
                     pos += FlowSize;
@@ -657,7 +667,8 @@ namespace Sunny.UI
 
                     if (isShow)
                     {
-                        g.FillRoundRectangle(color, rect, Math.Min(rect.Width, rect.Height));
+                        brush.SetColor(color);
+                        g.FillRoundRectangle(brush, rect, Math.Min(rect.Width, rect.Height));
                     }
 
                     pos += FlowSize;
