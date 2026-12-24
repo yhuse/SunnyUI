@@ -147,181 +147,199 @@ namespace Sunny.UI
         {
             base.OnPaint(e);
 
-            if (Width <= 0 || Height <= 0)
-            {
-                return;
-            }
+            if (Width <= 0 || Height <= 0) return;
 
-            if (ShowTitle)
-            {
-                e.Graphics.FillRectangle(titleColor, 0, 0, Width, TitleHeight);
-                e.Graphics.DrawLine(RectColor, 0, titleHeight, Width, titleHeight);
-            }
+            using Pen pen = new Pen(RectColor);
+            using SolidBrush brush = new SolidBrush(titleColor);
 
-            if (!ShowTitle)
+            try
             {
-                return;
-            }
-
-            int titleLeft = 6;
-            if (ShowIcon && Icon != null)
-            {
-                try
+                if (ShowTitle)
                 {
-                    if (IconImage != null)
-                    {
-                        e.Graphics.DrawImage(IconImage, new Rectangle(6, (TitleHeight - IconImageSize) / 2 + 1, IconImageSize, IconImageSize), new Rectangle(0, 0, IconImage.Width, IconImage.Height), GraphicsUnit.Pixel);
-                        titleLeft = 6 + IconImageSize + 2;
-                    }
-                    else
-                    {
-                        e.Graphics.DrawIcon(Icon, new Rectangle(6, (TitleHeight - 24) / 2 + 1, 24, 24));
-                        //using (Image image = IconToImage(Icon))
-                        //{
-                        //    e.Graphics.DrawImage(image, 6, (TitleHeight - 24) / 2 + 1, 24, 24);
-                        //}
-
-                        titleLeft = 6 + 24 + 2;
-                    }
+                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.FillRectangle(brush, 0, 0, Width, TitleHeight);
+                    e.Graphics.DrawLine(pen, 0, titleHeight, Width, titleHeight);
                 }
-                catch
+
+                if (!ShowTitle) return;
+
+                int titleLeft = 6;
+                if (ShowIcon && Icon != null)
                 {
-                    Console.WriteLine("图标转换错误");
-                }
-            }
-
-            if (TextAlignment == StringAlignment.Center)
-            {
-                e.Graphics.DrawString(Text, TitleFont, titleForeColor, new Rectangle(0, 0, Width, TitleHeight), ContentAlignment.MiddleCenter);
-            }
-            else
-            {
-                e.Graphics.DrawString(Text, TitleFont, titleForeColor, new Rectangle(titleLeft, 0, Width, TitleHeight), ContentAlignment.MiddleLeft);
-            }
-
-            e.Graphics.SetHighQuality();
-
-            if (ControlBoxLeft != Width)
-            {
-                e.Graphics.FillRectangle(TitleColor, new Rectangle(ControlBoxLeft, 1, Width, TitleHeight - 2));
-            }
-
-            if (ControlBox)
-            {
-                if (InControlBox)
-                {
-                    if (WindowState == FormWindowState.Maximized)
+                    try
                     {
-                        e.Graphics.FillRectangle(ControlBoxCloseFillHoverColor, new Rectangle(ControlBoxRect.Left, 0, Width - ControlBoxRect.Left, TitleHeight));
+                        if (IconImage != null)
+                        {
+                            e.Graphics.DrawImage(IconImage, new Rectangle(6, (TitleHeight - IconImageSize) / 2 + 1, IconImageSize, IconImageSize), new Rectangle(0, 0, IconImage.Width, IconImage.Height), GraphicsUnit.Pixel);
+                            titleLeft = 6 + IconImageSize + 2;
+                        }
+                        else
+                        {
+                            e.Graphics.DrawIcon(Icon, new Rectangle(6, (TitleHeight - 24) / 2 + 1, 24, 24));
+                            //using (Image image = IconToImage(Icon))
+                            //{
+                            //    e.Graphics.DrawImage(image, 6, (TitleHeight - 24) / 2 + 1, 24, 24);
+                            //}
+
+                            titleLeft = 6 + 24 + 2;
+                        }
                     }
-                    else
+                    catch
                     {
-                        e.Graphics.FillRectangle(ControlBoxCloseFillHoverColor, ControlBoxRect);
+                        Console.WriteLine("图标转换错误");
                     }
                 }
 
-                e.Graphics.DrawLine(controlBoxForeColor,
-                    ControlBoxRect.Left + ControlBoxRect.Width / 2 - 5,
-                    ControlBoxRect.Top + ControlBoxRect.Height / 2 - 5,
-                    ControlBoxRect.Left + ControlBoxRect.Width / 2 + 5,
-                    ControlBoxRect.Top + ControlBoxRect.Height / 2 + 5);
-                e.Graphics.DrawLine(controlBoxForeColor,
-                    ControlBoxRect.Left + ControlBoxRect.Width / 2 - 5,
-                    ControlBoxRect.Top + ControlBoxRect.Height / 2 + 5,
-                    ControlBoxRect.Left + ControlBoxRect.Width / 2 + 5,
-                    ControlBoxRect.Top + ControlBoxRect.Height / 2 - 5);
-            }
-
-            if (MaximizeBox)
-            {
-                if (InMaxBox)
+                if (TextAlignment == StringAlignment.Center)
                 {
-                    e.Graphics.FillRectangle(ControlBoxFillHoverColor, MaximizeBoxRect);
-                }
-
-                if (WindowState == FormWindowState.Maximized)
-                {
-                    e.Graphics.DrawRectangle(controlBoxForeColor,
-                        MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 5,
-                        MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 1,
-                        7, 7);
-
-                    e.Graphics.DrawLine(controlBoxForeColor,
-                        MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 2,
-                        MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 1,
-                        MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 2,
-                        MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4);
-
-                    e.Graphics.DrawLine(controlBoxForeColor,
-                        MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 2,
-                        MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4,
-                        MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 5,
-                        MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4);
-
-                    e.Graphics.DrawLine(controlBoxForeColor,
-                        MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 5,
-                        MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4,
-                        MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 5,
-                        MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 + 3);
-
-                    e.Graphics.DrawLine(controlBoxForeColor,
-                        MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 5,
-                        MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 + 3,
-                        MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 3,
-                        MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 + 3);
-                }
-
-                if (WindowState == FormWindowState.Normal)
-                {
-                    e.Graphics.DrawRectangle(controlBoxForeColor,
-                        MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 5,
-                        MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4,
-                        10, 9);
-                }
-            }
-
-            if (MinimizeBox)
-            {
-                if (InMinBox)
-                {
-                    e.Graphics.FillRectangle(ControlBoxFillHoverColor, MinimizeBoxRect);
-                }
-
-                e.Graphics.DrawLine(controlBoxForeColor,
-                    MinimizeBoxRect.Left + MinimizeBoxRect.Width / 2 - 6,
-                    MinimizeBoxRect.Top + MinimizeBoxRect.Height / 2,
-                    MinimizeBoxRect.Left + MinimizeBoxRect.Width / 2 + 5,
-                    MinimizeBoxRect.Top + MinimizeBoxRect.Height / 2);
-            }
-
-            if (ExtendBox)
-            {
-                if (InExtendBox)
-                {
-                    e.Graphics.FillRectangle(ControlBoxFillHoverColor, ExtendBoxRect);
-                }
-
-                if (ExtendSymbol == 0)
-                {
-                    e.Graphics.DrawLine(controlBoxForeColor,
-                        ExtendBoxRect.Left + ExtendBoxRect.Width / 2 - 5 - 1,
-                        ExtendBoxRect.Top + ExtendBoxRect.Height / 2 - 2,
-                        ExtendBoxRect.Left + ExtendBoxRect.Width / 2 - 1,
-                        ExtendBoxRect.Top + ExtendBoxRect.Height / 2 + 3);
-
-                    e.Graphics.DrawLine(controlBoxForeColor,
-                        ExtendBoxRect.Left + ExtendBoxRect.Width / 2 + 5 - 1,
-                        ExtendBoxRect.Top + ExtendBoxRect.Height / 2 - 2,
-                        ExtendBoxRect.Left + ExtendBoxRect.Width / 2 - 1,
-                        ExtendBoxRect.Top + ExtendBoxRect.Height / 2 + 3);
+                    e.Graphics.DrawString(Text, TitleFont, titleForeColor, new Rectangle(0, 0, Width, TitleHeight), ContentAlignment.MiddleCenter);
                 }
                 else
                 {
-                    e.Graphics.DrawFontImage(ExtendSymbol, ExtendSymbolSize, controlBoxForeColor, ExtendBoxRect, ExtendSymbolOffset.X, ExtendSymbolOffset.Y);
+                    e.Graphics.DrawString(Text, TitleFont, titleForeColor, new Rectangle(titleLeft, 0, Width, TitleHeight), ContentAlignment.MiddleLeft);
                 }
-            }
 
-            e.Graphics.SetDefaultQuality();
+                if (ControlBoxLeft != Width)
+                {
+                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.FillRectangle(brush.SetColor(TitleColor), new Rectangle(ControlBoxLeft, 1, Width, TitleHeight - 2));
+                }
+
+                if (ControlBox)
+                {
+                    if (InControlBox)
+                    {
+                        e.Graphics.SetDefaultQuality();
+                        brush.SetColor(ControlBoxCloseFillHoverColor);
+                        if (WindowState == FormWindowState.Maximized)
+                        {
+                            e.Graphics.FillRectangle(brush, new Rectangle(ControlBoxRect.Left, 0, Width - ControlBoxRect.Left, TitleHeight));
+                        }
+                        else
+                        {
+                            e.Graphics.FillRectangle(brush, ControlBoxRect);
+                        }
+                    }
+
+                    e.Graphics.SetDefaultQuality();
+                    pen.SetColor(controlBoxForeColor);
+                    e.Graphics.DrawLine(pen,
+                        ControlBoxRect.Left + ControlBoxRect.Width / 2 - 5,
+                        ControlBoxRect.Top + ControlBoxRect.Height / 2 - 5,
+                        ControlBoxRect.Left + ControlBoxRect.Width / 2 + 5,
+                        ControlBoxRect.Top + ControlBoxRect.Height / 2 + 5);
+                    e.Graphics.DrawLine(pen,
+                        ControlBoxRect.Left + ControlBoxRect.Width / 2 - 5,
+                        ControlBoxRect.Top + ControlBoxRect.Height / 2 + 5,
+                        ControlBoxRect.Left + ControlBoxRect.Width / 2 + 5,
+                        ControlBoxRect.Top + ControlBoxRect.Height / 2 - 5);
+                }
+
+                if (MaximizeBox)
+                {
+                    if (InMaxBox)
+                    {
+                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.FillRectangle(brush.SetColor(ControlBoxFillHoverColor), MaximizeBoxRect);
+                    }
+
+                    pen.SetColor(controlBoxForeColor);
+                    e.Graphics.SetDefaultQuality();
+                    if (WindowState == FormWindowState.Maximized)
+                    {
+                        e.Graphics.DrawRectangle(pen,
+                            MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 5,
+                            MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 1,
+                            7, 7);
+
+                        e.Graphics.DrawLine(pen,
+                            MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 2,
+                            MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 1,
+                            MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 2,
+                            MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4);
+
+                        e.Graphics.DrawLine(pen,
+                            MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 2,
+                            MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4,
+                            MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 5,
+                            MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4);
+
+                        e.Graphics.DrawLine(pen,
+                            MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 5,
+                            MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4,
+                            MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 5,
+                            MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 + 3);
+
+                        e.Graphics.DrawLine(pen,
+                            MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 5,
+                            MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 + 3,
+                            MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 3,
+                            MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 + 3);
+                    }
+
+                    if (WindowState == FormWindowState.Normal)
+                    {
+                        e.Graphics.DrawRectangle(pen,
+                            MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 5,
+                            MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4,
+                            10, 9);
+                    }
+                }
+
+                if (MinimizeBox)
+                {
+                    if (InMinBox)
+                    {
+                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.FillRectangle(brush.SetColor(ControlBoxFillHoverColor), MinimizeBoxRect);
+                    }
+
+                    e.Graphics.SetDefaultQuality();
+                    pen.SetColor(controlBoxForeColor);
+                    e.Graphics.DrawLine(pen,
+                        MinimizeBoxRect.Left + MinimizeBoxRect.Width / 2 - 6,
+                        MinimizeBoxRect.Top + MinimizeBoxRect.Height / 2,
+                        MinimizeBoxRect.Left + MinimizeBoxRect.Width / 2 + 5,
+                        MinimizeBoxRect.Top + MinimizeBoxRect.Height / 2);
+                }
+
+                if (ExtendBox)
+                {
+                    if (InExtendBox)
+                    {
+                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.FillRectangle(brush.SetColor(ControlBoxFillHoverColor), ExtendBoxRect);
+                    }
+
+                    if (ExtendSymbol == 0)
+                    {
+                        e.Graphics.SetDefaultQuality();
+                        pen.SetColor(controlBoxForeColor);
+                        e.Graphics.DrawLine(pen,
+                            ExtendBoxRect.Left + ExtendBoxRect.Width / 2 - 5 - 1,
+                            ExtendBoxRect.Top + ExtendBoxRect.Height / 2 - 2,
+                            ExtendBoxRect.Left + ExtendBoxRect.Width / 2 - 1,
+                            ExtendBoxRect.Top + ExtendBoxRect.Height / 2 + 3);
+
+                        e.Graphics.DrawLine(pen,
+                            ExtendBoxRect.Left + ExtendBoxRect.Width / 2 + 5 - 1,
+                            ExtendBoxRect.Top + ExtendBoxRect.Height / 2 - 2,
+                            ExtendBoxRect.Left + ExtendBoxRect.Width / 2 - 1,
+                            ExtendBoxRect.Top + ExtendBoxRect.Height / 2 + 3);
+                    }
+                    else
+                    {
+                        e.Graphics.DrawFontImage(ExtendSymbol, ExtendSymbolSize, controlBoxForeColor, ExtendBoxRect, ExtendSymbolOffset.X, ExtendSymbolOffset.Y);
+                    }
+                }
+
+                e.Graphics.SetDefaultQuality();
+            }
+            catch (Exception ex)
+            {
+                //忽略绘图异常
+                System.Diagnostics.Debug.WriteLine(Name + ", " + ex.Message);
+            }
         }
 
         protected override void OnMouseDoubleClick(MouseEventArgs e)
