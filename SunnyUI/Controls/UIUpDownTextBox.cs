@@ -304,18 +304,15 @@ namespace Sunny.UI
         //    return Enabled ? (isReadOnly ? rectReadOnlyColor : (_edit.Focused ? rectColor : RectDisableColor)) : rectDisableColor;
         //}
 
-        /// <summary>
-        /// 绘制边框颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintRect(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintRect(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             if (RectSides == ToolStripStatusLabelBorderSides.None)
             {
                 return;
             }
 
+            pen.SetColor(GetRectColor());
             if (RadiusSides == UICornerRadiusSides.None || Radius == 0)
             {
                 //IsRadius为False时，显示左侧边线
@@ -327,23 +324,25 @@ namespace Sunny.UI
                 //IsRadius为False时，显示下侧边线
                 bool ShowRectBottom = RectSides.GetValue(ToolStripStatusLabelBorderSides.Bottom);
 
+                g.SetDefaultQuality();
                 if (ShowRectLeft)
-                    g.DrawLine(GetRectColor(), RectSize - 1, 0, RectSize - 1, Height, false);
+                    g.DrawLine(pen, RectSize - 1, 0, RectSize - 1, Height);
                 if (ShowRectTop)
-                    g.DrawLine(GetRectColor(), 0, RectSize - 1, Width, RectSize - 1, false);
+                    g.DrawLine(pen, 0, RectSize - 1, Width, RectSize - 1);
                 if (ShowRectRight)
-                    g.DrawLine(GetRectColor(), Width - 1, 0, Width - 1, Height, false);
+                    g.DrawLine(pen, Width - 1, 0, Width - 1, Height);
                 if (ShowRectBottom)
-                    g.DrawLine(GetRectColor(), 0, Height - 1, Width, Height - 1, false);
+                    g.DrawLine(pen, 0, Height - 1, Width, Height - 1);
             }
             else
             {
-                g.DrawPath(GetRectColor(), path, true);
-                PaintRectDisableSides(g);
+                g.SetHighQuality();
+                g.DrawPath(pen, path);
+                PaintRectDisableSides(g, pen);
             }
         }
 
-        private void PaintRectDisableSides(Graphics g)
+        private void PaintRectDisableSides(Graphics g, Pen pen)
         {
             //IsRadius为False时，显示左侧边线
             bool ShowRectLeft = RectSides.GetValue(ToolStripStatusLabelBorderSides.Left);
@@ -363,27 +362,29 @@ namespace Sunny.UI
             //IsRadius为True时，显示右下圆角
             bool RadiusRightBottom = RadiusSides.GetValue(UICornerRadiusSides.RightBottom);
 
-            var ShowRadius = RadiusSides > 0 && Radius > 0;//肯定少有一个角显示圆角
-            if (!ShowRadius) return;
+            var showRadius = RadiusSides > 0 && Radius > 0;//肯定少有一个角显示圆角
+            if (!showRadius) return;
 
+            g.SetDefaultQuality();
+            pen.SetColor(GetFillColor());
             if (!ShowRectLeft && !RadiusLeftBottom && !RadiusLeftTop)
             {
-                g.DrawLine(GetFillColor(), RectSize - 1, 0, RectSize - 1, Height, false);
+                g.DrawLine(pen, RectSize - 1, 0, RectSize - 1, Height);
             }
 
             if (!ShowRectTop && !RadiusRightTop && !RadiusLeftTop)
             {
-                g.DrawLine(GetFillColor(), 0, RectSize - 1, Width, RectSize - 1, false);
+                g.DrawLine(pen, 0, RectSize - 1, Width, RectSize - 1);
             }
 
             if (!ShowRectRight && !RadiusRightTop && !RadiusRightBottom)
             {
-                g.DrawLine(GetFillColor(), Width - 1, 0, Width - 1, Height, false);
+                g.DrawLine(pen, Width - 1, 0, Width - 1, Height);
             }
 
             if (!ShowRectBottom && !RadiusLeftBottom && !RadiusRightBottom)
             {
-                g.DrawLine(GetFillColor(), 0, Height - 1, Width, Height - 1, false);
+                g.DrawLine(pen, 0, Height - 1, Width, Height - 1);
             }
         }
 

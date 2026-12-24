@@ -118,20 +118,22 @@ namespace Sunny.UI
             }
         }
 
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             if (_opacity == 255)
             {
-                base.OnPaintFill(g, path);
+                base.OnPaintFill(g, path, pen, brush);
             }
             else
             {
+                g.SetHighQuality();
                 var color = GetFillColor();
                 color = Color.FromArgb(_opacity, color.R, color.G, color.B);
+                brush.SetColor(color);
                 if (RadiusSides == UICornerRadiusSides.None || Radius == 0)
                     g.Clear(color);
                 else
-                    g.FillPath(color, path);
+                    g.FillPath(brush, path);
             }
         }
     }

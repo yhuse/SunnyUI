@@ -17,7 +17,7 @@
  * 创建日期: 2020-09-29
  *
  * 2020-09-29: V2.2.8 增加文件说明
- * 2021-07-10: V3.0.4 增加滚动条颜色属性 
+ * 2021-07-10: V3.0.4 增加滚动条颜色属性
  * 2021-07-31: V3.0.5 可像原生控件一样通过Controls.Add增加
  * 2021-08-11: V3.0.5 删除点击的Focus事件
  * 2021-10-18: V3.0.8 增加Scroll事件
@@ -317,12 +317,8 @@ namespace Sunny.UI
         [Browsable(false)]
         public FlowLayoutPanel FlowLayoutPanel => flowLayoutPanel;
 
-        /// <summary>
-        /// 绘制前景颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFore(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
         }
 
@@ -522,9 +518,9 @@ namespace Sunny.UI
             VBar = new UIVerScrollBarEx();
             HBar = new UIHorScrollBarEx();
             SuspendLayout();
-            // 
+            //
             // flowLayoutPanel
-            // 
+            //
             flowLayoutPanel.BackColor = Color.FromArgb(235, 243, 255);
             flowLayoutPanel.Dock = DockStyle.Fill;
             flowLayoutPanel.Location = new Point(2, 2);
@@ -532,9 +528,9 @@ namespace Sunny.UI
             flowLayoutPanel.Size = new Size(429, 383);
             flowLayoutPanel.TabIndex = 0;
             flowLayoutPanel.Tag = "69605093-6397-AD32-9F69-3C29F642F87E";
-            // 
+            //
             // VBar
-            // 
+            //
             VBar.Font = new Font("宋体", 12F);
             VBar.Location = new Point(410, 5);
             VBar.MinimumSize = new Size(1, 1);
@@ -544,9 +540,9 @@ namespace Sunny.UI
             VBar.TagString = "63FD1249-41D3-E08A-F8F5-CC41CC30FD03";
             VBar.Text = "uiVerScrollBarEx1";
             VBar.Visible = false;
-            // 
+            //
             // HBar
-            // 
+            //
             HBar.Font = new Font("宋体", 12F);
             HBar.Location = new Point(5, 364);
             HBar.MinimumSize = new Size(1, 1);
@@ -556,9 +552,9 @@ namespace Sunny.UI
             HBar.TagString = "79E1E7DD-3E4D-916B-C8F1-F45B579C290C";
             HBar.Text = "uiHorScrollBarEx1";
             HBar.Visible = false;
-            // 
+            //
             // UIFlowLayoutPanel
-            // 
+            //
             Controls.Add(HBar);
             Controls.Add(VBar);
             Controls.Add(flowLayoutPanel);

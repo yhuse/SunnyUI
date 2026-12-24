@@ -441,12 +441,8 @@ namespace Sunny.UI
             edit.Width = Width - Padding.Left - Padding.Right - 4;
         }
 
-        /// <summary>
-        /// 绘制前景颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFore(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             SizeChange();
 
@@ -458,7 +454,9 @@ namespace Sunny.UI
                     g.DrawString(Watermark, Font, WatermarkColor, ClientRectangle, TextAlignment, 5);
             }
 
-            g.FillEllipse(GetFillColor(), new Rectangle(Width - Padding.Right - 1, 2, Padding.Right - 1, Height - 4));
+            g.SetHighQuality();
+            brush.SetColor(GetFillColor());
+            g.FillEllipse(brush, new Rectangle(Width - Padding.Right - 1, 2, Padding.Right - 1, Height - 4));
             Color color = GetRectColor();
             int symbol = dropSymbol;
             if (NeedDrawClearButton)

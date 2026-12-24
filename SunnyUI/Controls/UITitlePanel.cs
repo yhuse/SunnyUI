@@ -131,14 +131,10 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
-            base.OnPaintFill(g, path);
+            base.OnPaintFill(g, path, pen, brush);
             //IsRadius为True时，显示左上圆角
             bool RadiusLeftTop = RadiusSides.GetValue(UICornerRadiusSides.LeftTop);
             //IsRadius为True时，显示右上圆角
@@ -146,21 +142,29 @@ namespace Sunny.UI
             using var path1 = GetTitleFillPath(Radius, TitleHeight, RadiusLeftTop, RadiusRightTop);
 
             Color color = Enabled ? TitleColor : UIDisableColor.Fill;
-            g.FillPath(color, path1);
+            brush.SetColor(color);
+            g.SetHighQuality();
+            g.FillPath(brush, path1);
             if (Height > TitleHeight)
-                g.DrawLine(RectColor, 0, TitleHeight, Width, TitleHeight);
+            {
+                g.SetDefaultQuality();
+                pen.SetColor(RectColor);
+                g.DrawLine(pen, 0, TitleHeight, Width, TitleHeight);
+            }
 
             color = Enabled ? TitleForeColor : UIFontColor.Regular;
             g.DrawString(Text, Font, color, new Rectangle(_titleInterval, 0, Width - _titleInterval * 2 - (ShowCollapse || ShowClose ? 24 : 0), TitleHeight), TextAlignment);
 
+            brush.SetColor(UIStyles.ActiveStyleColor.ButtonFillHoverColor);
+            g.SetHighQuality();
             if (ShowCollapse)
             {
                 if (InControlBox)
                 {
                     if (ShowRadius)
-                        g.FillRoundRectangle(UIStyles.ActiveStyleColor.ButtonFillHoverColor, ControlBoxRect, 5);
+                        g.FillRoundRectangle(brush, ControlBoxRect, 5);
                     else
-                        g.FillRectangle(UIStyles.ActiveStyleColor.ButtonFillHoverColor, ControlBoxRect);
+                        g.FillRectangle(brush, ControlBoxRect);
                 }
 
                 g.DrawFontImage(Collapsed ? 61703 : 61702, 24, SymbolColor,
@@ -172,9 +176,9 @@ namespace Sunny.UI
                 if (InControlBox)
                 {
                     if (ShowRadius)
-                        g.FillRoundRectangle(UIStyles.ActiveStyleColor.ButtonFillHoverColor, ControlBoxRect, 5);
+                        g.FillRoundRectangle(brush, ControlBoxRect, 5);
                     else
-                        g.FillRectangle(UIStyles.ActiveStyleColor.ButtonFillHoverColor, ControlBoxRect);
+                        g.FillRectangle(brush, ControlBoxRect);
                 }
 
                 g.DrawFontImage(361453, 24, SymbolColor,

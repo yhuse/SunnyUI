@@ -53,22 +53,14 @@ namespace Sunny.UI
             Invalidate();
         }
 
-        /// <summary>
-        /// 绘制填充颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFill(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             g.Clear(FillColor);
         }
 
-        /// <summary>
-        /// 绘制边框颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintRect(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintRect(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             if (RectSides == ToolStripStatusLabelBorderSides.None)
             {
@@ -76,24 +68,22 @@ namespace Sunny.UI
             }
 
             var rect = new Rectangle(0, TitleTop, Width - 1, Height - _titleTop - 1);
+            g.SetHighQuality();
+            pen.SetColor(GetRectColor());
             if (Text.IsValid())
             {
                 using var path1 = rect.CreateRoundedRectanglePathWithoutTop(Radius, RadiusSides);
-                g.DrawPath(GetRectColor(), path1, true);
+                g.DrawPath(pen, path1);
             }
             else
             {
                 using var path1 = rect.CreateRoundedRectanglePath(Radius, RadiusSides);
-                g.DrawPath(GetRectColor(), path1, true);
+                g.DrawPath(pen, path1);
             }
         }
 
-        /// <summary>
-        /// 绘制前景颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFore(Graphics g, GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             Size size = TextRenderer.MeasureText(Text, Font);
             g.DrawString(Text, Font, ForeColor, FillColor, new Rectangle(TitleInterval, TitleTop - size.Height / 2, Width - TitleInterval * 2, size.Height), TextAlignment);
@@ -113,24 +103,26 @@ namespace Sunny.UI
                     break;
             }
 
+            g.SetHighQuality();
+            pen.SetColor(GetRectColor());
             if (RectSides.GetValue(ToolStripStatusLabelBorderSides.Top))
             {
                 if (RadiusSides.GetValue(UICornerRadiusSides.LeftTop) && !UIStyles.GlobalRectangle)
                 {
-                    g.DrawLine(GetRectColor(), Radius / 2 * RectSize, TitleTop, textLeft, TitleTop, true);
+                    g.DrawLine(pen, Radius / 2 * RectSize, TitleTop, textLeft, TitleTop);
                 }
                 else
                 {
-                    g.DrawLine(GetRectColor(), 0, TitleTop, textLeft, TitleTop, true);
+                    g.DrawLine(pen, 0, TitleTop, textLeft, TitleTop);
                 }
 
                 if (RadiusSides.GetValue(UICornerRadiusSides.RightTop) && !UIStyles.GlobalRectangle)
                 {
-                    g.DrawLine(GetRectColor(), textLeft + size.Width, TitleTop, Width - Radius / 2 * RectSize, TitleTop, true);
+                    g.DrawLine(pen, textLeft + size.Width, TitleTop, Width - Radius / 2 * RectSize, TitleTop);
                 }
                 else
                 {
-                    g.DrawLine(GetRectColor(), textLeft + size.Width, TitleTop, Width, TitleTop, true);
+                    g.DrawLine(pen, textLeft + size.Width, TitleTop, Width, TitleTop);
                 }
             }
         }

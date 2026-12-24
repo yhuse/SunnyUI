@@ -378,143 +378,47 @@ namespace Sunny.UI
             Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
             using GraphicsPath path = rect.CreateRoundedRectanglePath(radius, RadiusSides, RectSize);
 
-            //填充背景色
-            if (BackgroundImage == null && ShowFill && fillColor.IsValid())
+            Pen pen = new Pen(UIColor.White);
+            SolidBrush brush = new SolidBrush(UIColor.Blue);
+            e.Graphics.SetHighQuality();
+
+            try
             {
-                OnPaintFill(e.Graphics, path);
+                //填充背景色
+                if (BackgroundImage == null && ShowFill && fillColor.IsValid())
+                {
+                    OnPaintFill(e.Graphics, path, pen, brush);
+                }
+
+                //填充边框色
+                if (ShowRect)
+                {
+                    OnPaintRect(e.Graphics, path, pen, brush);
+                }
+
+                //填充文字
+                rect = new Rectangle(1, 1, Width - 3, Height - 3);
+                using var path1 = rect.GraphicsPath();
+                OnPaintFore(e.Graphics, path1, pen, brush);
+            }
+            catch (Exception ex)
+            {
+                //忽略绘图异常
+                System.Diagnostics.Debug.WriteLine(Name + ", " + ex.Message);
+            }
+            finally
+            {
+                pen.Dispose();
+                brush.Dispose();
             }
 
-            //填充边框色
-            if (ShowRect)
-            {
-                OnPaintRect(e.Graphics, path);
-            }
-
-            //填充文字
-            rect = new Rectangle(1, 1, Width - 3, Height - 3);
-            using var path1 = rect.GraphicsPath();
-            OnPaintFore(e.Graphics, path1);
             base.OnPaint(e);
         }
 
-        /// <summary>
-        /// 绘制前景颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected virtual void OnPaintFore(Graphics g, GraphicsPath path)
-        {
-            string text = Text;
-            if (!showText && Text.IsValid()) text = "";
-            Rectangle rect = new Rectangle(Padding.Left, Padding.Top, Width - Padding.Left - Padding.Right, Height - Padding.Top - Padding.Bottom);
-            g.DrawString(text, Font, GetForeColor(), rect, TextAlignment);
-        }
-
-        /// <summary>
-        /// 绘制边框颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected virtual void OnPaintRect(Graphics g, GraphicsPath path)
-        {
-            radius = Math.Min(radius, Math.Min(Width, Height));
-            if (RectSides == ToolStripStatusLabelBorderSides.None)
-            {
-                return;
-            }
-
-            if (RadiusSides == UICornerRadiusSides.None || Radius == 0)
-            {
-                //IsRadius为False时，显示左侧边线
-                bool ShowRectLeft = RectSides.GetValue(ToolStripStatusLabelBorderSides.Left);
-                //IsRadius为False时，显示上侧边线
-                bool ShowRectTop = RectSides.GetValue(ToolStripStatusLabelBorderSides.Top);
-                //IsRadius为False时，显示右侧边线
-                bool ShowRectRight = RectSides.GetValue(ToolStripStatusLabelBorderSides.Right);
-                //IsRadius为False时，显示下侧边线
-                bool ShowRectBottom = RectSides.GetValue(ToolStripStatusLabelBorderSides.Bottom);
-
-                if (ShowRectLeft)
-                    g.DrawLine(GetRectColor(), RectSize - 1, 0, RectSize - 1, Height, false);
-                if (ShowRectTop)
-                    g.DrawLine(GetRectColor(), 0, RectSize - 1, Width, RectSize - 1, false);
-                if (ShowRectRight)
-                    g.DrawLine(GetRectColor(), Width - 1, 0, Width - 1, Height, false);
-                if (ShowRectBottom)
-                    g.DrawLine(GetRectColor(), 0, Height - 1, Width, Height - 1, false);
-            }
-            else
-            {
-                g.DrawPath(GetRectColor(), path, true);
-                PaintRectDisableSides(g);
-            }
-        }
-
-        private void PaintRectDisableSides(Graphics g)
-        {
-            //IsRadius为False时，显示左侧边线
-            bool ShowRectLeft = RectSides.GetValue(ToolStripStatusLabelBorderSides.Left);
-            //IsRadius为False时，显示上侧边线
-            bool ShowRectTop = RectSides.GetValue(ToolStripStatusLabelBorderSides.Top);
-            //IsRadius为False时，显示右侧边线
-            bool ShowRectRight = RectSides.GetValue(ToolStripStatusLabelBorderSides.Right);
-            //IsRadius为False时，显示下侧边线
-            bool ShowRectBottom = RectSides.GetValue(ToolStripStatusLabelBorderSides.Bottom);
-
-            //IsRadius为True时，显示左上圆角
-            bool RadiusLeftTop = RadiusSides.GetValue(UICornerRadiusSides.LeftTop);
-            //IsRadius为True时，显示左下圆角
-            bool RadiusLeftBottom = RadiusSides.GetValue(UICornerRadiusSides.LeftBottom);
-            //IsRadius为True时，显示右上圆角
-            bool RadiusRightTop = RadiusSides.GetValue(UICornerRadiusSides.RightTop);
-            //IsRadius为True时，显示右下圆角
-            bool RadiusRightBottom = RadiusSides.GetValue(UICornerRadiusSides.RightBottom);
-
-            var ShowRadius = RadiusSides > 0 && Radius > 0;//肯定少有一个角显示圆角
-            if (!ShowRadius) return;
-
-            if (!ShowRectLeft && !RadiusLeftBottom && !RadiusLeftTop)
-            {
-                g.DrawLine(GetFillColor(), RectSize - 1, 0, RectSize - 1, Height, false);
-            }
-
-            if (!ShowRectTop && !RadiusRightTop && !RadiusLeftTop)
-            {
-                g.DrawLine(GetFillColor(), 0, RectSize - 1, Width, RectSize - 1, false);
-            }
-
-            if (!ShowRectRight && !RadiusRightTop && !RadiusRightBottom)
-            {
-                g.DrawLine(GetFillColor(), Width - 1, 0, Width - 1, Height, false);
-            }
-
-            if (!ShowRectBottom && !RadiusLeftBottom && !RadiusRightBottom)
-            {
-                g.DrawLine(GetFillColor(), 0, Height - 1, Width, Height - 1, false);
-            }
-        }
-
-        private FlowDirection fillColorGradientDirection = FlowDirection.TopDown;
-
-        [Description("填充颜色渐变方向"), Category("SunnyUI")]
-        [DefaultValue(FlowDirection.TopDown)]
-        public FlowDirection FillColorGradientDirection
-        {
-            get => fillColorGradientDirection;
-            set
-            {
-                if (fillColorGradientDirection != value)
-                {
-                    fillColorGradientDirection = value;
-                    Invalidate();
-                }
-            }
-        }
-
-        protected virtual void OnPaintFill(Graphics g, GraphicsPath path)
+        protected virtual void OnPaintFill(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
         {
             Color color = GetFillColor();
-
+            g.SetHighQuality();
             if (fillColorGradient)
             {
                 LinearGradientBrush br;
@@ -551,7 +455,126 @@ namespace Sunny.UI
                 if (RadiusSides == UICornerRadiusSides.None || Radius == 0)
                     g.Clear(color);
                 else
-                    g.FillPath(color, path);
+                    g.FillPath(brush.SetColor(color), path);
+            }
+        }
+
+        /// <summary>
+        /// 绘制前景颜色
+        /// </summary>
+        /// <param name="g">绘图图面</param>
+        /// <param name="path">绘图路径</param>
+        protected virtual void OnPaintFore(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
+        {
+            string text = Text;
+            if (!showText && Text.IsValid()) text = "";
+            Rectangle rect = new Rectangle(Padding.Left, Padding.Top, Width - Padding.Left - Padding.Right, Height - Padding.Top - Padding.Bottom);
+            g.DrawString(text, Font, GetForeColor(), rect, TextAlignment);
+        }
+
+        /// <summary>
+        /// 绘制边框颜色
+        /// </summary>
+        /// <param name="g">绘图图面</param>
+        /// <param name="path">绘图路径</param>
+        protected virtual void OnPaintRect(Graphics g, GraphicsPath path, Pen pen, SolidBrush brush)
+        {
+            radius = Math.Min(radius, Math.Min(Width, Height));
+            if (RectSides == ToolStripStatusLabelBorderSides.None)
+            {
+                return;
+            }
+
+            pen.SetColor(GetRectColor());
+            if (RadiusSides == UICornerRadiusSides.None || Radius == 0)
+            {
+                //IsRadius为False时，显示左侧边线
+                bool ShowRectLeft = RectSides.GetValue(ToolStripStatusLabelBorderSides.Left);
+                //IsRadius为False时，显示上侧边线
+                bool ShowRectTop = RectSides.GetValue(ToolStripStatusLabelBorderSides.Top);
+                //IsRadius为False时，显示右侧边线
+                bool ShowRectRight = RectSides.GetValue(ToolStripStatusLabelBorderSides.Right);
+                //IsRadius为False时，显示下侧边线
+                bool ShowRectBottom = RectSides.GetValue(ToolStripStatusLabelBorderSides.Bottom);
+                g.SetDefaultQuality();
+
+                if (ShowRectLeft)
+                    g.DrawLine(pen, RectSize - 1, 0, RectSize - 1, Height);
+                if (ShowRectTop)
+                    g.DrawLine(pen, 0, RectSize - 1, Width, RectSize - 1);
+                if (ShowRectRight)
+                    g.DrawLine(pen, Width - 1, 0, Width - 1, Height);
+                if (ShowRectBottom)
+                    g.DrawLine(pen, 0, Height - 1, Width, Height - 1);
+            }
+            else
+            {
+                g.SetHighQuality();
+                g.DrawPath(pen, path);
+                PaintRectDisableSides(g, pen);
+            }
+        }
+
+        private void PaintRectDisableSides(Graphics g, Pen pen)
+        {
+            //IsRadius为False时，显示左侧边线
+            bool ShowRectLeft = RectSides.GetValue(ToolStripStatusLabelBorderSides.Left);
+            //IsRadius为False时，显示上侧边线
+            bool ShowRectTop = RectSides.GetValue(ToolStripStatusLabelBorderSides.Top);
+            //IsRadius为False时，显示右侧边线
+            bool ShowRectRight = RectSides.GetValue(ToolStripStatusLabelBorderSides.Right);
+            //IsRadius为False时，显示下侧边线
+            bool ShowRectBottom = RectSides.GetValue(ToolStripStatusLabelBorderSides.Bottom);
+
+            //IsRadius为True时，显示左上圆角
+            bool RadiusLeftTop = RadiusSides.GetValue(UICornerRadiusSides.LeftTop);
+            //IsRadius为True时，显示左下圆角
+            bool RadiusLeftBottom = RadiusSides.GetValue(UICornerRadiusSides.LeftBottom);
+            //IsRadius为True时，显示右上圆角
+            bool RadiusRightTop = RadiusSides.GetValue(UICornerRadiusSides.RightTop);
+            //IsRadius为True时，显示右下圆角
+            bool RadiusRightBottom = RadiusSides.GetValue(UICornerRadiusSides.RightBottom);
+
+            var showRadius = RadiusSides > 0 && Radius > 0;//肯定少有一个角显示圆角
+            if (!showRadius) return;
+
+            pen.SetColor(GetFillColor());
+            g.SetDefaultQuality();
+            if (!ShowRectLeft && !RadiusLeftBottom && !RadiusLeftTop)
+            {
+                g.DrawLine(pen, RectSize - 1, 0, RectSize - 1, Height);
+            }
+
+            if (!ShowRectTop && !RadiusRightTop && !RadiusLeftTop)
+            {
+                g.DrawLine(pen, 0, RectSize - 1, Width, RectSize - 1);
+            }
+
+            if (!ShowRectRight && !RadiusRightTop && !RadiusRightBottom)
+            {
+                g.DrawLine(pen, Width - 1, 0, Width - 1, Height);
+            }
+
+            if (!ShowRectBottom && !RadiusLeftBottom && !RadiusRightBottom)
+            {
+                g.DrawLine(pen, 0, Height - 1, Width, Height - 1);
+            }
+        }
+
+        private FlowDirection fillColorGradientDirection = FlowDirection.TopDown;
+
+        [Description("填充颜色渐变方向"), Category("SunnyUI")]
+        [DefaultValue(FlowDirection.TopDown)]
+        public FlowDirection FillColorGradientDirection
+        {
+            get => fillColorGradientDirection;
+            set
+            {
+                if (fillColorGradientDirection != value)
+                {
+                    fillColorGradientDirection = value;
+                    Invalidate();
+                }
             }
         }
 

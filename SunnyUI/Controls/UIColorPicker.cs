@@ -48,9 +48,9 @@ namespace Sunny.UI
         private void InitializeComponent()
         {
             SuspendLayout();
-            // 
+            //
             // UIColorPicker
-            // 
+            //
             DropDownStyle = UIDropDownStyle.DropDownList;
             Name = "UIColorPicker";
             ButtonClick += UIColorPicker_ButtonClick;
@@ -58,12 +58,12 @@ namespace Sunny.UI
             PerformLayout();
         }
 
-        /// <summary> 
+        /// <summary>
         /// 必需的设计器变量。
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary> 
+        /// <summary>
         /// 清理所有正在使用的资源。
         /// </summary>
         /// <param name="disposing">如果应释放托管资源，为 true；否则为 false。</param>
@@ -184,17 +184,14 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 绘制前景颜色
-        /// </summary>
-        /// <param name="g">绘图图面</param>
-        /// <param name="path">绘图路径</param>
-        protected override void OnPaintFore(Graphics g, System.Drawing.Drawing2D.GraphicsPath path)
+        /// <inheritdoc/>
+        protected override void OnPaintFore(Graphics g, System.Drawing.Drawing2D.GraphicsPath path, Pen pen, SolidBrush brush)
         {
-            base.OnPaintFore(g, path);
+            base.OnPaintFore(g, path, pen, brush);
             if (Text.IsValid()) Text = "";
             using var colorPath = g.CreateRoundedRectanglePath(new Rectangle(3, 3, Width - 32, Height - 7), 3, UICornerRadiusSides.All);
-            g.FillPath(Value, colorPath);
+            brush.SetColor(Value);
+            g.FillPath(brush, colorPath);
         }
 
         /// <summary>
