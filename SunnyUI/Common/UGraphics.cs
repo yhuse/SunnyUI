@@ -453,54 +453,6 @@ namespace Sunny.UI
             g.DrawRotateString(text, font, GetBrush(color), rotatePoint, format, angle);
         }
 
-
-        /// <summary>
-        /// 绘制直线
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="pt1">点1</param>
-        /// <param name="pt2">点2</param>
-        /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawLine(this Graphics g, Color color, Point pt1, Point pt2, bool smooth = false)
-        => g.DrawLine(color, pt1.X, pt1.Y, pt2.X, pt2.Y, smooth);
-
-        /// <summary>
-        /// 绘制直线
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="x1">点1水平位置</param>
-        /// <param name="y1">点1垂直位置</param>
-        /// <param name="x2">点2水平位置</param>
-        /// <param name="y2">点2垂直位置</param>
-        /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawLine(this Graphics g, Color color, float x1, float y1, float x2, float y2, bool smooth = false)
-        {
-            if (y1.IsNanOrInfinity() || y2.IsNanOrInfinity() || x1.IsNanOrInfinity() || x2.IsNanOrInfinity()) return;
-            g.Smooth(smooth);
-            g.DrawLine(GetPen(color), x1, y1, x2, y2);
-            g.Smooth(false);
-        }
-
-        /// <summary>
-        /// 绘制直线
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="pt1">点1</param>
-        /// <param name="pt2">点2</param>
-        /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawLine(this Graphics g, Color color, PointF pt1, PointF pt2, bool smooth = false)
-        => g.DrawLine(color, pt1.X, pt1.Y, pt2.X, pt2.Y, smooth);
-
-
-
-
-
         /// <summary>
         /// 绘制闭合曲线
         /// </summary>

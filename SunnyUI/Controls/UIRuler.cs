@@ -96,6 +96,8 @@ namespace Sunny.UI
             base.OnPaint(e);
             double value = StartValue;
 
+            using Pen pen = new Pen(LineColor);
+            e.Graphics.SetDefaultQuality();
             //水平显示
             if (Direction == UITrackBar.BarDirection.Horizontal)
             {
@@ -109,12 +111,12 @@ namespace Sunny.UI
                 {
                     for (int i = 0; i <= stepCount; i++)
                     {
-                        e.Graphics.DrawLine(LineColor, left, Height, left, Height - MajorSize);
+                        e.Graphics.DrawLine(pen, left, Height, left, Height - MajorSize);
                         if (i < stepCount)
                         {
                             for (int j = 0; j < minorCount; j++)
                             {
-                                e.Graphics.DrawLine(LineColor, left + mstep * (j + 1), Height, left + mstep * (j + 1), Height - minorSize);
+                                e.Graphics.DrawLine(pen, left + mstep * (j + 1), Height, left + mstep * (j + 1), Height - minorSize);
                             }
                         }
 
@@ -129,12 +131,12 @@ namespace Sunny.UI
                 {
                     for (int i = 0; i <= stepCount; i++)
                     {
-                        e.Graphics.DrawLine(LineColor, left, 0, left, MajorSize);
+                        e.Graphics.DrawLine(pen, left, 0, left, MajorSize);
                         if (i < stepCount)
                         {
                             for (int j = 0; j < minorCount; j++)
                             {
-                                e.Graphics.DrawLine(LineColor, left + mstep * (j + 1), 0, left + mstep * (j + 1), minorSize);
+                                e.Graphics.DrawLine(pen, left + mstep * (j + 1), 0, left + mstep * (j + 1), minorSize);
                             }
                         }
 
@@ -159,12 +161,12 @@ namespace Sunny.UI
                 {
                     for (int i = 0; i <= stepCount; i++)
                     {
-                        e.Graphics.DrawLine(LineColor, Width, top, Width - MajorSize, top);
+                        e.Graphics.DrawLine(pen, Width, top, Width - MajorSize, top);
                         if (i < stepCount)
                         {
                             for (int j = 0; j < minorCount; j++)
                             {
-                                e.Graphics.DrawLine(LineColor, Width, top - mstep * (j + 1), Width - minorSize, top - mstep * (j + 1));
+                                e.Graphics.DrawLine(pen, Width, top - mstep * (j + 1), Width - minorSize, top - mstep * (j + 1));
                             }
                         }
 
@@ -180,12 +182,12 @@ namespace Sunny.UI
                 {
                     for (int i = 0; i <= stepCount; i++)
                     {
-                        e.Graphics.DrawLine(LineColor, 0, top, MajorSize, top);
+                        e.Graphics.DrawLine(pen, 0, top, MajorSize, top);
                         if (i < stepCount)
                         {
                             for (int j = 0; j < minorCount; j++)
                             {
-                                e.Graphics.DrawLine(LineColor, 0, top - mstep * (j + 1), minorSize, top - mstep * (j + 1));
+                                e.Graphics.DrawLine(pen, 0, top - mstep * (j + 1), minorSize, top - mstep * (j + 1));
                             }
                         }
 
@@ -210,12 +212,12 @@ namespace Sunny.UI
                 {
                     for (int i = 0; i <= stepCount; i++)
                     {
-                        e.Graphics.DrawLine(LineColor, Width, top, Width - MajorSize, top);
+                        e.Graphics.DrawLine(pen, Width, top, Width - MajorSize, top);
                         if (i < stepCount)
                         {
                             for (int j = 0; j < minorCount; j++)
                             {
-                                e.Graphics.DrawLine(LineColor, Width, top + mstep * (j + 1), Width - minorSize, top + mstep * (j + 1));
+                                e.Graphics.DrawLine(pen, Width, top + mstep * (j + 1), Width - minorSize, top + mstep * (j + 1));
                             }
                         }
 
@@ -231,12 +233,12 @@ namespace Sunny.UI
                 {
                     for (int i = 0; i <= stepCount; i++)
                     {
-                        e.Graphics.DrawLine(LineColor, 0, top, MajorSize, top);
+                        e.Graphics.DrawLine(pen, 0, top, MajorSize, top);
                         if (i < stepCount)
                         {
                             for (int j = 0; j < minorCount; j++)
                             {
-                                e.Graphics.DrawLine(LineColor, 0, top + mstep * (j + 1), minorSize, top + mstep * (j + 1));
+                                e.Graphics.DrawLine(pen, 0, top + mstep * (j + 1), minorSize, top + mstep * (j + 1));
                             }
                         }
 

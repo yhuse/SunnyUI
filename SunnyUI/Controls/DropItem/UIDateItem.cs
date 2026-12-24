@@ -765,7 +765,9 @@ namespace Sunny.UI
                 e.Graphics.DrawString(weeks[i], font, ForeColor, new Rectangle(width * i, 4 * SizeMultiple, width, 19 * SizeMultiple), ContentAlignment.MiddleCenter);
             }
 
-            e.Graphics.DrawLine(Color.LightGray, 8, 30 * SizeMultiple - 4, p3.Width - 8, 30 * SizeMultiple - 4);
+            using Pen pen = new Pen(Color.LightGray);
+            e.Graphics.SetDefaultQuality();
+            e.Graphics.DrawLine(pen, 8, 30 * SizeMultiple - 4, p3.Width - 8, 30 * SizeMultiple - 4);
 
             bool maxDrawer = false;
             for (int i = 0; i < 42; i++)

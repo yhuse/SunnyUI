@@ -204,7 +204,8 @@ namespace Sunny.UI
             if (ShowLeftLine)
             {
                 e.Graphics.SetDefaultQuality();
-                e.Graphics.DrawLine(RectColor, 0, 0, 0, Height);
+                using var pen = new Pen(RectColor);
+                e.Graphics.DrawLine(pen, 0, 0, 0, Height);
             }
         }
 

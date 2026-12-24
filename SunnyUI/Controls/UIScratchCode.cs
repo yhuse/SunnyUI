@@ -327,7 +327,7 @@ public partial class UIScratchCode : UIControl
         Bitmap image = new Bitmap((int)sf.Width + 16, Height - 2);
 
         //创建画布
-        Graphics g = Graphics.FromImage(image);
+        using Graphics g = Graphics.FromImage(image);
         Random random = new Random();
 
         //图片背景色
@@ -337,6 +337,7 @@ public partial class UIScratchCode : UIControl
         g.DrawRoundRectangle(pen, new Rectangle(0, 0, image.Width - 1, image.Height - 1), Radius);
 
         //画图片背景线
+        pen.SetColor(Color.Black);
         for (int i = 0; i < 5; i++)
         {
             int x1 = random.Next(image.Width);
@@ -344,8 +345,9 @@ public partial class UIScratchCode : UIControl
             int y1 = random.Next(image.Height);
             int y2 = random.Next(image.Height);
 
-            g.DrawLine(Color.Black, x1, y1, x2, y2, true);
+            g.DrawLine(pen, x1, y1, x2, y2);
         }
+        g.SetDefaultQuality();
 
         //画图片的前景噪音点
         for (int i = 0; i < 30; i++)

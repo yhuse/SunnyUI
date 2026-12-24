@@ -104,7 +104,7 @@ namespace Sunny.UI
             if (Option == null) return;
             DrawTitle(g, Option.Title);
             DrawSeries(g, Option.Series, brush);
-            DrawLegend(g, Option.Legend, brush);
+            DrawLegend(g, Option.Legend, pen, brush);
         }
 
         /// <summary>

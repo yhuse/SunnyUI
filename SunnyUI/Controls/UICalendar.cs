@@ -85,9 +85,9 @@ namespace Sunny.UI
             tabPage2.SuspendLayout();
             tabPage3.SuspendLayout();
             SuspendLayout();
-            // 
+            //
             // TopPanel
-            // 
+            //
             TopPanel.Controls.Add(b4);
             TopPanel.Controls.Add(b3);
             TopPanel.Controls.Add(b2);
@@ -105,9 +105,9 @@ namespace Sunny.UI
             TopPanel.Text = "2020-05-05";
             TopPanel.TextAlignment = ContentAlignment.MiddleCenter;
             TopPanel.Click += TopPanel_Click;
-            // 
+            //
             // b4
-            // 
+            //
             b4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             b4.BackColor = Color.Transparent;
             b4.Cursor = Cursors.Hand;
@@ -124,9 +124,9 @@ namespace Sunny.UI
             b4.TabIndex = 3;
             b4.TipsFont = new Font("宋体", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
             b4.Click += b4_Click;
-            // 
+            //
             // b3
-            // 
+            //
             b3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             b3.BackColor = Color.Transparent;
             b3.Cursor = Cursors.Hand;
@@ -143,9 +143,9 @@ namespace Sunny.UI
             b3.TabIndex = 2;
             b3.TipsFont = new Font("宋体", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
             b3.Click += b3_Click;
-            // 
+            //
             // b2
-            // 
+            //
             b2.BackColor = Color.Transparent;
             b2.Cursor = Cursors.Hand;
             b2.Font = new Font("宋体", 12F);
@@ -161,9 +161,9 @@ namespace Sunny.UI
             b2.TabIndex = 1;
             b2.TipsFont = new Font("宋体", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
             b2.Click += b2_Click;
-            // 
+            //
             // b1
-            // 
+            //
             b1.BackColor = Color.Transparent;
             b1.Cursor = Cursors.Hand;
             b1.Font = new Font("宋体", 12F);
@@ -179,9 +179,9 @@ namespace Sunny.UI
             b1.TabIndex = 0;
             b1.TipsFont = new Font("宋体", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
             b1.Click += b1_Click;
-            // 
+            //
             // TabControl
-            // 
+            //
             TabControl.Controls.Add(tabPage1);
             TabControl.Controls.Add(tabPage2);
             TabControl.Controls.Add(tabPage3);
@@ -199,9 +199,9 @@ namespace Sunny.UI
             TabControl.TabUnSelectedForeColor = Color.FromArgb(240, 240, 240);
             TabControl.TipsFont = new Font("宋体", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
             TabControl.SelectedIndexChanged += TabControl_SelectedIndexChanged;
-            // 
+            //
             // tabPage1
-            // 
+            //
             tabPage1.Controls.Add(p1);
             tabPage1.Location = new Point(0, 40);
             tabPage1.Name = "tabPage1";
@@ -209,9 +209,9 @@ namespace Sunny.UI
             tabPage1.TabIndex = 0;
             tabPage1.Text = "tabPage1";
             tabPage1.UseVisualStyleBackColor = true;
-            // 
+            //
             // p1
-            // 
+            //
             p1.Dock = DockStyle.Fill;
             p1.FillColor = Color.White;
             p1.Font = new Font("宋体", 12F);
@@ -228,9 +228,9 @@ namespace Sunny.UI
             p1.MouseClick += p1_MouseClick;
             p1.MouseLeave += p1_MouseLeave;
             p1.MouseMove += p1_MouseMove;
-            // 
+            //
             // tabPage2
-            // 
+            //
             tabPage2.Controls.Add(p2);
             tabPage2.Location = new Point(0, 40);
             tabPage2.Name = "tabPage2";
@@ -238,9 +238,9 @@ namespace Sunny.UI
             tabPage2.TabIndex = 1;
             tabPage2.Text = "tabPage2";
             tabPage2.UseVisualStyleBackColor = true;
-            // 
+            //
             // p2
-            // 
+            //
             p2.Dock = DockStyle.Fill;
             p2.FillColor = Color.White;
             p2.Font = new Font("宋体", 12F);
@@ -257,9 +257,9 @@ namespace Sunny.UI
             p2.MouseClick += p2_MouseClick;
             p2.MouseLeave += p2_MouseLeave;
             p2.MouseMove += p2_MouseMove;
-            // 
+            //
             // tabPage3
-            // 
+            //
             tabPage3.Controls.Add(p3);
             tabPage3.Location = new Point(0, 40);
             tabPage3.Name = "tabPage3";
@@ -267,9 +267,9 @@ namespace Sunny.UI
             tabPage3.TabIndex = 2;
             tabPage3.Text = "tabPage3";
             tabPage3.UseVisualStyleBackColor = true;
-            // 
+            //
             // p3
-            // 
+            //
             p3.Dock = DockStyle.Fill;
             p3.FillColor = Color.White;
             p3.Font = new Font("宋体", 12F);
@@ -286,9 +286,9 @@ namespace Sunny.UI
             p3.MouseClick += p3_MouseClick;
             p3.MouseLeave += p3_MouseLeave;
             p3.MouseMove += p3_MouseMove;
-            // 
+            //
             // UICalendar
-            // 
+            //
             Controls.Add(TabControl);
             Controls.Add(TopPanel);
             FillColor = Color.White;
@@ -694,7 +694,9 @@ namespace Sunny.UI
                 e.Graphics.DrawString(weeks[i], Font, ForeColor, new Rectangle(width * i, 4, width, 19), ContentAlignment.MiddleCenter);
             }
 
-            e.Graphics.DrawLine(Color.DarkGray, 6, 26, Width - 12, 26);
+            using var pen = new Pen(Color.DarkGray);
+            e.Graphics.SetDefaultQuality();
+            e.Graphics.DrawLine(pen, 6, 26, Width - 12, 26);
 
             bool maxDrawer = false;
             for (int i = 0; i < 42; i++)

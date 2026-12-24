@@ -452,59 +452,59 @@ namespace Sunny.UI
             if (Option == null) return;
             if (!NeedDraw) return;
 
-            if (Option.ToolTip != null && Option.ToolTip.AxisPointer.Type == UIAxisPointerType.Shadow) DrawToolTip(g);
+            if (Option.ToolTip != null && Option.ToolTip.AxisPointer.Type == UIAxisPointerType.Shadow) DrawToolTip(g, pen, brush);
 
             DrawSeries(g, Option.Series);
-            DrawAxis(g);
+            DrawAxis(g, pen, brush);
             DrawTitle(g, Option.Title);
-            if (Option.ToolTip != null && Option.ToolTip.AxisPointer.Type == UIAxisPointerType.Line) DrawToolTip(g);
+            if (Option.ToolTip != null && Option.ToolTip.AxisPointer.Type == UIAxisPointerType.Line) DrawToolTip(g, pen, brush);
 
-            DrawLegend(g, Option.Legend, brush);
+            DrawLegend(g, Option.Legend, pen, brush);
             DrawAxisScales(g);
         }
 
         /// <summary>
         /// 绘制工具提示
         /// </summary>
-        /// <param name="g">绘制图面</param>
-        protected virtual void DrawToolTip(Graphics g)
+        protected virtual void DrawToolTip(Graphics g, Pen pen, SolidBrush brush)
         {
             if (selectIndex < 0) return;
+            g.SetDefaultQuality();
             if (Option.ToolTip.AxisPointer.Type == UIAxisPointerType.Line)
             {
                 float x = DrawOrigin.X + SelectIndex * DrawBarWidth + DrawBarWidth / 2.0f;
-                g.DrawLine(ChartStyle.ToolTipShadowColor, x, DrawOrigin.Y, x, Option.Grid.Top);
+                g.DrawLine(pen.SetColor(ChartStyle.ToolTipShadowColor), x, DrawOrigin.Y, x, Option.Grid.Top);
             }
 
             if (Option.ToolTip.AxisPointer.Type == UIAxisPointerType.Shadow)
             {
                 float x = DrawOrigin.X + SelectIndex * DrawBarWidth;
-                g.FillRectangle(ChartStyle.ToolTipShadowColor, x, Option.Grid.Top, DrawBarWidth, Height - Option.Grid.Top - Option.Grid.Bottom);
+                g.FillRectangle(brush.SetColor(ChartStyle.ToolTipShadowColor), x, Option.Grid.Top, DrawBarWidth, Height - Option.Grid.Top - Option.Grid.Bottom);
             }
         }
 
         /// <summary>
         /// 绘制坐标轴
         /// </summary>
-        /// <param name="g">绘制图面</param>
-        protected virtual void DrawAxis(Graphics g)
+        protected virtual void DrawAxis(Graphics g, Pen pen, SolidBrush brush)
         {
             using var TempFont = Font.DPIScaleFont(UIStyles.DefaultSubFontSize);
-            g.FillRectangle(FillColor, Option.Grid.Left, 1, Width - Option.Grid.Left - Option.Grid.Right, Option.Grid.Top);
-            g.FillRectangle(FillColor, Option.Grid.Left, Height - Option.Grid.Bottom, Width - Option.Grid.Left - Option.Grid.Right, Option.Grid.Bottom - 1);
+            g.SetDefaultQuality();
+            g.FillRectangle(brush.SetColor(FillColor), Option.Grid.Left, 1, Width - Option.Grid.Left - Option.Grid.Right, Option.Grid.Top);
+            g.FillRectangle(brush, Option.Grid.Left, Height - Option.Grid.Bottom, Width - Option.Grid.Left - Option.Grid.Right, Option.Grid.Bottom - 1);
 
-            if (YAxisStart >= 0) g.DrawLine(ForeColor, DrawOrigin, new Point(DrawOrigin.X + DrawSize.Width, DrawOrigin.Y));
-            if (YAxisEnd <= 0) g.DrawLine(ForeColor, new Point(DrawOrigin.X, Option.Grid.Top), new Point(DrawOrigin.X + DrawSize.Width, Option.Grid.Top));
+            if (YAxisStart >= 0) g.DrawLine(pen.SetColor(ForeColor), DrawOrigin, new Point(DrawOrigin.X + DrawSize.Width, DrawOrigin.Y));
+            if (YAxisEnd <= 0) g.DrawLine(pen.SetColor(ForeColor), new Point(DrawOrigin.X, Option.Grid.Top), new Point(DrawOrigin.X + DrawSize.Width, Option.Grid.Top));
 
-            g.DrawLine(ForeColor, DrawOrigin, new Point(DrawOrigin.X, DrawOrigin.Y - DrawSize.Height));
-            g.DrawLine(ForeColor, DrawOrigin, new Point(Width - Option.Grid.Right, DrawOrigin.Y));
+            g.DrawLine(pen.SetColor(ForeColor), DrawOrigin, new Point(DrawOrigin.X, DrawOrigin.Y - DrawSize.Height));
+            g.DrawLine(pen.SetColor(ForeColor), DrawOrigin, new Point(Width - Option.Grid.Right, DrawOrigin.Y));
 
             if (Option.XAxis.AxisTick.Show)
             {
                 float start = DrawOrigin.X + DrawBarWidth / 2.0f;
                 for (int i = 0; i < Option.XAxis.Data.Count; i++)
                 {
-                    g.DrawLine(ForeColor, start, DrawOrigin.Y, start, DrawOrigin.Y + Option.XAxis.AxisTick.Length);
+                    g.DrawLine(pen.SetColor(ForeColor), start, DrawOrigin.Y, start, DrawOrigin.Y + Option.XAxis.AxisTick.Length);
                     start += DrawBarWidth;
                 }
             }
@@ -532,7 +532,7 @@ namespace Sunny.UI
 
             if (Option.ShowFullRect)
             {
-                g.DrawRectangle(ForeColor, Option.Grid.Left, Option.Grid.Top, DrawSize.Width, DrawSize.Height);
+                g.DrawRectangle(pen.SetColor(ForeColor), Option.Grid.Left, Option.Grid.Top, DrawSize.Width, DrawSize.Height);
             }
 
             double[] YLabels = YScale.CalcLabels();
@@ -545,13 +545,14 @@ namespace Sunny.UI
 
             for (int i = 0; i < labels.Length; i++)
             {
+                if (labels[i].IsNanOrInfinity()) continue;
+                if (YLabels[i].IsNanOrInfinity()) continue;
                 if (labels[i] > DrawOrigin.Y) continue;
                 if (labels[i] < Option.Grid.Top) continue;
                 if (Option.YAxis.AxisTick.Show)
                 {
-                    g.DrawLine(ForeColor, DrawOrigin.X, labels[i], DrawOrigin.X - Option.YAxis.AxisTick.Length, labels[i]);
+                    g.DrawLine(pen.SetColor(ForeColor), DrawOrigin.X, labels[i], DrawOrigin.X - Option.YAxis.AxisTick.Length, labels[i]);
 
-                    if (YLabels[i].IsNanOrInfinity()) continue;
                     if (!Option.YAxis.ShowGridLine) continue;
                     //if (!YLabels[i].EqualsDouble(Option.ZeroLineOffset))
                     //{
@@ -583,7 +584,8 @@ namespace Sunny.UI
             }
 
             float YZeroPos = YScale.CalcYPixel(Option.ZeroLineOffset, DrawOrigin.Y, DrawSize.Height);
-            g.DrawLine(ForeColor, DrawOrigin.X, YZeroPos, Width - Option.Grid.Right, YZeroPos);
+            if (YZeroPos.IsNanOrInfinity()) return;
+            g.DrawLine(pen.SetColor(ForeColor), DrawOrigin.X, YZeroPos, Width - Option.Grid.Right, YZeroPos);
         }
 
         private void DrawAxisScales(Graphics g)

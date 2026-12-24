@@ -614,8 +614,10 @@ namespace Sunny.UI
 
         private void UITimeItem_Paint(object sender, PaintEventArgs e)
         {
-            e.Graphics.DrawLine(Color.LightGray, 8 * SizeMultiple, (54 + 8 - 3) * SizeMultiple, (168 - 8) * SizeMultiple, (54 + 8 - 3) * SizeMultiple);
-            e.Graphics.DrawLine(Color.LightGray, 8 * SizeMultiple, (88 + 8 + 3) * SizeMultiple, (168 - 8) * SizeMultiple, (88 + 8 + 3) * SizeMultiple);
+            using var pen = new Pen(Color.LightGray);
+            e.Graphics.SetDefaultQuality();
+            e.Graphics.DrawLine(pen, 8 * SizeMultiple, (54 + 8 - 3) * SizeMultiple, (168 - 8) * SizeMultiple, (54 + 8 - 3) * SizeMultiple);
+            e.Graphics.DrawLine(pen, 8 * SizeMultiple, (88 + 8 + 3) * SizeMultiple, (168 - 8) * SizeMultiple, (88 + 8 + 3) * SizeMultiple);
         }
     }
 }

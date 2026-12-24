@@ -296,40 +296,44 @@ namespace Sunny.UI
 
             DrawTitle(g, Option.Title);
             DrawSeries(g, pen, brush);
-            DrawLegend(g, Option.Legend, brush);
-            DrawAxis(g, brush);
+            DrawLegend(g, Option.Legend, pen, brush);
+            DrawAxis(g, pen, brush);
             DrawAxisScales(g);
             DrawPointSymbols(g);
             DrawOther(g);
 
             if (MousePoint.InRect(DrawRect))
             {
+                g.SetDefaultQuality();
+                pen.SetColor(MouseLineColor);
                 switch (MouseLine)
                 {
                     case MouseLineType.Horizontal:
-                        g.DrawLine(MouseLineColor, DrawRect.Left + 1, MousePoint.Y, DrawRect.Right - 1, MousePoint.Y);
+                        g.DrawLine(pen, DrawRect.Left + 1, MousePoint.Y, DrawRect.Right - 1, MousePoint.Y);
                         break;
                     case MouseLineType.Vertical:
-                        g.DrawLine(MouseLineColor, MousePoint.X, DrawRect.Top + 1, MousePoint.X, DrawRect.Bottom - 1);
+                        g.DrawLine(pen, MousePoint.X, DrawRect.Top + 1, MousePoint.X, DrawRect.Bottom - 1);
                         break;
                     case MouseLineType.Cross:
-                        g.DrawLine(MouseLineColor, DrawRect.Left + 1, MousePoint.Y, DrawRect.Right - 1, MousePoint.Y);
-                        g.DrawLine(MouseLineColor, MousePoint.X, DrawRect.Top + 1, MousePoint.X, DrawRect.Bottom - 1);
+                        g.DrawLine(pen, DrawRect.Left + 1, MousePoint.Y, DrawRect.Right - 1, MousePoint.Y);
+                        g.DrawLine(pen, MousePoint.X, DrawRect.Top + 1, MousePoint.X, DrawRect.Bottom - 1);
                         break;
                 }
             }
         }
 
-        private void DrawAxis(Graphics g, SolidBrush brush)
+        private void DrawAxis(Graphics g, Pen pen, SolidBrush brush)
         {
+            g.SetDefaultQuality();
+            pen.SetColor(ForeColor);
             if (Option.Grid.LeftShow)
-                g.DrawLine(ForeColor, Option.Grid.Left, Option.Grid.Top, Option.Grid.Left, Height - Option.Grid.Bottom);
+                g.DrawLine(pen, Option.Grid.Left, Option.Grid.Top, Option.Grid.Left, Height - Option.Grid.Bottom);
             if (Option.Grid.TopShow)
-                g.DrawLine(ForeColor, Option.Grid.Left, Option.Grid.Top, Width - Option.Grid.Right, Option.Grid.Top);
+                g.DrawLine(pen, Option.Grid.Left, Option.Grid.Top, Width - Option.Grid.Right, Option.Grid.Top);
             if (Option.Grid.RightShow)
-                g.DrawLine(ForeColor, Width - Option.Grid.Right, Option.Grid.Top, Width - Option.Grid.Right, Height - Option.Grid.Bottom);
+                g.DrawLine(pen, Width - Option.Grid.Right, Option.Grid.Top, Width - Option.Grid.Right, Height - Option.Grid.Bottom);
             if (Option.Grid.BottomShow)
-                g.DrawLine(ForeColor, Option.Grid.Left, Height - Option.Grid.Bottom, Width - Option.Grid.Right, Height - Option.Grid.Bottom);
+                g.DrawLine(pen, Option.Grid.Left, Height - Option.Grid.Bottom, Width - Option.Grid.Right, Height - Option.Grid.Bottom);
 
             using var TempFont = Font.DPIScaleFont(UIStyles.DefaultSubFontSize);
             float zeroPos = YScale.CalcYPixel(0, DrawOrigin.Y, DrawSize.Height, Option.YDataOrder);
@@ -337,7 +341,7 @@ namespace Sunny.UI
             {
                 if (Option.ShowZeroLine)
                 {
-                    g.DrawLine(ForeColor, DrawOrigin.X, zeroPos, DrawOrigin.X + DrawSize.Width, zeroPos);
+                    g.DrawLine(pen, DrawOrigin.X, zeroPos, DrawOrigin.X + DrawSize.Width, zeroPos);
                 }
 
                 if (Option.ShowZeroValue)
@@ -351,7 +355,8 @@ namespace Sunny.UI
             if (Option.XAxis.ShowArrow)
             {
                 Point pt1 = new Point(Width - Option.Grid.Right + Option.XAxis.ShowArrowSize, Height - Option.Grid.Bottom);
-                g.DrawLine(ForeColor, Option.Grid.Left, Height - Option.Grid.Bottom, pt1.X, pt1.Y);
+                g.SetDefaultQuality();
+                g.DrawLine(pen, Option.Grid.Left, Height - Option.Grid.Bottom, pt1.X, pt1.Y);
                 Point pt2 = new Point(pt1.X - 10, pt1.Y - 4);
                 Point pt3 = new Point(pt1.X - 10, pt1.Y + 4);
                 g.SetHighQuality();
@@ -367,7 +372,8 @@ namespace Sunny.UI
             if (Option.YAxis.ShowArrow)
             {
                 Point pt1 = new Point(Option.Grid.Left, Option.Grid.Top - Option.YAxis.ShowArrowSize);
-                g.DrawLine(ForeColor, pt1.X, pt1.Y, Option.Grid.Left, Height - Option.Grid.Bottom);
+                g.SetDefaultQuality();
+                g.DrawLine(pen, pt1.X, pt1.Y, Option.Grid.Left, Height - Option.Grid.Bottom);
                 Point pt2 = new Point(pt1.X - 4, pt1.Y + 10);
                 Point pt3 = new Point(pt1.X + 4, pt1.Y + 10);
                 g.SetHighQuality();
@@ -383,7 +389,8 @@ namespace Sunny.UI
             if (Option.HaveY2 && Option.Y2Axis.ShowArrow)
             {
                 Point pt1 = new Point(Width - Option.Grid.Right, Option.Grid.Top - Option.Y2Axis.ShowArrowSize);
-                g.DrawLine(ForeColor, pt1.X, pt1.Y, Width - Option.Grid.Right, Height - Option.Grid.Bottom);
+                g.SetDefaultQuality();
+                g.DrawLine(pen, pt1.X, pt1.Y, Width - Option.Grid.Right, Height - Option.Grid.Bottom);
                 Point pt2 = new Point(pt1.X - 4, pt1.Y + 10);
                 Point pt3 = new Point(pt1.X + 4, pt1.Y + 10);
                 g.SetHighQuality();
@@ -405,6 +412,7 @@ namespace Sunny.UI
                 for (int i = 0; i < labels.Length; i++)
                 {
                     float x = labels[i];
+                    if (x.IsNanOrInfinity()) continue;
                     if (x < Option.Grid.Left || x > Width - Option.Grid.Right) continue;
 
                     if (Option.XAxis.AxisLabel.Show)
@@ -444,10 +452,11 @@ namespace Sunny.UI
 
                     if (Option.XAxis.AxisTick.Show)
                     {
+                        g.SetDefaultQuality();
                         if (Option.YDataOrder == UIYDataOrder.Asc)
-                            g.DrawLine(ForeColor, x, DrawOrigin.Y, x, DrawOrigin.Y + Option.XAxis.AxisTick.Length);
+                            g.DrawLine(pen, x, DrawOrigin.Y, x, DrawOrigin.Y + Option.XAxis.AxisTick.Length);
                         else
-                            g.DrawLine(ForeColor, x, DrawOrigin.Y, x, DrawOrigin.Y - Option.XAxis.AxisTick.Length);
+                            g.DrawLine(pen, x, DrawOrigin.Y, x, DrawOrigin.Y - Option.XAxis.AxisTick.Length);
                     }
 
                     if (x.Equals(DrawOrigin.X)) continue;
@@ -473,6 +482,7 @@ namespace Sunny.UI
                 for (int i = 0; i < labels.Length; i++)
                 {
                     float y = labels[i];
+                    if (y.IsNanOrInfinity()) continue;
                     if (y < Option.Grid.Top || y > Height - Option.Grid.Bottom) continue;
 
                     string label;
@@ -496,7 +506,8 @@ namespace Sunny.UI
 
                     if (Option.YAxis.AxisTick.Show)
                     {
-                        g.DrawLine(ForeColor, DrawOrigin.X, y, DrawOrigin.X - Option.YAxis.AxisTick.Length, y);
+                        g.SetDefaultQuality();
+                        g.DrawLine(pen, DrawOrigin.X, y, DrawOrigin.X - Option.YAxis.AxisTick.Length, y);
                     }
 
                     if (y.Equals(DrawOrigin.Y)) continue;
@@ -526,6 +537,7 @@ namespace Sunny.UI
                 for (int i = 0; i < labels.Length; i++)
                 {
                     float y = labels[i];
+                    if (y.IsNanOrInfinity()) continue;
                     if (y < Option.Grid.Top || y > Height - Option.Grid.Bottom) continue;
 
                     if (Option.Y2Axis.AxisLabel.Show)
@@ -547,7 +559,8 @@ namespace Sunny.UI
 
                     if (Option.Y2Axis.AxisTick.Show)
                     {
-                        g.DrawLine(ForeColor, Width - Option.Grid.Right, y, Width - Option.Grid.Right + Option.YAxis.AxisTick.Length, y);
+                        g.SetDefaultQuality();
+                        g.DrawLine(pen, Width - Option.Grid.Right, y, Width - Option.Grid.Right + Option.YAxis.AxisTick.Length, y);
                     }
                 }
 
@@ -587,7 +600,8 @@ namespace Sunny.UI
                     points.Add(new PointF(lineSeries.Points[series.Points.Count - 1].X, lineSeries.YOffsetPos));
                     using var path = points.ToArray().Path();
                     g.FillPath(color, path);
-                    g.DrawLine(color, points[0], points[points.Count - 1]);
+                    g.SetDefaultQuality();
+                    g.DrawLine(pen.SetColor(color), points[0], points[points.Count - 1]);
                     points.Clear();
                 }
                 else

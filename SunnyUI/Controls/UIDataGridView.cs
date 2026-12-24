@@ -532,7 +532,9 @@ namespace Sunny.UI
 
             if (isLightMode)
             {
-                e.Graphics.DrawLine(GridColor, 0, ColumnHeadersHeight - 1, Width, ColumnHeadersHeight - 1);
+                using var pen = new Pen(GridColor);
+                e.Graphics.SetDefaultQuality();
+                e.Graphics.DrawLine(pen, 0, ColumnHeadersHeight - 1, Width, ColumnHeadersHeight - 1);
             }
         }
 

@@ -235,7 +235,9 @@ namespace Sunny.UI
 
                 if (titleSize.Height > 0)
                 {
-                    e.Graphics.DrawLine(ForeColor, symbolWidth == 0 ? 5 : symbolWidth + 5, 5 + titleSize.Height + 3,
+                    using var pen = new Pen(ForeColor);
+                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.DrawLine(pen, symbolWidth == 0 ? 5 : symbolWidth + 5, 5 + titleSize.Height + 3,
                         e.Bounds.Width - 5, 5 + titleSize.Height + 3);
                 }
 

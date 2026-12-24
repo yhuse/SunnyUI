@@ -774,7 +774,12 @@ namespace Sunny.UI
                     var color = Color.FromArgb(100, tabUnSelectedForeColor.R, tabUnSelectedForeColor.G,
                         tabUnSelectedForeColor.B);
                     if (index != tabIdx)
-                        e.Graphics.DrawLine(color, TabRect.Right - 1, TabRect.Center().Y - TabRect.Height / 4.0f, TabRect.Right - 1, TabRect.Center().Y + TabRect.Height / 4.0f);
+                    {
+                        e.Graphics.SetDefaultQuality();
+                        using Pen pen = new Pen(color);
+                        e.Graphics.DrawLine(pen, TabRect.Right - 1, TabRect.Center().Y - TabRect.Height / 4.0f,
+                            TabRect.Right - 1, TabRect.Center().Y + TabRect.Height / 4.0f);
+                    }
                 }
             }
         }

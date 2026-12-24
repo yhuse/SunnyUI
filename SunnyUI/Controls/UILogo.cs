@@ -85,38 +85,44 @@ namespace Sunny.UI
             g.DrawLine(pen, x, y, x, y - 60);
             g.DrawLine(pen, x, y, x, y + 60);
 
+            pen.SetColor(ForeColor);
+            pen.Width = 1;
+            brush.SetColor(ForeColor);
             //S
-            DrawVerticalLine(g, ForeColor, 88, 22, 6, 17, true);
-            DrawVerticalLine(g, ForeColor, 109, 22, 6, 10, true);
-            DrawVerticalLine(g, ForeColor, 109, 37, 6, 22);
-            DrawVerticalLine(g, ForeColor, 88, 46, 6, 13);
-            DarwHorizontalLine(g, ForeColor, 94, 22, 15, 2, -3, true);
-            DarwHorizontalLine(g, ForeColor, 94, 37, 15, 2, -3, true);
-            DarwHorizontalLine(g, ForeColor, 94, 57, 15, 2, -2);
+            DrawVerticalLine(g, pen, brush, 88, 22, 6, 17, true);
+            DrawVerticalLine(g, pen, brush, 109, 22, 6, 10, true);
+            DrawVerticalLine(g, pen, brush, 109, 37, 6, 22);
+            DrawVerticalLine(g, pen, brush, 88, 46, 6, 13);
+            DarwHorizontalLine(g, pen, brush, 94, 22, 15, 2, -3, true);
+            DarwHorizontalLine(g, pen, brush, 94, 37, 15, 2, -3, true);
+            DarwHorizontalLine(g, pen, brush, 94, 57, 15, 2, -2);
             //u
-            DrawVerticalLine(g, ForeColor, 123, 33, 6, 26);
-            DrawVerticalLine(g, ForeColor, 142, 33, 6, 26);
-            DarwHorizontalLine(g, ForeColor, 129, 57, 13, 2, -2);
+            DrawVerticalLine(g, pen, brush, 123, 33, 6, 26);
+            DrawVerticalLine(g, pen, brush, 142, 33, 6, 26);
+            DarwHorizontalLine(g, pen, brush, 129, 57, 13, 2, -2);
             //n
-            DrawVerticalLine(g, ForeColor, 156, 33, 6, 26);
-            DrawVerticalLine(g, ForeColor, 175, 33, 6, 26);
-            DarwHorizontalLine(g, ForeColor, 162, 33, 13, 2, -3, true);
+            DrawVerticalLine(g, pen, brush, 156, 33, 6, 26);
+            DrawVerticalLine(g, pen, brush, 175, 33, 6, 26);
+            DarwHorizontalLine(g, pen, brush, 162, 33, 13, 2, -3, true);
             //n
-            DrawVerticalLine(g, ForeColor, 189, 33, 6, 26);
-            DrawVerticalLine(g, ForeColor, 208, 33, 6, 26);
-            DarwHorizontalLine(g, ForeColor, 195, 33, 13, 2, -3, true);
+            DrawVerticalLine(g, pen, brush, 189, 33, 6, 26);
+            DrawVerticalLine(g, pen, brush, 208, 33, 6, 26);
+            DarwHorizontalLine(g, pen, brush, 195, 33, 13, 2, -3, true);
             //y
-            DrawVerticalLine(g, ForeColor, 222, 33, 6, 26, true);
-            DrawVerticalLine(g, ForeColor, 241, 33, 6, 41);
-            DarwHorizontalLine(g, ForeColor, 228, 57, 13, 2, -2, true);
-            DrawVerticalLine(g, ForeColor, 222, 64, 6, 10);
-            DarwHorizontalLine(g, ForeColor, 228, 72, 13, 2, -2);
+            DrawVerticalLine(g, pen, brush, 222, 33, 6, 26, true);
+            DrawVerticalLine(g, pen, brush, 241, 33, 6, 41);
+            DarwHorizontalLine(g, pen, brush, 228, 57, 13, 2, -2, true);
+            DrawVerticalLine(g, pen, brush, 222, 64, 6, 10);
+            DarwHorizontalLine(g, pen, brush, 228, 72, 13, 2, -2);
+
+            pen.SetColor(FillColor);
+            brush.SetColor(FillColor);
             //U
-            DrawVerticalLine(g, FillColor, 255, 22, 6, 37);
-            DrawVerticalLine(g, FillColor, 274, 22, 6, 37);
-            DarwHorizontalLine(g, FillColor, 261, 57, 13, 2, -2);
+            DrawVerticalLine(g, pen, brush, 255, 22, 6, 37);
+            DrawVerticalLine(g, pen, brush, 274, 22, 6, 37);
+            DarwHorizontalLine(g, pen, brush, 261, 57, 13, 2, -2);
             //I
-            DrawVerticalLine(g, FillColor, 288, 22, 6, 37);
+            DrawVerticalLine(g, pen, brush, 288, 22, 6, 37);
         }
 
         public void SaveLogo(string fileName)
@@ -138,29 +144,31 @@ namespace Sunny.UI
         /// <summary>
         /// 画垂直线
         /// </summary>
-        private void DrawVerticalLine(Graphics g, Color color, int left, int top, int width, int height, bool showBottomShadow = false)
+        private void DrawVerticalLine(Graphics g, Pen pen, SolidBrush brush, int left, int top, int width, int height, bool showBottomShadow = false)
         {
-            g.FillRectangle(color, left, top, width, height);
-            g.DrawLine(Color.FromArgb(60, color), left - 1, top - 1, left - 1 + width, top - 1);
-            g.DrawLine(color, left - 1, top, left + 1, top);
-            g.DrawLine(Color.FromArgb(60, color), left - 2, top - 1, left - 2, top);
-            g.DrawLine(Color.FromArgb(60, color), left - 1, top + 1, left - 1, top + height - 1);
-            g.DrawLine(Color.FromArgb(130, color), left + width, top, left + width, top + height - 1);
+            var color = brush.Color;
+            g.FillRectangle(brush, left, top, width, height);
+            g.DrawLine(pen.SetColor(Color.FromArgb(60, color)), left - 1, top - 1, left - 1 + width, top - 1);
+            g.DrawLine(pen.SetColor(color), left - 1, top, left + 1, top);
+            g.DrawLine(pen.SetColor(Color.FromArgb(60, color)), left - 2, top - 1, left - 2, top);
+            g.DrawLine(pen.SetColor(Color.FromArgb(60, color)), left - 1, top + 1, left - 1, top + height - 1);
+            g.DrawLine(pen.SetColor(Color.FromArgb(130, color)), left + width, top, left + width, top + height - 1);
             if (showBottomShadow)
             {
-                g.DrawLine(Color.FromArgb(130, color), left, top + height, left + width, top + height);
+                g.DrawLine(pen.SetColor(Color.FromArgb(130, color)), left, top + height, left + width, top + height);
             }
         }
 
         /// <summary>
         /// 画水平线
         /// </summary>
-        private void DarwHorizontalLine(Graphics g, Color color, int left, int top, int width, int height, int interval = 0, bool showBottomShadow = false)
+        private void DarwHorizontalLine(Graphics g, Pen pen, SolidBrush brush, int left, int top, int width, int height, int interval = 0, bool showBottomShadow = false)
         {
-            g.FillRectangle(color, left, top, width, height);
-            g.DrawLine(Color.FromArgb(60, color), left, top - 1, left + width + interval, top - 1);
+            var color = brush.Color;
+            g.FillRectangle(brush, left, top, width, height);
+            g.DrawLine(pen.SetColor(Color.FromArgb(60, color)), left, top - 1, left + width + interval, top - 1);
             if (showBottomShadow)
-                g.DrawLine(Color.FromArgb(130, color), left + 1, top + height, left + width, top + height);
+                g.DrawLine(pen.SetColor(Color.FromArgb(130, color)), left + 1, top + height, left + width, top + height);
         }
 
         /// <summary>

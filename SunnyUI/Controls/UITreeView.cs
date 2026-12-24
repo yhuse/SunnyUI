@@ -1359,11 +1359,13 @@ namespace Sunny.UI
                         {
                             if (ShowLinesEx)
                             {
+                                using var pen = new Pen(UIFontColor.Primary);
+                                e.Graphics.SetDefaultQuality();
                                 e.Graphics.FillRectangle(Color.White, new Rectangle(lineX - 4, lineY - 4, 8, 8));
-                                e.Graphics.DrawRectangle(UIFontColor.Primary, new Rectangle(lineX - 4, lineY - 4, 8, 8));
-                                e.Graphics.DrawLine(UIFontColor.Primary, lineX - 2, lineY, lineX + 2, lineY);
+                                e.Graphics.DrawRectangle(pen, new Rectangle(lineX - 4, lineY - 4, 8, 8));
+                                e.Graphics.DrawLine(pen, lineX - 2, lineY, lineX + 2, lineY);
                                 if (!e.Node.IsExpanded)
-                                    e.Graphics.DrawLine(UIFontColor.Primary, lineX, lineY - 2, lineX, lineY + 2);
+                                    e.Graphics.DrawLine(pen, lineX, lineY - 2, lineX, lineY + 2);
                             }
                             else
                             {

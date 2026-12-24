@@ -1266,7 +1266,9 @@ namespace Sunny.UI
                 e.Graphics.DrawString(weeks[i], font, ForeColor, new Rectangle(width * i, 4 * SizeMultiple, width, 19 * SizeMultiple), ContentAlignment.MiddleCenter);
             }
 
-            e.Graphics.DrawLine(Color.LightGray, 8, 30 * SizeMultiple - 4, p3.Width - 8, 30 * SizeMultiple - 4);
+            using var pen = new Pen(Color.LightGray);
+            e.Graphics.SetDefaultQuality();
+            e.Graphics.DrawLine(pen, 8, 30 * SizeMultiple - 4, p3.Width - 8, 30 * SizeMultiple - 4);
 
             bool maxDrawer = false;
             for (int i = 0; i < 42; i++)
@@ -1391,15 +1393,17 @@ namespace Sunny.UI
 
         private void UIDateTimeItem_Paint(object sender, PaintEventArgs e)
         {
+            using var pen = new Pen(Color.LightGray);
+            e.Graphics.SetDefaultQuality();
             if (SizeMultiple == 1)
             {
-                e.Graphics.DrawLine(Color.LightGray, 292 * 1, 57 * SizeMultiple, 444 * SizeMultiple, 57 * SizeMultiple);
-                e.Graphics.DrawLine(Color.LightGray, 292 * 1, 101 * SizeMultiple, 444 * SizeMultiple, 101 * SizeMultiple);
+                e.Graphics.DrawLine(pen, 292 * 1, 57 * SizeMultiple, 444 * SizeMultiple, 57 * SizeMultiple);
+                e.Graphics.DrawLine(pen, 292 * 1, 101 * SizeMultiple, 444 * SizeMultiple, 101 * SizeMultiple);
             }
             else
             {
-                e.Graphics.DrawLine(Color.LightGray, 292 * 2, 59 * SizeMultiple, 444 * SizeMultiple, 59 * SizeMultiple);
-                e.Graphics.DrawLine(Color.LightGray, 292 * 2, 99 * SizeMultiple, 444 * SizeMultiple, 99 * SizeMultiple);
+                e.Graphics.DrawLine(pen, 292 * 2, 59 * SizeMultiple, 444 * SizeMultiple, 59 * SizeMultiple);
+                e.Graphics.DrawLine(pen, 292 * 2, 99 * SizeMultiple, 444 * SizeMultiple, 99 * SizeMultiple);
 
             }
         }
