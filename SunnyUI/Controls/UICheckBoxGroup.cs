@@ -256,6 +256,7 @@ namespace Sunny.UI
                 {
                     pen.SetColor(color);
                     e.Graphics.DrawRoundRectangle(pen, new Rectangle((int)left + 1, (int)top + 1, ImageSize - 2, ImageSize - 2), 1);
+                    e.Graphics.SetDefaultQuality();
                     e.Graphics.DrawRectangle(pen, new Rectangle((int)left + 2, (int)top + 2, ImageSize - 4, ImageSize - 4));
                 }
 

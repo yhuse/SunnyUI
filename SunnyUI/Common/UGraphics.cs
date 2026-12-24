@@ -895,10 +895,8 @@ namespace Sunny.UI
         /// <param name="pen">画笔</param>
         /// <param name="rect">区域</param>
         /// <param name="cornerRadius">圆角大小</param>
-        /// <param name="smooth">平滑</param>
-        public static void DrawRoundRectangle(this Graphics g, Pen pen, Rectangle rect, int cornerRadius, bool smooth = true)
+        public static void DrawRoundRectangle(this Graphics g, Pen pen, Rectangle rect, int cornerRadius)
         {
-            g.Smooth(smooth);
             if (!UIStyles.GlobalRectangle && cornerRadius > 0)
             {
                 using GraphicsPath path = rect.CreateRoundedRectanglePath(cornerRadius);
@@ -908,8 +906,6 @@ namespace Sunny.UI
             {
                 g.DrawRectangle(pen, rect);
             }
-
-            g.Smooth(false);
         }
 
         /// <summary>
@@ -942,10 +938,9 @@ namespace Sunny.UI
         /// <param name="width">宽度</param>
         /// <param name="height">高度</param>
         /// <param name="cornerRadius">圆角大小</param>
-        /// <param name="smooth">平滑</param>
-        public static void DrawRoundRectangle(this Graphics g, Pen pen, int left, int top, int width, int height, int cornerRadius, bool smooth = true)
+        public static void DrawRoundRectangle(this Graphics g, Pen pen, int left, int top, int width, int height, int cornerRadius)
         {
-            g.DrawRoundRectangle(pen, new Rectangle(left, top, width, height), cornerRadius, smooth);
+            g.DrawRoundRectangle(pen, new Rectangle(left, top, width, height), cornerRadius);
         }
 
         /// <summary>
@@ -967,13 +962,13 @@ namespace Sunny.UI
         /// 绘制十字线
         /// </summary>
         /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
+        /// <param name="pen">画笔</param>
         /// <param name="center">中心点</param>
         /// <param name="crossSize">十字线大小</param>
-        public static void DrawCross(this Graphics g, Color color, Point center, int crossSize = 3)
+        public static void DrawCross(this Graphics g, Pen pen, Point center, int crossSize = 3)
         {
-            g.DrawLine(color, center.X - crossSize, center.Y, center.X + crossSize, center.Y, false);
-            g.DrawLine(color, center.X, center.Y - crossSize, center.X, center.Y + crossSize, false);
+            g.DrawLine(pen, center.X - crossSize, center.Y, center.X + crossSize, center.Y);
+            g.DrawLine(pen, center.X, center.Y - crossSize, center.X, center.Y + crossSize);
         }
 
         /// <summary>
