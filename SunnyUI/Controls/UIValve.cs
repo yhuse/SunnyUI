@@ -209,7 +209,6 @@ namespace Sunny.UI
             Rectangle rect;
             Color[] colors;
             Point pt1, pt2, pt3, pt4;
-            using Pen pen = new Pen(UIColor.White);
             using SolidBrush brush = new SolidBrush(UIColor.Blue);
 
             switch (direction)

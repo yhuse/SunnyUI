@@ -196,7 +196,6 @@ namespace Sunny.UI
         {
             e.Graphics.Clear(fillColor);
 
-            using Pen pen = new Pen(UIColor.White);
             using SolidBrush brush = new SolidBrush(UIColor.Blue);
 
             DrawUpDownArrow(e.Graphics, up_state, GetUpRect(), true);

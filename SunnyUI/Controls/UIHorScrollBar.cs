@@ -190,7 +190,6 @@ namespace Sunny.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             e.Graphics.Clear(fillColor);
-            using Pen pen = new Pen(UIColor.White);
             using SolidBrush brush = new SolidBrush(UIColor.Blue);
 
             DrawUpDownArrow(e.Graphics, left_state, GetUpRect(), true);

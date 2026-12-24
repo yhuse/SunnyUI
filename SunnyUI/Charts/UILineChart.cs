@@ -271,7 +271,7 @@ namespace Sunny.UI
         /// <summary>
         /// 绘制图表参数
         /// </summary>
-        protected override void DrawOption(Graphics g, Pen pen, SolidBrush brush)
+        protected override void DrawOption(Graphics g, SolidBrush brush)
         {
             if (Option == null) return;
             if (!NeedDraw) return;
@@ -296,8 +296,8 @@ namespace Sunny.UI
 
             DrawTitle(g, Option.Title);
             DrawSeries(g);
-            DrawLegend(g, Option.Legend, pen, brush);
-            DrawAxis(g, pen, brush);
+            DrawLegend(g, Option.Legend, brush);
+            DrawAxis(g, brush);
             DrawAxisScales(g);
             DrawPointSymbols(g);
             DrawOther(g);
@@ -320,7 +320,7 @@ namespace Sunny.UI
             }
         }
 
-        private void DrawAxis(Graphics g, Pen pen, SolidBrush brush)
+        private void DrawAxis(Graphics g, SolidBrush brush)
         {
             if (Option.Grid.LeftShow)
                 g.DrawLine(ForeColor, Option.Grid.Left, Option.Grid.Top, Option.Grid.Left, Height - Option.Grid.Bottom);
@@ -356,6 +356,7 @@ namespace Sunny.UI
                 Point pt3 = new Point(pt1.X - 10, pt1.Y + 4);
                 g.SetHighQuality();
                 g.FillPolygon(brush.SetColor(ForeColor), new PointF[] { pt1, pt2, pt3 });
+                g.SetDefaultQuality();
 
                 if (Option.XAxis.Unit.IsValid())
                 {
@@ -371,6 +372,7 @@ namespace Sunny.UI
                 Point pt3 = new Point(pt1.X + 4, pt1.Y + 10);
                 g.SetHighQuality();
                 g.FillPolygon(brush.SetColor(ForeColor), new PointF[] { pt1, pt2, pt3 });
+                g.SetDefaultQuality();
 
                 if (Option.YAxis.Unit.IsValid())
                 {
@@ -386,6 +388,7 @@ namespace Sunny.UI
                 Point pt3 = new Point(pt1.X + 4, pt1.Y + 10);
                 g.SetHighQuality();
                 g.FillPolygon(brush.SetColor(ForeColor), new PointF[] { pt1, pt2, pt3 });
+                g.SetDefaultQuality();
 
                 if (Option.Y2Axis.Unit.IsValid())
                 {
