@@ -603,12 +603,12 @@ namespace Sunny.UI
         }
 
 #if NETFRAMEWORK
-        public static void DrawRectangle(this Graphics g, Pen pen, RectangleF rect)
+        internal static void DrawRectangle(this Graphics g, Pen pen, RectangleF rect)
         {
             g.DrawRectangle(pen, rect.X, rect.Y, rect.Width, rect.Height);
         }
 
-        public static void FillPie(this Graphics g, Brush brush, RectangleF rect, float startAngle, float sweepAngle)
+        internal static void FillPie(this Graphics g, Brush brush, RectangleF rect, float startAngle, float sweepAngle)
         {
             g.FillPie(brush, rect.X, rect.Y, rect.Width, rect.Height, startAngle, sweepAngle);
         }
