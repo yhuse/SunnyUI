@@ -418,9 +418,10 @@ namespace Sunny.UI
                     OnPaintFore(e.Graphics, path, pen, brush);
                 }
             }
-            catch
+            catch (Exception ex)
             {
                 //忽略绘图异常
+                System.Diagnostics.Debug.WriteLine(Name + ", " + ex.Message);
             }
             finally
             {

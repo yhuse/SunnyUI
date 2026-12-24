@@ -1226,10 +1226,8 @@ namespace Sunny.UI
         /// <param name="brush">画刷</param>
         /// <param name="rect">区域</param>
         /// <param name="cornerRadius">圆角大小</param>
-        /// <param name="smooth">平滑</param>
-        public static void FillRoundRectangle(this Graphics g, Brush brush, Rectangle rect, int cornerRadius, bool smooth = true)
+        public static void FillRoundRectangle(this Graphics g, Brush brush, Rectangle rect, int cornerRadius)
         {
-            g.Smooth(smooth);
             if (!UIStyles.GlobalRectangle && cornerRadius > 0)
             {
                 using GraphicsPath path = rect.CreateRoundedRectanglePath(cornerRadius);
@@ -1239,8 +1237,6 @@ namespace Sunny.UI
             {
                 g.FillRectangle(brush, rect);
             }
-
-            g.Smooth(false);
         }
 
         /// <summary>
@@ -1269,10 +1265,9 @@ namespace Sunny.UI
         /// <param name="width">宽度</param>
         /// <param name="height">高度</param>
         /// <param name="cornerRadius">圆角大小</param>
-        /// <param name="smooth">平滑</param>
-        public static void FillRoundRectangle(this Graphics g, Brush brush, int left, int top, int width, int height, int cornerRadius, bool smooth = true)
+        public static void FillRoundRectangle(this Graphics g, Brush brush, int left, int top, int width, int height, int cornerRadius)
         {
-            g.FillRoundRectangle(brush, new Rectangle(left, top, width, height), cornerRadius, smooth);
+            g.FillRoundRectangle(brush, new Rectangle(left, top, width, height), cornerRadius);
         }
 
         /// <summary>
@@ -1283,7 +1278,6 @@ namespace Sunny.UI
         /// <param name="rect">区域</param>
         /// <param name="cornerRadius">圆角大小</param>
         /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
         public static void DrawRoundRectangle(this Graphics g, Color color, Rectangle rect, int cornerRadius, bool smooth = true)
         {
             if (!UIStyles.GlobalRectangle && cornerRadius > 0)

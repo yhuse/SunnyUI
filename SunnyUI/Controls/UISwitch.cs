@@ -268,7 +268,7 @@ namespace Sunny.UI
                 Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
                 using GraphicsPath path1 = rect.CreateTrueRoundedRectanglePath(rect.Height);
                 brush.SetColor(color);
-                g.FillPath(brush, path);
+                g.FillPath(brush, path1);
 
                 int width = Width - 3 - 1 - 3 - (rect.Height - 6);
                 brush.SetColor(fillColor.IsValid() ? fillColor : Color.White);

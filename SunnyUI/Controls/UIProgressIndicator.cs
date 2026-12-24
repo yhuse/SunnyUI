@@ -101,6 +101,7 @@ namespace Sunny.UI
             {
                 image = new Bitmap(Width, Height);
                 using Graphics ig = image.Graphics();
+                ig.SetHighQuality();
                 for (int i = 0; i < 8; i++)
                 {
                     Point pt = GetPoint(i, circleSize);

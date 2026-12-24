@@ -128,6 +128,7 @@ namespace Sunny.UI
             }
 
             brush.SetColor(rectColor);
+            g.SetHighQuality();
             g.FillEllipse(brush, new Rectangle(Width / 2 - BallSize / 2, Height - BallSize - 1, BallSize, BallSize));
             g.FillRectangle(brush, new Rectangle(Width / 2 - LineSize / 2, Height - len - ballSize + LineSize / 2, LineSize, len + 2));
 

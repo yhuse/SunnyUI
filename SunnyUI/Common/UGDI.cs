@@ -449,10 +449,10 @@ namespace Sunny.UI
         public static Graphics SetHighQuality(this Graphics g)
         {
             if (g == null) return null;
-            if (g.SmoothingMode == SmoothingMode.AntiAlias) return g;
-            g.SmoothingMode = SmoothingMode.AntiAlias;  //使绘图质量最高，即消除锯齿
-            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-            g.CompositingQuality = CompositingQuality.HighQuality;
+            //使绘图质量最高，即消除锯齿
+            if (g.SmoothingMode != SmoothingMode.AntiAlias) g.SmoothingMode = SmoothingMode.AntiAlias;
+            if (g.InterpolationMode != InterpolationMode.HighQualityBicubic) g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            if (g.CompositingQuality != CompositingQuality.HighQuality) g.CompositingQuality = CompositingQuality.HighQuality;
             return g;
         }
 
@@ -463,10 +463,9 @@ namespace Sunny.UI
         public static Graphics SetDefaultQuality(this Graphics g)
         {
             if (g == null) return null;
-            if (g.SmoothingMode == SmoothingMode.Default) return g;
-            g.SmoothingMode = SmoothingMode.Default;
-            g.InterpolationMode = InterpolationMode.Default;
-            g.CompositingQuality = CompositingQuality.Default;
+            if (g.SmoothingMode != SmoothingMode.Default) g.SmoothingMode = SmoothingMode.Default;
+            if (g.InterpolationMode != InterpolationMode.Default) g.InterpolationMode = InterpolationMode.Default;
+            if (g.CompositingQuality != CompositingQuality.Default) g.CompositingQuality = CompositingQuality.Default;
             return g;
         }
 

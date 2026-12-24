@@ -219,6 +219,7 @@ namespace Sunny.UI
                     gradientBrush.CenterPoint = new PointF(ShowSize / 2.0f, ShowSize / 2.0f);
                     gradientBrush.CenterColor = cColor;
                     gradientBrush.SurroundColors = surroundColor;
+                    g.SetHighQuality();
                     g.FillPath(gradientBrush, CirclePath);
                 }
             }
