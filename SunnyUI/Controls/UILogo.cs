@@ -56,21 +56,21 @@ namespace Sunny.UI
 
             Graphics g = e.Graphics;
             g.Clear(BackColor);
-            g.SetHighQuality();
             int x = 9;
             int y = 9;
             int n1 = 66;
             int n3 = -20;
 
-            g.FillPie(UIColor.Blue, x, y, n1, n1, -30, 60);
-            g.FillPie(UIColor.Gray, x, y, n1, n1, 30, 60);
-            g.FillPie(UIColor.Red, x, y, n1, n1, 90, 60);
-            g.FillPie(UIColor.Orange, x, y, n1, n1, 150, 60);
-            g.FillPie(Color.FromArgb(255, 196, 0), x, y, n1, n1, 210, 60);
-            g.FillPie(UIColor.Green, x, y, n1, n1, 270, 60);
-
-            g.FillEllipse(BackColor, x - n3, y - n3, n1 + n3 * 2, n1 + n3 * 2);
+            using SolidBrush brush = new SolidBrush(UIColor.Blue);
             g.SetHighQuality();
+            g.FillPie(brush.SetColor(UIColor.Blue), x, y, n1, n1, -30, 60);
+            g.FillPie(brush.SetColor(UIColor.Gray), x, y, n1, n1, 30, 60);
+            g.FillPie(brush.SetColor(UIColor.Red), x, y, n1, n1, 90, 60);
+            g.FillPie(brush.SetColor(UIColor.Orange), x, y, n1, n1, 150, 60);
+            g.FillPie(brush.SetColor(Color.FromArgb(255, 196, 0)), x, y, n1, n1, 210, 60);
+            g.FillPie(brush.SetColor(UIColor.Green), x, y, n1, n1, 270, 60);
+            g.FillEllipse(brush.SetColor(BackColor), x - n3, y - n3, n1 + n3 * 2, n1 + n3 * 2);
+
             int len = 60;
             x = x + 34;
             y = y + 34;

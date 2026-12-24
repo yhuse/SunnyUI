@@ -228,14 +228,16 @@ public class UIMeter : UIUserControl
 
         var center = new Point(_startPos.X + _outerSize, _startPos.Y + _outerSize);
 
+        using SolidBrush brush = new SolidBrush(ArcColor);
         //绘制圆弧
-        e.Graphics.FillFan(ArcColor, center, InnerSize, OuterSize, StartAngle - 90, totalAngle);
+        e.Graphics.SetHighQuality();
+        e.Graphics.FillFan(brush, center, InnerSize, OuterSize, StartAngle - 90, totalAngle);
 
         foreach (var scope in _scopes)
         {
             float step0 = (scope.MinValue - _minValue) / totalValue * totalAngle;
             float step1 = (scope.MaxValue - scope.MinValue) / totalValue * totalAngle;
-            e.Graphics.FillFan(scope.Color, center, InnerSize, OuterSize, StartAngle + step0 - 90, step1);
+            e.Graphics.FillFan(brush.SetColor(scope.Color), center, InnerSize, OuterSize, StartAngle + step0 - 90, step1);
         }
 
         PointF pt1 = center.CalcAzRangePoint(InnerSize, StartAngle);
@@ -313,7 +315,8 @@ public class UIMeter : UIUserControl
         }
 
         //绘制指针
-        e.Graphics.FillFan(NeedleColor, center, NeedleInner, _needleOuter, 0, 360);
+        e.Graphics.SetHighQuality();
+        e.Graphics.FillFan(brush.SetColor(NeedleColor), center, NeedleInner, _needleOuter, 0, 360);
         float valueAngle = StartAngle + (Value - _minValue) / totalValue * totalAngle;
         pt1 = center.CalcAzRangePoint(_needleOuter, valueAngle - 25);
         pt2 = center.CalcAzRangePoint(_needleOuter, valueAngle + 25);

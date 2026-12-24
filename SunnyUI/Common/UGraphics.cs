@@ -986,8 +986,7 @@ namespace Sunny.UI
         /// <param name="d2">距离2</param>
         /// <param name="startAngle">起始角度</param>
         /// <param name="sweepAngle">扫过角度</param>
-        /// <param name="smooth">平滑</param>
-        public static void DrawFan(this Graphics g, Pen pen, Point center, float d1, float d2, float startAngle, float sweepAngle, bool smooth = true)
+        public static void DrawFan(this Graphics g, Pen pen, Point center, float d1, float d2, float startAngle, float sweepAngle)
         {
             if (d1.Equals(0))
             {
@@ -1027,30 +1026,6 @@ namespace Sunny.UI
         /// 填充扇面区域
         /// </summary>
         /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="center">中心点</param>
-        /// <param name="d1">距离1</param>
-        /// <param name="d2">距离2</param>
-        /// <param name="startAngle">起始角度</param>
-        /// <param name="sweepAngle">扫过角度</param>
-        /// <param name="smooth">平滑</param>
-        public static void FillFan(this Graphics g, Color color, Point center, float d1, float d2, float startAngle, float sweepAngle, bool smooth = true)
-        {
-            if (d1.Equals(0))
-            {
-                g.FillPie(color, center.X - d2, center.Y - d2, d2 * 2, d2 * 2, startAngle, sweepAngle, smooth);
-            }
-            else
-            {
-                using GraphicsPath path = g.CreateFanPath(center, d1, d2, startAngle, sweepAngle);
-                g.FillPath(color, path, smooth);
-            }
-        }
-
-        /// <summary>
-        /// 填充扇面区域
-        /// </summary>
-        /// <param name="g">绘图图元</param>
         /// <param name="brush">笔刷</param>
         /// <param name="center">中心点</param>
         /// <param name="d1">距离1</param>
@@ -1067,30 +1042,6 @@ namespace Sunny.UI
             {
                 using GraphicsPath path = g.CreateFanPath(center, d1, d2, startAngle, sweepAngle);
                 g.FillPath(brush, path);
-            }
-        }
-
-        /// <summary>
-        /// 填充扇面区域
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="center">中心点</param>
-        /// <param name="d1">距离1</param>
-        /// <param name="d2">距离2</param>
-        /// <param name="startAngle">起始角度</param>
-        /// <param name="sweepAngle">扫过角度</param>
-        /// <param name="smooth">平滑</param>
-        public static void FillFan(this Graphics g, Color color, PointF center, float d1, float d2, float startAngle, float sweepAngle, bool smooth = true)
-        {
-            if (d1.Equals(0))
-            {
-                g.FillPie(color, center.X - d2, center.Y - d2, d2 * 2, d2 * 2, startAngle, sweepAngle, smooth);
-            }
-            else
-            {
-                using GraphicsPath path = g.CreateFanPath(center, d1, d2, startAngle, sweepAngle);
-                g.FillPath(color, path, smooth);
             }
         }
 
@@ -1117,67 +1068,12 @@ namespace Sunny.UI
             }
         }
 
-        /// <summary>
-        /// 填充扇形区域
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="x">水平位置</param>
-        /// <param name="y">垂直位置</param>
-        /// <param name="width">宽度</param>
-        /// <param name="height">高度</param>
-        /// <param name="startAngle">起始角度</param>
-        /// <param name="sweepAngle">扫过角度</param>
-        /// <param name="smooth">平滑</param>
-        public static void FillPie(this Graphics g, Color color, int x, int y, int width, int height, float startAngle, float sweepAngle, bool smooth = true)
+#if NETFRAMEWORK
+        public static void FillPie(this Graphics g, Brush brush, RectangleF rect, float startAngle, float sweepAngle)
         {
-            g.Smooth(smooth);
-            g.FillPie(GetBrush(color), x, y, width, height, startAngle, sweepAngle);
-            g.Smooth(false);
+            g.FillPie(brush, rect.X, rect.Y, rect.Width, rect.Height, startAngle, sweepAngle);
         }
-
-        /// <summary>
-        /// 填充扇形区域
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="rect">区域</param>
-        /// <param name="startAngle">起始角度</param>
-        /// <param name="sweepAngle">扫过角度</param>
-        /// <param name="smooth">平滑</param>
-        public static void FillPie(this Graphics g, Color color, Rectangle rect, float startAngle, float sweepAngle, bool smooth = true)
-        => g.FillPie(color, rect.Left, rect.Top, rect.Width, rect.Height, startAngle, sweepAngle, smooth);
-
-        /// <summary>
-        /// 填充扇形区域
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="x">水平位置</param>
-        /// <param name="y">垂直位置</param>
-        /// <param name="width">宽度</param>
-        /// <param name="height">高度</param>
-        /// <param name="startAngle">起始角度</param>
-        /// <param name="sweepAngle">扫过角度</param>
-        /// <param name="smooth">平滑</param>
-        public static void FillPie(this Graphics g, Color color, float x, float y, float width, float height, float startAngle, float sweepAngle, bool smooth = true)
-        {
-            g.Smooth(smooth);
-            g.FillPie(GetBrush(color), x, y, width, height, startAngle, sweepAngle);
-            g.Smooth(false);
-        }
-
-        /// <summary>
-        /// 填充扇形区域
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="rect">区域</param>
-        /// <param name="startAngle">起始角度</param>
-        /// <param name="sweepAngle">扫过角度</param>
-        /// <param name="smooth">平滑</param>
-        public static void FillPie(this Graphics g, Color color, RectangleF rect, float startAngle, float sweepAngle, bool smooth = true)
-        => g.FillPie(color, rect.Left, rect.Top, rect.Width, rect.Height, startAngle, sweepAngle, smooth);
+#endif
 
         /// <summary>
         /// 绘制点
@@ -1229,8 +1125,7 @@ namespace Sunny.UI
         /// <param name="pf1">点1</param>
         /// <param name="pf2">点2</param>
         /// <param name="rect">区域</param>
-        /// <param name="smooth">平滑</param>
-        public static void DrawTwoPoints(this Graphics g, Pen pen, PointF pf1, PointF pf2, Rectangle rect, bool smooth = true)
+        public static void DrawTwoPoints(this Graphics g, Pen pen, PointF pf1, PointF pf2, Rectangle rect)
         {
             if (pf1.X.IsNan() || pf1.Y.IsNan() || pf2.X.IsNan() || pf2.Y.IsNan()) return;
             bool haveLargePixel = Math.Abs(pf1.X - pf2.X) >= rect.Width * 100 || Math.Abs(pf1.Y - pf2.Y) >= rect.Height * 100;
@@ -1238,18 +1133,14 @@ namespace Sunny.UI
             //两点都在区域内
             if (pf1.InRect(rect) && pf2.InRect(rect))
             {
-                g.Smooth(smooth);
                 g.DrawLine(pen, pf1, pf2);
-                g.Smooth(false);
                 return;
             }
 
             //无大坐标像素
             if (!haveLargePixel)
             {
-                g.Smooth(smooth);
                 g.DrawLine(pen, pf1, pf2);
-                g.Smooth(false);
                 return;
             }
 
@@ -1261,7 +1152,6 @@ namespace Sunny.UI
                 if (pf1.Y <= rect.Top && pf2.Y <= rect.Top) return;
                 if (pf1.Y >= rect.Bottom && pf2.Y >= rect.Bottom) return;
 
-                g.Smooth(smooth);
                 float yy1 = Math.Min(pf1.Y, pf2.Y);
                 float yy2 = Math.Max(pf1.Y, pf2.Y);
                 if (yy1 <= rect.Top)
@@ -1275,7 +1165,6 @@ namespace Sunny.UI
                     else g.DrawLine(pen, pf1.X, yy1, pf1.X, rect.Bottom);
                 }
 
-                g.Smooth(false);
                 return;
             }
 
@@ -1287,7 +1176,6 @@ namespace Sunny.UI
                 if (pf1.X <= rect.Left && pf2.X <= rect.Left) return;
                 if (pf1.X >= rect.Right && pf2.X >= rect.Right) return;
 
-                g.Smooth(smooth);
                 float xx1 = Math.Min(pf1.X, pf2.X);
                 float xx2 = Math.Max(pf1.X, pf2.X);
                 if (xx1 <= rect.Left)
@@ -1301,7 +1189,6 @@ namespace Sunny.UI
                     else g.DrawLine(pen, xx1, pf1.Y, rect.Right, pf1.Y);
                 }
 
-                g.Smooth(false);
                 return;
             }
 
@@ -1357,9 +1244,7 @@ namespace Sunny.UI
 
             if (TwoPoints.Count == 2)
             {
-                g.Smooth(smooth);
                 g.DrawLine(pen, TwoPoints[0], TwoPoints[1]);
-                g.Smooth(false);
             }
             else
             {

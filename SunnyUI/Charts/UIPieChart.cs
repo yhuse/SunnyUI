@@ -102,7 +102,7 @@ namespace Sunny.UI
         {
             if (Option == null) return;
             DrawTitle(g, Option.Title);
-            DrawSeries(g, Option.Series);
+            DrawSeries(g, Option.Series, brush);
             DrawLegend(g, Option.Legend, brush);
         }
 
@@ -159,7 +159,7 @@ namespace Sunny.UI
             }
         }
 
-        private void DrawSeries(Graphics g, List<UIPieSeries> series)
+        private void DrawSeries(Graphics g, List<UIPieSeries> series, SolidBrush brush)
         {
             if (series == null || series.Count == 0) return;
 
@@ -186,7 +186,8 @@ namespace Sunny.UI
                     UIPieSeriesData data = pie.Data[azIndex];
                     if (data.StyleCustomMode) color = data.Color;
                     RectangleF rectx = new RectangleF(rect.X - 10, rect.Y - 10, rect.Width + 20, rect.Width + 20);
-                    g.FillPie(color, (ActivePieIndex == pieIndex && ActiveAzIndex == azIndex) ? rectx : rect, Angles[pieIndex][azIndex].Start - 90, Angles[pieIndex][azIndex].Sweep);
+                    g.SetHighQuality();
+                    g.FillPie(brush.SetColor(color), (ActivePieIndex == pieIndex && ActiveAzIndex == azIndex) ? rectx : rect, Angles[pieIndex][azIndex].Start - 90, Angles[pieIndex][azIndex].Sweep);
                     Angles[pieIndex][azIndex].TextSize = TextRenderer.MeasureText(Angles[pieIndex][azIndex].Text, TempFont);
 
                     if (pie.Label.Show)
@@ -229,6 +230,8 @@ namespace Sunny.UI
                     }
                 }
             }
+
+            g.SetDefaultQuality();
         }
 
         private readonly ConcurrentDictionary<int, ConcurrentDictionary<int, Angle>> Angles = new ConcurrentDictionary<int, ConcurrentDictionary<int, Angle>>();
