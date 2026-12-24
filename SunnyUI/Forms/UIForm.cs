@@ -508,18 +508,25 @@ namespace Sunny.UI
                 return;
             }
 
+            var screen = Screen.PrimaryScreen;
+            if (screen == null) return;
+
+            Pen pen = new Pen(RectColor);
+            SolidBrush brush = new SolidBrush(titleColor);
+
             if (ShowTitle)
             {
-                e.Graphics.FillRectangle(titleColor, 0, 0, Width, TitleHeight);
-                e.Graphics.DrawLine(RectColor, 0, titleHeight, Width, titleHeight);
+                e.Graphics.SetDefaultQuality();
+                e.Graphics.FillRectangle(brush, 0, 0, Width, TitleHeight);
+                e.Graphics.DrawLine(pen, 0, titleHeight, Width, titleHeight);
             }
 
             if (ShowRect)
             {
                 Point[] points;
                 bool unShowRadius = !ShowRadius || WindowState == FormWindowState.Maximized ||
-                                    (Width == Screen.PrimaryScreen.WorkingArea.Width &&
-                                     Height == Screen.PrimaryScreen.WorkingArea.Height);
+                                    (Width == screen.WorkingArea.Width &&
+                                     Height == screen.WorkingArea.Height);
                 if (unShowRadius)
                 {
                     points = new[]
@@ -547,14 +554,17 @@ namespace Sunny.UI
                         };
                 }
 
-                e.Graphics.DrawLines(rectColor, points);
+                e.Graphics.SetDefaultQuality();
+                pen.SetColor(rectColor);
+                e.Graphics.DrawLines(pen, points);
 
                 if (!unShowRadius)
                 {
-                    e.Graphics.DrawLine(Color.FromArgb(120, rectColor), new Point(2, 1), new Point(1, 2));
-                    e.Graphics.DrawLine(Color.FromArgb(120, rectColor), new Point(2, Height - 1 - 1), new Point(1, Height - 1 - 2));
-                    e.Graphics.DrawLine(Color.FromArgb(120, rectColor), new Point(Width - 1 - 2, 1), new Point(Width - 1 - 1, 2));
-                    e.Graphics.DrawLine(Color.FromArgb(120, rectColor), new Point(Width - 1 - 2, Height - 1 - 1), new Point(Width - 1 - 1, Height - 1 - 2));
+                    pen.SetColor(Color.FromArgb(120, rectColor));
+                    e.Graphics.DrawLine(pen, new Point(2, 1), new Point(1, 2));
+                    e.Graphics.DrawLine(pen, new Point(2, Height - 1 - 1), new Point(1, Height - 1 - 2));
+                    e.Graphics.DrawLine(pen, new Point(Width - 1 - 2, 1), new Point(Width - 1 - 1, 2));
+                    e.Graphics.DrawLine(pen, new Point(Width - 1 - 2, Height - 1 - 1), new Point(Width - 1 - 1, Height - 1 - 2));
                 }
             }
 
@@ -601,7 +611,8 @@ namespace Sunny.UI
 
             if (ControlBoxLeft != Width)
             {
-                e.Graphics.FillRectangle(TitleColor, new Rectangle(ControlBoxLeft, 1, Width - ControlBoxLeft - 1, TitleHeight - 2));
+                e.Graphics.SetDefaultQuality();
+                e.Graphics.FillRectangle(brush.SetColor(TitleColor), new Rectangle(ControlBoxLeft, 1, Width - ControlBoxLeft - 1, TitleHeight - 2));
             }
 
             e.Graphics.SetHighQuality();
@@ -609,25 +620,35 @@ namespace Sunny.UI
             {
                 if (InControlBox)
                 {
+                    brush.SetColor(ControlBoxCloseFillHoverColor);
                     if (WindowState == FormWindowState.Maximized)
                     {
-                        e.Graphics.FillRectangle(ControlBoxCloseFillHoverColor, new Rectangle(ControlBoxRect.Left, 0, Width - ControlBoxRect.Left, TitleHeight));
+                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.FillRectangle(brush, new Rectangle(ControlBoxRect.Left, 0, Width - ControlBoxRect.Left, TitleHeight));
                     }
                     else
                     {
                         if (ShowRadius)
-                            e.Graphics.FillRoundRectangle(ControlBoxCloseFillHoverColor, ControlBoxRect, 5);
+                        {
+                            e.Graphics.SetHighQuality();
+                            e.Graphics.FillRoundRectangle(brush, ControlBoxRect, 5);
+                        }
                         else
-                            e.Graphics.FillRectangle(ControlBoxCloseFillHoverColor, ControlBoxRect);
+                        {
+                            e.Graphics.SetDefaultQuality();
+                            e.Graphics.FillRectangle(brush, ControlBoxRect);
+                        }
                     }
                 }
 
-                e.Graphics.DrawLine(controlBoxForeColor,
+                e.Graphics.SetDefaultQuality();
+                pen.SetColor(controlBoxForeColor);
+                e.Graphics.DrawLine(pen,
                     ControlBoxRect.Left + ControlBoxRect.Width / 2 - 5,
                     ControlBoxRect.Top + ControlBoxRect.Height / 2 - 5,
                     ControlBoxRect.Left + ControlBoxRect.Width / 2 + 5,
                     ControlBoxRect.Top + ControlBoxRect.Height / 2 + 5);
-                e.Graphics.DrawLine(controlBoxForeColor,
+                e.Graphics.DrawLine(pen,
                     ControlBoxRect.Left + ControlBoxRect.Width / 2 - 5,
                     ControlBoxRect.Top + ControlBoxRect.Height / 2 + 5,
                     ControlBoxRect.Left + ControlBoxRect.Width / 2 + 5,
@@ -639,37 +660,45 @@ namespace Sunny.UI
                 if (InMaxBox)
                 {
                     if (ShowRadius)
-                        e.Graphics.FillRoundRectangle(ControlBoxFillHoverColor, MaximizeBoxRect, 5);
+                    {
+                        e.Graphics.SetHighQuality();
+                        e.Graphics.FillRoundRectangle(brush.SetColor(ControlBoxFillHoverColor), MaximizeBoxRect, 5);
+                    }
                     else
-                        e.Graphics.FillRectangle(ControlBoxFillHoverColor, MaximizeBoxRect);
+                    {
+                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.FillRectangle(brush.SetColor(ControlBoxFillHoverColor), MaximizeBoxRect);
+                    }
                 }
 
+                pen.SetColor(controlBoxForeColor);
+                e.Graphics.SetDefaultQuality();
                 if (WindowState == FormWindowState.Maximized)
                 {
-                    e.Graphics.DrawRectangle(controlBoxForeColor,
+                    e.Graphics.DrawRectangle(pen,
                         MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 5,
                         MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 1,
                         7, 7);
 
-                    e.Graphics.DrawLine(controlBoxForeColor,
+                    e.Graphics.DrawLine(pen,
                         MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 2,
                         MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 1,
                         MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 2,
                         MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4);
 
-                    e.Graphics.DrawLine(controlBoxForeColor,
+                    e.Graphics.DrawLine(pen,
                         MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 2,
                         MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4,
                         MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 5,
                         MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4);
 
-                    e.Graphics.DrawLine(controlBoxForeColor,
+                    e.Graphics.DrawLine(pen,
                         MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 5,
                         MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4,
                         MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 5,
                         MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 + 3);
 
-                    e.Graphics.DrawLine(controlBoxForeColor,
+                    e.Graphics.DrawLine(pen,
                         MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 5,
                         MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 + 3,
                         MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 + 3,
@@ -678,7 +707,7 @@ namespace Sunny.UI
 
                 if (WindowState == FormWindowState.Normal)
                 {
-                    e.Graphics.DrawRectangle(controlBoxForeColor,
+                    e.Graphics.DrawRectangle(pen,
                         MaximizeBoxRect.Left + MaximizeBoxRect.Width / 2 - 5,
                         MaximizeBoxRect.Top + MaximizeBoxRect.Height / 2 - 4,
                         10, 9);
@@ -689,13 +718,22 @@ namespace Sunny.UI
             {
                 if (InMinBox)
                 {
+                    brush.SetColor(ControlBoxFillHoverColor);
                     if (ShowRadius)
-                        e.Graphics.FillRoundRectangle(ControlBoxFillHoverColor, MinimizeBoxRect, 5);
+                    {
+                        e.Graphics.SetHighQuality();
+                        e.Graphics.FillRoundRectangle(brush, MinimizeBoxRect, 5);
+                    }
                     else
-                        e.Graphics.FillRectangle(ControlBoxFillHoverColor, MinimizeBoxRect);
+                    {
+                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.FillRectangle(brush, MinimizeBoxRect);
+                    }
                 }
 
-                e.Graphics.DrawLine(controlBoxForeColor,
+                e.Graphics.SetDefaultQuality();
+                pen.SetColor(controlBoxForeColor);
+                e.Graphics.DrawLine(pen,
                     MinimizeBoxRect.Left + MinimizeBoxRect.Width / 2 - 6,
                     MinimizeBoxRect.Top + MinimizeBoxRect.Height / 2,
                     MinimizeBoxRect.Left + MinimizeBoxRect.Width / 2 + 5,
@@ -706,21 +744,30 @@ namespace Sunny.UI
             {
                 if (InExtendBox)
                 {
+                    brush.SetColor(ControlBoxFillHoverColor);
                     if (ShowRadius)
-                        e.Graphics.FillRoundRectangle(ControlBoxFillHoverColor, ExtendBoxRect, 5);
+                    {
+                        e.Graphics.SetHighQuality();
+                        e.Graphics.FillRoundRectangle(brush, ExtendBoxRect, 5);
+                    }
                     else
-                        e.Graphics.FillRectangle(ControlBoxFillHoverColor, ExtendBoxRect);
+                    {
+                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.FillRectangle(brush, ExtendBoxRect);
+                    }
                 }
 
                 if (ExtendSymbol == 0)
                 {
-                    e.Graphics.DrawLine(controlBoxForeColor,
+                    e.Graphics.SetDefaultQuality();
+                    pen.SetColor(controlBoxForeColor);
+                    e.Graphics.DrawLine(pen,
                         ExtendBoxRect.Left + ExtendBoxRect.Width / 2 - 5 - 1,
                         ExtendBoxRect.Top + ExtendBoxRect.Height / 2 - 2,
                         ExtendBoxRect.Left + ExtendBoxRect.Width / 2 - 1,
                         ExtendBoxRect.Top + ExtendBoxRect.Height / 2 + 3);
 
-                    e.Graphics.DrawLine(controlBoxForeColor,
+                    e.Graphics.DrawLine(pen,
                         ExtendBoxRect.Left + ExtendBoxRect.Width / 2 + 5 - 1,
                         ExtendBoxRect.Top + ExtendBoxRect.Height / 2 - 2,
                         ExtendBoxRect.Left + ExtendBoxRect.Width / 2 - 1,
