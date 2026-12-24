@@ -970,7 +970,6 @@ namespace Sunny.UI
         /// <param name="color">颜色</param>
         /// <param name="center">中心点</param>
         /// <param name="crossSize">十字线大小</param>
-        /// <param name="penWidth">笔宽</param>
         public static void DrawCross(this Graphics g, Color color, Point center, int crossSize = 3)
         {
             g.DrawLine(color, center.X - crossSize, center.Y, center.X + crossSize, center.Y, false);
@@ -981,24 +980,23 @@ namespace Sunny.UI
         /// 绘制扇面区域
         /// </summary>
         /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
+        /// <param name="pen">画笔</param>
         /// <param name="center">中心点</param>
         /// <param name="d1">距离1</param>
         /// <param name="d2">距离2</param>
         /// <param name="startAngle">起始角度</param>
         /// <param name="sweepAngle">扫过角度</param>
         /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawFan(this Graphics g, Color color, Point center, float d1, float d2, float startAngle, float sweepAngle, bool smooth = true)
+        public static void DrawFan(this Graphics g, Pen pen, Point center, float d1, float d2, float startAngle, float sweepAngle, bool smooth = true)
         {
             if (d1.Equals(0))
             {
-                g.DrawPie(color, center.X - d2, center.Y - d2, d2 * 2, d2 * 2, startAngle, sweepAngle, smooth);
+                g.DrawPie(pen, center.X - d2, center.Y - d2, d2 * 2, d2 * 2, startAngle, sweepAngle);
             }
             else
             {
                 using GraphicsPath path = g.CreateFanPath(center, d1, d2, startAngle, sweepAngle);
-                g.DrawPath(color, path, smooth);
+                g.DrawPath(pen, path);
             }
         }
 
@@ -1006,24 +1004,22 @@ namespace Sunny.UI
         /// 绘制扇面区域
         /// </summary>
         /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
+        /// <param name="pen">画笔</param>
         /// <param name="center">中心点</param>
         /// <param name="d1">距离1</param>
         /// <param name="d2">距离2</param>
         /// <param name="startAngle">起始角度</param>
         /// <param name="sweepAngle">扫过角度</param>
-        /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawFan(this Graphics g, Color color, PointF center, float d1, float d2, float startAngle, float sweepAngle, bool smooth = true)
+        public static void DrawFan(this Graphics g, Pen pen, PointF center, float d1, float d2, float startAngle, float sweepAngle)
         {
             if (d1.Equals(0))
             {
-                g.DrawPie(color, center.X - d2, center.Y - d2, d2 * 2, d2 * 2, startAngle, sweepAngle, smooth);
+                g.DrawPie(pen, center.X - d2, center.Y - d2, d2 * 2, d2 * 2, startAngle, sweepAngle);
             }
             else
             {
                 using GraphicsPath path = g.CreateFanPath(center, d1, d2, startAngle, sweepAngle);
-                g.DrawPath(color, path, smooth);
+                g.DrawPath(pen, path);
             }
         }
 
@@ -1187,198 +1183,43 @@ namespace Sunny.UI
         /// 绘制点
         /// </summary>
         /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
+        /// <param name="brush">画刷</param>
         /// <param name="x">水平位置</param>
         /// <param name="y">垂直位置</param>
         /// <param name="size">大小</param>
-        public static void DrawPoint(this Graphics g, Color color, int x, int y, float size)
-        => g.FillEllipse(color, x - size / 2.0f, y - size / 2.0f, size, size);
+        public static void DrawPoint(this Graphics g, Brush brush, int x, int y, float size)
+        => g.FillEllipse(brush, x - size / 2.0f, y - size / 2.0f, size, size);
 
         /// <summary>
         /// 绘制点
         /// </summary>
         /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
+        /// <param name="brush">画刷</param>
         /// <param name="x">水平位置</param>
         /// <param name="y">垂直位置</param>
         /// <param name="size">大小</param>
-        public static void DrawPoint(this Graphics g, Color color, float x, float y, float size)
-        => g.FillEllipse(color, x - size / 2.0f, y - size / 2.0f, size, size);
+        public static void DrawPoint(this Graphics g, Brush brush, float x, float y, float size)
+        => g.FillEllipse(brush, x - size / 2.0f, y - size / 2.0f, size, size);
 
         /// <summary>
         /// 绘制点
         /// </summary>
         /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
+        /// <param name="brush">画刷</param>
         /// <param name="point">点</param>
         /// <param name="size">大小</param>
-        public static void DrawPoint(this Graphics g, Color color, Point point, float size)
-        => g.DrawPoint(color, point.X, point.Y, size);
+        public static void DrawPoint(this Graphics g, Brush brush, Point point, float size)
+        => g.DrawPoint(brush, point.X, point.Y, size);
 
         /// <summary>
         /// 绘制点
         /// </summary>
         /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
+        /// <param name="brush">画刷</param>
         /// <param name="point">点</param>
         /// <param name="size">大小</param>
-        public static void DrawPoint(this Graphics g, Color color, PointF point, float size)
-        => g.DrawPoint(color, point.X, point.Y, size);
-
-        /// <summary>
-        /// 绘制扇形区域
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="rect">区域</param>
-        /// <param name="startAngle">起始角度</param>
-        /// <param name="sweepAngle">扫过角度</param>
-        /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawPie(this Graphics g, Color color, Rectangle rect, float startAngle, float sweepAngle, bool smooth = true)
-        => g.DrawPie(color, rect.Left, rect.Top, rect.Width, rect.Height, startAngle, sweepAngle, smooth);
-
-        /// <summary>
-        /// 绘制扇形区域
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="x">水平位置</param>
-        /// <param name="y">垂直位置</param>
-        /// <param name="width">宽度</param>
-        /// <param name="height">高度</param>
-        /// <param name="startAngle">起始角度</param>
-        /// <param name="sweepAngle">扫过角度</param>
-        /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawPie(this Graphics g, Color color, float x, float y, float width, float height, float startAngle, float sweepAngle, bool smooth = true)
-        {
-            g.Smooth(smooth);
-            g.DrawPie(GetPen(color), x, y, width, height, startAngle, sweepAngle);
-            g.Smooth(false);
-        }
-
-        /// <summary>
-        /// 绘制扇形区域
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="rect">区域</param>
-        /// <param name="startAngle">起始角度</param>
-        /// <param name="sweepAngle">扫过角度</param>
-        /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawPie(this Graphics g, Color color, RectangleF rect, float startAngle, float sweepAngle, bool smooth = true)
-        => g.DrawPie(color, rect.Left, rect.Top, rect.Width, rect.Height, startAngle, sweepAngle, smooth);
-
-        /// <summary>
-        /// 绘制扇形区域
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="x">水平位置</param>
-        /// <param name="y">垂直位置</param>
-        /// <param name="width">宽度</param>
-        /// <param name="height">高度</param>
-        /// <param name="startAngle">起始角度</param>
-        /// <param name="sweepAngle">扫过角度</param>
-        /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawPie(this Graphics g, Color color, int x, int y, int width, int height, float startAngle, float sweepAngle, bool smooth = true)
-        {
-            g.Smooth(smooth);
-            g.DrawPie(GetPen(color), x, y, width, height, startAngle, sweepAngle);
-            g.Smooth(false);
-        }
-
-        /// <summary>
-        /// 九宫切图背景填充，#，http://st233.com/blog.php?id=24
-        /// 例如按钮是图片分成九个区域 然后只需要将四角填充到目标区域 其余的拉伸就可以了
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="img">图片</param>
-        /// <param name="rect">区域</param>
-        /// <param name="angleSize">角度</param>
-        public static void DrawImageWithNineCut(this Graphics g, Image img, Rectangle rect, int angleSize = 5)
-        {
-            //填充四个角
-            g.DrawImage(img, new Rectangle(rect.X, rect.Y, angleSize, angleSize),
-                new Rectangle(0, 0, angleSize, angleSize), GraphicsUnit.Pixel);
-            g.DrawImage(img, new Rectangle(rect.Right - angleSize, rect.Y, angleSize, angleSize),
-                new Rectangle(img.Width - angleSize, 0, angleSize, angleSize), GraphicsUnit.Pixel);
-            g.DrawImage(img, new Rectangle(rect.X, rect.Bottom - angleSize, angleSize, angleSize),
-                new Rectangle(0, img.Height - angleSize, angleSize, angleSize), GraphicsUnit.Pixel);
-            g.DrawImage(img, new Rectangle(rect.Right - angleSize, rect.Bottom - angleSize, angleSize, angleSize),
-                new Rectangle(img.Width - angleSize, img.Height - angleSize, angleSize, angleSize), GraphicsUnit.Pixel);
-            //四边
-            g.DrawImage(img, new Rectangle(rect.X, rect.Y + angleSize, angleSize, rect.Height - angleSize * 2),
-                new Rectangle(0, angleSize, angleSize, img.Height - angleSize * 2), GraphicsUnit.Pixel);
-            g.DrawImage(img, new Rectangle(rect.X + angleSize, rect.Y, rect.Width - angleSize * 2, angleSize),
-                new Rectangle(angleSize, 0, img.Width - angleSize * 2, angleSize), GraphicsUnit.Pixel);
-            g.DrawImage(img, new Rectangle(rect.Right - angleSize, rect.Y + angleSize, angleSize, rect.Height - angleSize * 2),
-                new Rectangle(img.Width - angleSize, angleSize, angleSize, img.Height - angleSize * 2), GraphicsUnit.Pixel);
-            g.DrawImage(img, new Rectangle(rect.X + angleSize, rect.Bottom - angleSize, rect.Width - angleSize * 2, angleSize),
-                new Rectangle(angleSize, img.Height - angleSize, img.Width - angleSize * 2, angleSize), GraphicsUnit.Pixel);
-            //中间
-            g.DrawImage(img, new Rectangle(rect.X + angleSize, rect.Y + angleSize, rect.Width - angleSize * 2, rect.Height - angleSize * 2),
-                new Rectangle(angleSize, angleSize, img.Width - angleSize * 2, img.Height - angleSize * 2), GraphicsUnit.Pixel);
-        }
-
-        /// <summary>
-        /// 九宫切图背景填充
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="img">图片</param>
-        /// <param name="destWidth">目标宽度</param>
-        /// <param name="destHeight">目标高度</param>
-        /// <param name="cutLeft">裁剪左侧大小</param>
-        /// <param name="cutRight">裁剪右侧大小</param>
-        /// <param name="cutTop">裁剪顶部大小</param>
-        /// <param name="cutBottom">裁剪底部大小</param>
-        /// <param name="iZoom">缩放比例</param>
-        public static void DrawImageWithNineCut(this Graphics g, Image img, int destWidth, int destHeight, int cutLeft, int cutRight, int cutTop, int cutBottom, int iZoom = 1)
-        {
-            iZoom = Math.Max(1, iZoom);
-
-            //填充四个角
-            g.DrawImage(img, new Rectangle(0, 0, cutLeft * iZoom, cutTop * iZoom),
-                new Rectangle(0, 0, cutLeft, cutTop), GraphicsUnit.Pixel);
-            g.DrawImage(img, new Rectangle(destWidth - cutRight * iZoom, 0, cutRight * iZoom, cutTop * iZoom),
-                new Rectangle(img.Width - cutRight, 0, cutRight, cutTop), GraphicsUnit.Pixel);
-            g.DrawImage(img, new Rectangle(0, destHeight - cutBottom * iZoom, cutLeft * iZoom, cutBottom * iZoom),
-                new Rectangle(0, img.Height - cutBottom, cutLeft, cutBottom), GraphicsUnit.Pixel);
-            g.DrawImage(img, new Rectangle(destWidth - cutRight * iZoom, destHeight - cutBottom * iZoom, cutRight * iZoom, cutBottom * iZoom),
-                new Rectangle(img.Width - cutRight, img.Height - cutBottom, cutRight, cutBottom), GraphicsUnit.Pixel);
-
-            //四边
-            g.DrawImage(img, new Rectangle(cutLeft * iZoom, 0, destWidth - (cutLeft + cutRight) * iZoom, cutTop * iZoom),
-                new Rectangle(cutLeft, 0, img.Width - cutLeft - cutRight, cutTop), GraphicsUnit.Pixel);
-            g.DrawImage(img, new Rectangle(0, cutTop * iZoom, cutLeft * iZoom, destHeight - (cutTop + cutBottom) * iZoom),
-                new Rectangle(0, cutTop, cutLeft, img.Height - cutTop - cutBottom), GraphicsUnit.Pixel);
-            g.DrawImage(img, new Rectangle(destWidth - cutRight * iZoom, cutTop * iZoom, cutRight * iZoom, destHeight - (cutTop + cutBottom) * iZoom),
-                new Rectangle(img.Width - cutRight, cutTop, cutRight, img.Height - cutTop - cutBottom), GraphicsUnit.Pixel);
-            g.DrawImage(img, new Rectangle(cutLeft * iZoom, destHeight - cutBottom * iZoom, destWidth - (cutLeft + cutRight) * iZoom, cutBottom * iZoom),
-                new Rectangle(cutLeft, img.Height - cutBottom, img.Width - cutLeft - cutRight, cutBottom), GraphicsUnit.Pixel);
-
-            //中间
-            g.DrawImage(img, new Rectangle(cutLeft * iZoom, cutTop * iZoom, destWidth - (cutLeft + cutRight) * iZoom, destHeight - (cutTop + cutBottom) * iZoom),
-               new Rectangle(cutLeft, cutTop, img.Width - cutLeft - cutRight, img.Height - cutTop - cutBottom), GraphicsUnit.Pixel);
-        }
-
-        /// <summary>
-        /// 绘制两点连线
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="pf1">点1</param>
-        /// <param name="pf2">点2</param>
-        /// <param name="rect">区域</param>
-        /// <param name="smooth">平滑</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawTwoPoints(this Graphics g, Color color, PointF pf1, PointF pf2, Rectangle rect, bool smooth = true)
-        {
-            DrawTwoPoints(g, GetPen(color), pf1, pf2, rect, smooth);
-        }
+        public static void DrawPoint(this Graphics g, Brush brush, PointF point, float size)
+        => g.DrawPoint(brush, point.X, point.Y, size);
 
         /// <summary>
         /// 绘制两点连线
@@ -1526,35 +1367,6 @@ namespace Sunny.UI
             }
 
             TwoPoints.Clear();
-        }
-
-        /// <summary>
-        /// 以center为中心，绘制箭头，正北0°，顺时针0°到359°
-        /// </summary>
-        /// <param name="g">绘图图元</param>
-        /// <param name="color">颜色</param>
-        /// <param name="center">中心点</param>
-        /// <param name="arrowSize">箭头尺寸</param>
-        /// <param name="arrowDir">箭头方向</param>
-        /// <param name="penWidth">笔宽</param>
-        public static void DrawArrow(this Graphics g, Color color, PointF center, float arrowSize, float arrowDir)
-        {
-            Pen pen = GetPen(color);
-            PointF pfStart = new PointF(Convert.ToSingle(center.X + arrowSize * Math.Sin(arrowDir.Rad()) / 2),
-                Convert.ToSingle(center.Y - arrowSize * Math.Cos(arrowDir.Rad()) / 2));
-            PointF pfEnd = new PointF(Convert.ToSingle(center.X - arrowSize * Math.Sin(arrowDir.Rad()) / 2),
-                Convert.ToSingle(center.Y + arrowSize * Math.Cos(arrowDir.Rad()) / 2));
-
-            double dAngle = arrowDir + 180 + 25;
-            PointF pfArrow1 = new PointF(Convert.ToSingle(pfStart.X + arrowSize * Math.Sin(dAngle.Rad()) / 2),
-                Convert.ToSingle(pfStart.Y - arrowSize * Math.Cos(dAngle.Rad()) / 2));
-
-            dAngle = arrowDir + 180 - 25;
-            PointF pfArrow2 = new PointF(Convert.ToSingle(pfStart.X + arrowSize * Math.Sin(dAngle.Rad()) / 2),
-                Convert.ToSingle(pfStart.Y - arrowSize * Math.Cos(dAngle.Rad()) / 2));
-
-            PointF[] pfPoints = { pfArrow1, pfStart, pfEnd, pfStart, pfArrow2 };
-            g.DrawLines(pen, pfPoints);
         }
     }
 }

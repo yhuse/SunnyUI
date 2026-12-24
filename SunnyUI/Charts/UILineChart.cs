@@ -271,7 +271,7 @@ namespace Sunny.UI
         /// <summary>
         /// 绘制图表参数
         /// </summary>
-        protected override void DrawOption(Graphics g, SolidBrush brush)
+        protected override void DrawOption(Graphics g, Pen pen, SolidBrush brush)
         {
             if (Option == null) return;
             if (!NeedDraw) return;
@@ -295,7 +295,7 @@ namespace Sunny.UI
             }
 
             DrawTitle(g, Option.Title);
-            DrawSeries(g);
+            DrawSeries(g, pen, brush);
             DrawLegend(g, Option.Legend, brush);
             DrawAxis(g, brush);
             DrawAxisScales(g);
@@ -558,7 +558,7 @@ namespace Sunny.UI
             }
         }
 
-        protected virtual void DrawSeries(Graphics g, Color color, UILineSeries series)
+        protected void DrawSeries(Graphics g, Color color, UILineSeries series, Pen pen, SolidBrush brush)
         {
             if (series.Points.Count == 0 || !series.Visible)
             {
@@ -567,15 +567,16 @@ namespace Sunny.UI
 
             if (series.Points.Count == 1)
             {
-                g.DrawPoint(color, series.Points[0], 4);
+                g.SetHighQuality();
+                g.DrawPoint(brush.SetColor(color), series.Points[0], 4);
                 return;
             }
 
             if (series.ShowLine || series.Symbol == UILinePointSymbol.None)
             {
-                using Pen pen = new Pen(color, series.Width);
-                pen.DashStyle = series.DashStyle;
-                if (series.DashPattern.IsValid()) pen.DashPattern = series.DashPattern;
+                using Pen pen2 = new Pen(color, series.Width);
+                pen2.DashStyle = series.DashStyle;
+                if (series.DashPattern.IsValid()) pen2.DashPattern = series.DashPattern;
                 g.SetHighQuality();
 
                 if (series is UISwitchLineSeries lineSeries)
@@ -595,20 +596,20 @@ namespace Sunny.UI
                     {
                         for (int i = 0; i < series.Points.Count - 1; i++)
                         {
-                            g.DrawTwoPoints(pen, series.Points[i], series.Points[i + 1], DrawRect);
+                            g.DrawTwoPoints(pen2, series.Points[i], series.Points[i + 1], DrawRect);
                         }
                     }
                     else
                     {
                         try
                         {
-                            g.DrawCurve(pen, series.Points.ToArray());
+                            g.DrawCurve(pen2, series.Points.ToArray());
                         }
                         catch
                         {
                             for (int i = 0; i < series.Points.Count - 1; i++)
                             {
-                                g.DrawTwoPoints(pen, series.Points[i], series.Points[i + 1], DrawRect);
+                                g.DrawTwoPoints(pen2, series.Points[i], series.Points[i + 1], DrawRect);
                             }
                         }
                     }
@@ -620,7 +621,7 @@ namespace Sunny.UI
 
         Bitmap bmp, bmpGreater, bmpLess;
 
-        private void DrawSeries(Graphics g)
+        private void DrawSeries(Graphics g, Pen pen, SolidBrush brush)
         {
             if (YScale == null) return;
 
@@ -640,7 +641,7 @@ namespace Sunny.UI
                     Color color = series.Color;
                     if (!series.CustomColor) color = ChartStyle.GetColor(idx);
                     using Graphics graphics = bmp.Graphics();
-                    DrawSeries(graphics, color, series);
+                    DrawSeries(graphics, color, series, pen, brush);
 
                     idx++;
                 }
@@ -660,19 +661,19 @@ namespace Sunny.UI
 
                     using (Graphics graphics = bmp.Graphics())
                     {
-                        DrawSeries(graphics, color, series);
+                        DrawSeries(graphics, color, series, pen, brush);
                     }
 
                     if (Option.GreaterWarningArea != null)
                     {
                         using Graphics graphics = bmpGreater.Graphics();
-                        DrawSeries(graphics, Option.GreaterWarningArea.Color, series);
+                        DrawSeries(graphics, Option.GreaterWarningArea.Color, series, pen, brush);
                     }
 
                     if (Option.LessWarningArea != null)
                     {
                         using Graphics graphics = bmpLess.Graphics();
-                        DrawSeries(graphics, Option.LessWarningArea.Color, series);
+                        DrawSeries(graphics, Option.LessWarningArea.Color, series, pen, brush);
                     }
 
                     idx++;

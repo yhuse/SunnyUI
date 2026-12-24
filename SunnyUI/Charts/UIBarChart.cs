@@ -447,7 +447,7 @@ namespace Sunny.UI
         /// <summary>
         /// 绘制图表参数
         /// </summary>
-        protected override void DrawOption(Graphics g, SolidBrush brush)
+        protected override void DrawOption(Graphics g, Pen pen, SolidBrush brush)
         {
             if (Option == null) return;
             if (!NeedDraw) return;

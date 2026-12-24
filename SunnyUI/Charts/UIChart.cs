@@ -189,10 +189,11 @@ namespace Sunny.UI
             base.OnPaint(e);
 
             using SolidBrush brush = new SolidBrush(UIColor.Blue);
-            DrawOption(e.Graphics, brush);
+            using Pen pen = new Pen(UIColor.White);
+            DrawOption(e.Graphics, pen, brush);
         }
 
-        protected virtual void DrawOption(Graphics g, SolidBrush brush)
+        protected virtual void DrawOption(Graphics g, Pen pen, SolidBrush brush)
         {
         }
 
