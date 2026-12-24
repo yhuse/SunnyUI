@@ -137,7 +137,7 @@ namespace Sunny.UI
                     break;
             }
 
-            e.Graphics.DrawString(text, font, GraphicsEx.GetBrush(ForeColor), x, y);
+            e.Graphics.DrawString(text, font, ForeColor, x, y);
         }
 
         private HorizontalAlignment textAlign = HorizontalAlignment.Right;

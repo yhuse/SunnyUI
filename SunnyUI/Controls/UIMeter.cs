@@ -268,7 +268,7 @@ public class UIMeter : UIUserControl
         //绘制数值
         if (ShowValue)
         {
-            e.Graphics.DrawString(str, Font, GraphicsEx.GetBrush(ForeColor), pt1.X + (pt2.X - pt1.X - sf.Width) / 2 + ValueOffset.X, pt1.Y - sf.Height + ValueOffset.Y);
+            e.Graphics.DrawString(str, Font, ForeColor, pt1.X + (pt2.X - pt1.X - sf.Width) / 2 + ValueOffset.X, pt1.Y - sf.Height + ValueOffset.Y);
         }
 
         using var pen1 = new Pen(ForeColor, ScaleWidth);
@@ -301,7 +301,7 @@ public class UIMeter : UIUserControl
             pt1 = center.CalcAzRangePoint(InnerSize - ScaleTextInterval, ag);
             str = va.ToString("F" + decimalPlaces);
             sf = e.Graphics.MeasureString(str, ScaleFont);
-            e.Graphics.DrawString(str, ScaleFont, GraphicsEx.GetBrush(ForeColor), pt1.X - sf.Width / 2, pt1.Y - sf.Height / 2);
+            e.Graphics.DrawString(str, ScaleFont, ForeColor, pt1.X - sf.Width / 2, pt1.Y - sf.Height / 2);
 
             if (i == _scaleDivisions) break;
             for (int j = 1; j < _scaleSubDivisions; j++)
@@ -323,9 +323,9 @@ public class UIMeter : UIUserControl
         PointF pt3 = center.CalcAzRangePoint(_needleLength, valueAngle);
 
         e.Graphics.SetHighQuality();
-        e.Graphics.FillClosedCurve(GraphicsEx.GetBrush(NeedleColor), [pt1, pt2, pt3]);
+        e.Graphics.FillClosedCurve(brush.SetColor(NeedleColor), [pt1, pt2, pt3]);
         e.Graphics.SetHighQuality();
-        e.Graphics.FillEllipse(GraphicsEx.GetBrush(BackColor), new Rectangle(center.X - _needleInner, center.Y - _needleInner, _needleInner * 2, _needleInner * 2));
+        e.Graphics.FillEllipse(brush.SetColor(BackColor), new Rectangle(center.X - _needleInner, center.Y - _needleInner, _needleInner * 2, _needleInner * 2));
         e.Graphics.SetDefaultQuality();
     }
 }

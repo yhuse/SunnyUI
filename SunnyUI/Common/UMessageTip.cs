@@ -388,7 +388,8 @@ namespace Sunny.UI
                     //DEBUG: g.DrawRectangle(new Border(Color.Red){ Width=1, Direction= Direction.Inner}.Pen, textBounds);
                     DefStringFormat.Alignment = StringAlignment.Near;
                     DefStringFormat.LineAlignment = StringAlignment.Near;
-                    g.DrawString(text, tmpFont, GraphicsEx.GetBrush(style.TextColor), textBounds.Location, DefStringFormat);
+                    using var brush = new SolidBrush(style.TextColor);
+                    g.DrawString(text, tmpFont, brush, textBounds.Location, DefStringFormat);
                 }
 
                 g.Flush(FlushIntention.Sync);
@@ -772,11 +773,13 @@ namespace Sunny.UI
                     g.SmoothingMode = SmoothingMode.HighQuality;
                     g.PixelOffsetMode = PixelOffsetMode.HighQuality;
 
+                    using var brush = new SolidBrush(Color.FromArgb(103, 148, 186));
                     var color = Colors[index, 0];
                     if (index == 0) //i
                     {
-                        g.FillEllipse(GraphicsEx.GetBrush(Color.FromArgb(103, 148, 186)), 3, 3, 18, 18);
+                        g.FillEllipse(brush, 3, 3, 18, 18);
                         pen = new Pen(Colors[index, 1], 2);
+
                         g.DrawLine(pen, new Point(12, 6), new Point(12, 8));
                         g.DrawLine(pen, new Point(12, 10), new Point(12, 18));
                     }
@@ -790,7 +793,8 @@ namespace Sunny.UI
                         var points = new[] { new Point(12, 3), new Point(3, 20), new Point(21, 20) };
                         pen = new Pen(color, 2) { LineJoin = LineJoin.Bevel };
                         g.DrawPolygon(pen, points);
-                        g.FillPolygon(GraphicsEx.GetBrush(color), points);
+
+                        g.FillPolygon(brush.SetColor(color), points);
                         pen.Color = Colors[index, 1];
                         g.DrawLine(pen, new Point(12, 8), new Point(12, 15));
                         g.DrawLine(pen, new Point(12, 17), new Point(12, 19));

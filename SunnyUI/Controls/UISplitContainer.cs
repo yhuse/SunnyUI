@@ -380,7 +380,7 @@ namespace Sunny.UI
             Color handleRectColor = _uiControlState == UIControlState.Hover ? handleHoverColor : HandleColor;
             Point[] points = GetHandlePoints();
             e.Graphics.SetHighQuality();
-            e.Graphics.FillPolygon(GraphicsEx.GetBrush(handleRectColor), points);
+            e.Graphics.FillPolygon(brush.SetColor(handleRectColor), points);
             e.Graphics.SetDefaultQuality();
 
             if (SplitterWidth >= 9)

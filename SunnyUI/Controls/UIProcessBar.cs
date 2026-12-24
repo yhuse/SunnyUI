@@ -219,7 +219,7 @@ namespace Sunny.UI
         {
             if (str.IsNullOrEmpty()) return;
             Size sf = TextRenderer.MeasureText(str, font);
-            Brush br = GraphicsEx.GetBrush(color);
+            using var br = new SolidBrush(color);
             switch (align)
             {
                 case ContentAlignment.MiddleCenter:

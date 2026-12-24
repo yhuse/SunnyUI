@@ -51,35 +51,6 @@ namespace Sunny.UI
             return pen;
         }
 
-        // GDI+ 的 Pen/Brush 不是线程安全的，缓存必须线程私有。等待窗等窗体在独立线程上绘制，
-        // 进程级缓存会让两个线程同时使用同一个 GDI+ 对象，抛出“对象当前正在其他地方使用”。
-        [ThreadStatic] private static Dictionary<Color, Pen> _pens;
-        [ThreadStatic] private static Dictionary<Color, Brush> _brushes;
-
-        public static Pen GetPen(Color color)
-        {
-            Dictionary<Color, Pen> pens = _pens ??= new Dictionary<Color, Pen>();
-            if (!pens.TryGetValue(color, out Pen pen))
-            {
-                pen = new Pen(color);
-                pens[color] = pen;
-            }
-
-            return pen;
-        }
-
-        public static Brush GetBrush(Color color)
-        {
-            Dictionary<Color, Brush> brushes = _brushes ??= new Dictionary<Color, Brush>();
-            if (!brushes.TryGetValue(color, out Brush brush))
-            {
-                brush = new SolidBrush(color);
-                brushes[color] = brush;
-            }
-
-            return brush;
-        }
-
         public static string TruncateText(Graphics graphics, string text, Font font, float maxWidth)
         {
             // If the text is empty or null, return it as-is.
@@ -342,7 +313,8 @@ namespace Sunny.UI
         public static void DrawString(this Graphics g, string text, Font font, Color color, float x, float y)
         {
             if (text.IsNullOrEmpty()) return;
-            g.DrawString(text, font, GetBrush(color), x, y);
+            using var brush = new SolidBrush(color);
+            g.DrawString(text, font, brush, x, y);
         }
 
         /// <summary>
@@ -380,7 +352,8 @@ namespace Sunny.UI
         public static void DrawRotateString(this Graphics g, string text, Font font, Color color, PointF centerPoint, float angle, int offsetX = 0, int offsetY = 0)
         {
             if (text.IsNullOrEmpty()) return;
-            g.DrawRotateString(text, font, GetBrush(color), centerPoint, angle, offsetX, offsetY);
+            using var brush = new SolidBrush(color);
+            g.DrawRotateString(text, font, brush, centerPoint, angle, offsetX, offsetY);
         }
 
         /// <summary>
@@ -450,7 +423,8 @@ namespace Sunny.UI
         public static void DrawRotateString(this Graphics g, string text, Font font, Color color, PointF rotatePoint, StringFormat format, float angle)
         {
             if (text.IsNullOrEmpty()) return;
-            g.DrawRotateString(text, font, GetBrush(color), rotatePoint, format, angle);
+            using var brush = new SolidBrush(color);
+            g.DrawRotateString(text, font, brush, rotatePoint, format, angle);
         }
 
         /// <summary>

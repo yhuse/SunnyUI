@@ -645,7 +645,9 @@ namespace Sunny.UI
             var w = strokeThickness == 1 ? 1 : strokeThickness + 1;
             var newRect = new Rectangle(rect.X + x, rect.Y + y, rect.Width - w, rect.Height - h);
             using var strokePen = new Pen(strokeColor, strokeThickness);
-            g.FillRectangle(GraphicsEx.GetBrush(bodyColor), newRect);
+            using var brush = new SolidBrush(bodyColor);
+            g.SetDefaultQuality();
+            g.FillRectangle(brush, newRect);
             g.DrawRectangle(strokePen, newRect);
         }
 
@@ -665,7 +667,9 @@ namespace Sunny.UI
             var w = strokeThickness == 1 ? 1 : strokeThickness + 1;
             var newRect = new Rectangle(rect.X + x, rect.Y + y, rect.Width - w, rect.Height - h);
             using var strokePen = new Pen(strokeColor, strokeThickness);
-            g.FillEllipse(GraphicsEx.GetBrush(bodyColor), newRect);
+            using var brush = new SolidBrush(bodyColor);
+            g.SetHighQuality();
+            g.FillEllipse(brush, newRect);
             g.DrawEllipse(strokePen, newRect);
         }
 

@@ -209,7 +209,7 @@ namespace Sunny.UI
                 image.SetPixel(x, y, Color.FromArgb(random.Next()));
             }
 
-            g.DrawString(code, fontex, GraphicsEx.GetBrush(foreColor), image.Width / 2 - sf.Width / 2, image.Height / 2 - sf.Height / 2);
+            g.DrawString(code, fontex, foreColor, image.Width / 2 - sf.Width / 2, image.Height / 2 - sf.Height / 2);
             return TwistImage(image, true, 3, 5);
         }
 
@@ -227,7 +227,9 @@ namespace Sunny.UI
 
             // 将位图背景填充为白色
             using Graphics graph = Graphics.FromImage(destBmp);
-            graph.FillRectangle(GraphicsEx.GetBrush(fillColor), 0, 0, destBmp.Width, destBmp.Height);
+            using var brush = new SolidBrush(fillColor);
+            graph.SetDefaultQuality();
+            graph.FillRectangle(brush, 0, 0, destBmp.Width, destBmp.Height);
             double dBaseAxisLen = bXDir ? (double)destBmp.Height : (double)destBmp.Width;
             for (int i = 0; i < destBmp.Width; i++)
             {

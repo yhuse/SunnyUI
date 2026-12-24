@@ -357,7 +357,7 @@ public partial class UIScratchCode : UIControl
             image.SetPixel(x, y, Color.FromArgb(random.Next()));
         }
 
-        g.DrawString(code, fontex, GraphicsEx.GetBrush(foreColor), image.Width / 2.0f - sf.Width / 2.0f, image.Height / 2.0f - sf.Height / 2.0f);
+        g.DrawString(code, fontex, foreColor, image.Width / 2.0f - sf.Width / 2.0f, image.Height / 2.0f - sf.Height / 2.0f);
         return image;
     }
 }

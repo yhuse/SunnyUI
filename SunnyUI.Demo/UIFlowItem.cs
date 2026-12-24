@@ -11,7 +11,7 @@ namespace Sunny.UI.Demo
 
         private void UIFlowItem_Paint(object sender, System.Windows.Forms.PaintEventArgs e)
         {
-            using SolidBrush brush = new SolidBrush(Color.Lime);
+            SolidBrush brush = new SolidBrush(Color.Lime);
             e.Graphics.SetHighQuality();
             e.Graphics.FillEllipse(brush, new Rectangle(10, 10, 20, 20));
             e.Graphics.DrawString(Text, Font, ForeColor, new Rectangle(35, 0, Width, 40), ContentAlignment.MiddleLeft);
@@ -20,6 +20,7 @@ namespace Sunny.UI.Demo
             e.Graphics.DrawLine(pen, 10, 40, Width - 20, 40);
             e.Graphics.DrawString("Hello SunnyUI !", Font, ForeColor, new Rectangle(10, 40, Width, Height - 40), ContentAlignment.MiddleLeft);
             pen.Dispose();
+            brush.Dispose();
         }
     }
 }

@@ -299,7 +299,7 @@ namespace Sunny.UI
             DrawLegend(g, Option.Legend, pen, brush);
             DrawAxis(g, pen, brush);
             DrawAxisScales(g);
-            DrawPointSymbols(g);
+            DrawPointSymbols(g, brush);
             DrawOther(g, pen, brush);
 
             if (MousePoint.InRect(DrawRect))
@@ -731,7 +731,7 @@ namespace Sunny.UI
              new Rectangle((int)wLeft, (int)wTop, (int)(wRight - wLeft), (int)(wBottom - wTop)), GraphicsUnit.Pixel);
         }
 
-        private void DrawPointSymbols(Graphics g)
+        private void DrawPointSymbols(Graphics g, SolidBrush brush)
         {
             foreach (var series in Option.Series.Values)
             {
@@ -742,8 +742,6 @@ namespace Sunny.UI
 
                 if (series.Symbol != UILinePointSymbol.None)
                 {
-                    Brush br = GraphicsEx.GetBrush(FillColor);
-                    Brush br1 = GraphicsEx.GetBrush(color);
                     using Pen pn = new Pen(color, series.SymbolLineWidth);
 
                     foreach (var p in series.Points)
@@ -755,7 +753,7 @@ namespace Sunny.UI
                         switch (series.Symbol)
                         {
                             case UILinePointSymbol.Square:
-                                g.FillRectangle(br, p.X - series.SymbolSize, p.Y - series.SymbolSize, series.SymbolSize * 2, series.SymbolSize * 2);
+                                g.FillRectangle(brush.SetColor(FillColor), p.X - series.SymbolSize, p.Y - series.SymbolSize, series.SymbolSize * 2, series.SymbolSize * 2);
                                 g.DrawRectangle(pn, p.X - series.SymbolSize, p.Y - series.SymbolSize, series.SymbolSize * 2, series.SymbolSize * 2);
                                 break;
                             case UILinePointSymbol.Diamond:
@@ -767,7 +765,7 @@ namespace Sunny.UI
                                     PointF[] pts = { pt1, pt2, pt3, pt4, pt1 };
                                     g.SetHighQuality();
                                     using GraphicsPath path = pts.Path();
-                                    g.FillPath(br, path);
+                                    g.FillPath(brush.SetColor(FillColor), path);
                                     g.DrawPath(pn, path);
                                 }
                                 break;
@@ -779,18 +777,18 @@ namespace Sunny.UI
                                     PointF[] pts = { pt1, pt2, pt3, pt1 };
                                     g.SetHighQuality();
                                     using GraphicsPath path = pts.Path();
-                                    g.FillPath(br, path);
+                                    g.FillPath(brush.SetColor(FillColor), path);
                                     g.DrawPath(pn, path);
                                 }
                                 break;
                             case UILinePointSymbol.Circle:
                                 g.SetHighQuality();
-                                g.FillEllipse(br, p.X - series.SymbolSize, p.Y - series.SymbolSize, series.SymbolSize * 2, series.SymbolSize * 2);
+                                g.FillEllipse(brush.SetColor(FillColor), p.X - series.SymbolSize, p.Y - series.SymbolSize, series.SymbolSize * 2, series.SymbolSize * 2);
                                 g.DrawEllipse(pn, p.X - series.SymbolSize, p.Y - series.SymbolSize, series.SymbolSize * 2, series.SymbolSize * 2);
                                 break;
                             case UILinePointSymbol.Round:
                                 g.SetHighQuality();
-                                g.FillEllipse(br1, p.X - series.SymbolSize, p.Y - series.SymbolSize, series.SymbolSize * 2, series.SymbolSize * 2);
+                                g.FillEllipse(brush.SetColor(color), p.X - series.SymbolSize, p.Y - series.SymbolSize, series.SymbolSize * 2, series.SymbolSize * 2);
                                 break;
                             case UILinePointSymbol.Plus:
                                 g.DrawLine(pn, p.X - series.SymbolSize, p.Y, p.X + series.SymbolSize, p.Y);
