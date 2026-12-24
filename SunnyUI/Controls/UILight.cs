@@ -203,7 +203,8 @@ namespace Sunny.UI
             if (Shape == UIShape.Square)
             {
                 if (Radius != 0) Radius = 0;
-                g.FillRoundRectangle(color, 2, 2, ShowSize - 4, ShowSize - 4, 5);
+                g.SetHighQuality();
+                g.FillRoundRectangle(brush.SetColor(color), 2, 2, ShowSize - 4, ShowSize - 4, 5);
 
                 if (ShowCenterColor)
                 {

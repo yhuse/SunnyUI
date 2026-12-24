@@ -447,8 +447,7 @@ namespace Sunny.UI
         /// <summary>
         /// 绘制图表参数
         /// </summary>
-        /// <param name="g">绘制图面</param>
-        protected override void DrawOption(Graphics g)
+        protected override void DrawOption(Graphics g, Pen pen, SolidBrush brush)
         {
             if (Option == null) return;
             if (!NeedDraw) return;
@@ -460,7 +459,7 @@ namespace Sunny.UI
             DrawTitle(g, Option.Title);
             if (Option.ToolTip != null && Option.ToolTip.AxisPointer.Type == UIAxisPointerType.Line) DrawToolTip(g);
 
-            DrawLegend(g, Option.Legend);
+            DrawLegend(g, Option.Legend, pen, brush);
             DrawAxisScales(g);
         }
 

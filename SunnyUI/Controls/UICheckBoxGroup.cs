@@ -221,6 +221,9 @@ namespace Sunny.UI
             int startX = StartPos.X;
             int startY = TitleTop + StartPos.Y;
 
+            using Pen pen = new Pen(UIColor.White);
+            using SolidBrush brush = new SolidBrush(UIColor.Blue);
+
             for (int i = 0; i < Items.Count; i++)
             {
                 string text = Items[i].ToString();
@@ -236,9 +239,10 @@ namespace Sunny.UI
                 left = rect.Left + 6;
                 Color color = Enabled ? checkBoxColor : foreDisableColor;
 
+                e.Graphics.SetHighQuality();
                 if (this[i])
                 {
-                    e.Graphics.FillRoundRectangle(color, new Rectangle((int)left, (int)top, ImageSize, ImageSize), 1);
+                    e.Graphics.FillRoundRectangle(brush.SetColor(color), new Rectangle((int)left, (int)top, ImageSize, ImageSize), 1);
                     color = BackColor.IsValid() ? BackColor : Color.White;
                     Point pt2 = new Point((int)(left + ImageSize * 2 / 5.0f), (int)(top + ImageSize * 3 / 4.0f) - (ImageSize.Div(10)));
                     Point pt1 = new Point((int)left + 2 + ImageSize.Div(10), pt2.Y - (pt2.X - 2 - ImageSize.Div(10) - (int)left));
@@ -246,15 +250,13 @@ namespace Sunny.UI
 
                     PointF[] CheckMarkLine = { pt1, pt2, pt3 };
                     using Pen pn = new Pen(color, 2);
-                    e.Graphics.SetHighQuality();
                     e.Graphics.DrawLines(pn, CheckMarkLine);
-                    e.Graphics.SetDefaultQuality();
                 }
                 else
                 {
-                    Pen pn = GraphicsEx.GetPen(color);
-                    e.Graphics.DrawRoundRectangle(pn, new Rectangle((int)left + 1, (int)top + 1, ImageSize - 2, ImageSize - 2), 1);
-                    e.Graphics.DrawRectangle(pn, new Rectangle((int)left + 2, (int)top + 2, ImageSize - 4, ImageSize - 4));
+                    pen.SetColor(color);
+                    e.Graphics.DrawRoundRectangle(pen, new Rectangle((int)left + 1, (int)top + 1, ImageSize - 2, ImageSize - 2), 1);
+                    e.Graphics.DrawRectangle(pen, new Rectangle((int)left + 2, (int)top + 2, ImageSize - 4, ImageSize - 4));
                 }
 
                 e.Graphics.DrawString(text, Font, ForeColor, rect, ContentAlignment.MiddleLeft, ImageSize + 10, 0);

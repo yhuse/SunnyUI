@@ -86,7 +86,9 @@ namespace Sunny.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
-            e.Graphics.FillRoundRectangle(fillColor2, (int)dz + 1, 1, sliderWidth, Height - 3, Radius);
+
+            using SolidBrush brush = new SolidBrush(fillColor2);
+            e.Graphics.FillRoundRectangle(brush, (int)dz + 1, 1, sliderWidth, Height - 3, Radius);
         }
 
         //d是度数，不是弧度

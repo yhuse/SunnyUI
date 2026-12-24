@@ -332,7 +332,9 @@ public partial class UIScratchCode : UIControl
 
         //图片背景色
         g.Clear(fillColor);
-        g.DrawRoundRectangle(rectColor, new Rectangle(0, 0, image.Width - 1, image.Height - 1), Radius);
+        using Pen pen = new Pen(rectColor);
+        g.SetHighQuality();
+        g.DrawRoundRectangle(pen, new Rectangle(0, 0, image.Width - 1, image.Height - 1), Radius);
 
         //画图片背景线
         for (int i = 0; i < 5; i++)

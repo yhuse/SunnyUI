@@ -189,9 +189,11 @@ namespace Sunny.UI
             g.Clear(Color.Transparent);
             Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
 
+            using Pen pen = new Pen(rectColor);
+            using SolidBrush brush = new SolidBrush(fillColor2);
             g.SetHighQuality();
-            g.FillRoundRectangle(fillColor2, rect, Radius);
-            g.DrawRoundRectangle(rectColor, rect, Radius);
+            g.FillRoundRectangle(brush, rect, Radius);
+            g.DrawRoundRectangle(pen, rect, Radius);
             if (ShowValue && canShow)
             {
                 DrawString(g, processText, Font, foreSelectedColor, Size, Padding, TextAlign);

@@ -209,6 +209,8 @@ namespace Sunny.UI
             Rectangle rect;
             Color[] colors;
             Point pt1, pt2, pt3, pt4;
+            using Pen pen = new Pen(UIColor.White);
+            using SolidBrush brush = new SolidBrush(UIColor.Blue);
 
             switch (direction)
             {
@@ -262,7 +264,9 @@ namespace Sunny.UI
                     pt2 = new Point(Width - pipeSize - 8 + 2, Height / 2 - 5 - 5);
                     pt3 = new Point(Width - pipeSize - 8 + 2, Height / 2 + 4 + 5);
                     pt4 = new Point(Width - pipeSize - 8 - 7, Height / 2 + 4);
-                    e.Graphics.FillPolygon(rectColor, new PointF[] { pt1, pt2, pt3, pt4, pt1 });
+
+                    e.Graphics.SetHighQuality();
+                    e.Graphics.FillPolygon(brush.SetColor(rectColor), new PointF[] { pt1, pt2, pt3, pt4, pt1 });
 
                     break;
                 case UIValveDirection.Bottom:
@@ -315,7 +319,9 @@ namespace Sunny.UI
                     pt2 = new Point(Width / 2 - 5 - 5, pipeSize + 8 - 2);
                     pt3 = new Point(Width / 2 + 4 + 5, pipeSize + 8 - 2);
                     pt4 = new Point(Width / 2 + 4, pipeSize + 8 + 7);
-                    e.Graphics.FillPolygon(rectColor, new PointF[] { pt1, pt2, pt3, pt4, pt1 });
+
+                    e.Graphics.SetHighQuality();
+                    e.Graphics.FillPolygon(brush.SetColor(rectColor), new PointF[] { pt1, pt2, pt3, pt4, pt1 });
                     break;
                 case UIValveDirection.Right:
                     using (Bitmap bmp = new Bitmap(Width, Height))
@@ -367,7 +373,8 @@ namespace Sunny.UI
                     pt2 = new Point(pipeSize + 8 - 2, Height / 2 - 5 - 5);
                     pt3 = new Point(pipeSize + 8 - 2, Height / 2 + 4 + 5);
                     pt4 = new Point(pipeSize + 8 + 7, Height / 2 + 4);
-                    e.Graphics.FillPolygon(rectColor, new PointF[] { pt1, pt2, pt3, pt4, pt1 });
+                    e.Graphics.SetHighQuality();
+                    e.Graphics.FillPolygon(brush.SetColor(rectColor), new PointF[] { pt1, pt2, pt3, pt4, pt1 });
                     break;
                 case UIValveDirection.Top:
                     using (Bitmap bmp = new Bitmap(Width, Height))
@@ -419,7 +426,8 @@ namespace Sunny.UI
                     pt2 = new Point(Width / 2 - 5 - 5, Height - pipeSize - 8 + 2);
                     pt3 = new Point(Width / 2 + 4 + 5, Height - pipeSize - 8 + 2);
                     pt4 = new Point(Width / 2 + 4, Height - pipeSize - 8 - 7);
-                    e.Graphics.FillPolygon(rectColor, new PointF[] { pt1, pt2, pt3, pt4, pt1 });
+                    e.Graphics.SetHighQuality();
+                    e.Graphics.FillPolygon(brush.SetColor(rectColor), new PointF[] { pt1, pt2, pt3, pt4, pt1 });
                     break;
             }
         }

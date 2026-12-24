@@ -190,12 +190,15 @@ namespace Sunny.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             e.Graphics.Clear(fillColor);
+            using Pen pen = new Pen(UIColor.White);
+            using SolidBrush brush = new SolidBrush(UIColor.Blue);
+
             DrawUpDownArrow(e.Graphics, left_state, GetUpRect(), true);
             DrawUpDownArrow(e.Graphics, right_state, GetDownRect(), false);
-            DrawValueBar(e.Graphics, value_state);
+            DrawValueBar(e.Graphics, value_state, brush);
         }
 
-        private void DrawValueBar(Graphics g, DrawItemState state)
+        private void DrawValueBar(Graphics g, DrawItemState state, SolidBrush brush)
         {
             var rect = GetValueRect();
 
@@ -225,7 +228,7 @@ namespace Sunny.UI
             }
 
             g.SetHighQuality();
-            g.FillRoundRectangle(clr, rect, 5);
+            g.FillRoundRectangle(brush.SetColor(clr), rect, 5);
             g.SetDefaultQuality();
         }
 

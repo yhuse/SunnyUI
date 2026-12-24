@@ -99,13 +99,12 @@ namespace Sunny.UI
         /// <summary>
         /// 绘制图表参数
         /// </summary>
-        /// <param name="g">绘制图面</param>
-        protected override void DrawOption(Graphics g)
+        protected override void DrawOption(Graphics g, Pen pen, SolidBrush brush)
         {
             if (Option == null) return;
             DrawTitle(g, Option.Title);
             DrawSeries(g, Option.Series);
-            DrawLegend(g, Option.Legend);
+            DrawLegend(g, Option.Legend, pen, brush);
         }
 
         /// <summary>

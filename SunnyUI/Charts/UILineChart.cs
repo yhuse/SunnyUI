@@ -271,8 +271,7 @@ namespace Sunny.UI
         /// <summary>
         /// 绘制图表参数
         /// </summary>
-        /// <param name="g">绘制图面</param>
-        protected override void DrawOption(Graphics g)
+        protected override void DrawOption(Graphics g, Pen pen, SolidBrush brush)
         {
             if (Option == null) return;
             if (!NeedDraw) return;
@@ -297,8 +296,8 @@ namespace Sunny.UI
 
             DrawTitle(g, Option.Title);
             DrawSeries(g);
-            DrawLegend(g, Option.Legend);
-            DrawAxis(g);
+            DrawLegend(g, Option.Legend, pen, brush);
+            DrawAxis(g, pen, brush);
             DrawAxisScales(g);
             DrawPointSymbols(g);
             DrawOther(g);
@@ -321,7 +320,7 @@ namespace Sunny.UI
             }
         }
 
-        private void DrawAxis(Graphics g)
+        private void DrawAxis(Graphics g, Pen pen, SolidBrush brush)
         {
             if (Option.Grid.LeftShow)
                 g.DrawLine(ForeColor, Option.Grid.Left, Option.Grid.Top, Option.Grid.Left, Height - Option.Grid.Bottom);
@@ -355,7 +354,8 @@ namespace Sunny.UI
                 g.DrawLine(ForeColor, Option.Grid.Left, Height - Option.Grid.Bottom, pt1.X, pt1.Y);
                 Point pt2 = new Point(pt1.X - 10, pt1.Y - 4);
                 Point pt3 = new Point(pt1.X - 10, pt1.Y + 4);
-                g.FillPolygon(ForeColor, new PointF[] { pt1, pt2, pt3 });
+                g.SetHighQuality();
+                g.FillPolygon(brush.SetColor(ForeColor), new PointF[] { pt1, pt2, pt3 });
 
                 if (Option.XAxis.Unit.IsValid())
                 {
@@ -369,7 +369,8 @@ namespace Sunny.UI
                 g.DrawLine(ForeColor, pt1.X, pt1.Y, Option.Grid.Left, Height - Option.Grid.Bottom);
                 Point pt2 = new Point(pt1.X - 4, pt1.Y + 10);
                 Point pt3 = new Point(pt1.X + 4, pt1.Y + 10);
-                g.FillPolygon(ForeColor, new PointF[] { pt1, pt2, pt3 });
+                g.SetHighQuality();
+                g.FillPolygon(brush.SetColor(ForeColor), new PointF[] { pt1, pt2, pt3 });
 
                 if (Option.YAxis.Unit.IsValid())
                 {
@@ -383,7 +384,8 @@ namespace Sunny.UI
                 g.DrawLine(ForeColor, pt1.X, pt1.Y, Width - Option.Grid.Right, Height - Option.Grid.Bottom);
                 Point pt2 = new Point(pt1.X - 4, pt1.Y + 10);
                 Point pt3 = new Point(pt1.X + 4, pt1.Y + 10);
-                g.FillPolygon(ForeColor, new PointF[] { pt1, pt2, pt3 });
+                g.SetHighQuality();
+                g.FillPolygon(brush.SetColor(ForeColor), new PointF[] { pt1, pt2, pt3 });
 
                 if (Option.Y2Axis.Unit.IsValid())
                 {

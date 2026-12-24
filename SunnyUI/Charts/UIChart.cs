@@ -187,10 +187,13 @@ namespace Sunny.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
-            DrawOption(e.Graphics);
+
+            using Pen pen = new Pen(UIColor.White);
+            using SolidBrush brush = new SolidBrush(UIColor.Blue);
+            DrawOption(e.Graphics, pen, brush);
         }
 
-        protected virtual void DrawOption(Graphics g)
+        protected virtual void DrawOption(Graphics g, Pen pen, SolidBrush brush)
         {
         }
 
@@ -232,7 +235,7 @@ namespace Sunny.UI
                 (StringAlignment)((int)title.Left), (StringAlignment)((int)title.Top), 0, title.Top == UITopAlignment.Bottom ? -sf.Height : sf.Height);
         }
 
-        protected void DrawLegend(Graphics g, UILegend legend)
+        protected void DrawLegend(Graphics g, UILegend legend, Pen pen, SolidBrush brush)
         {
             if (legend == null) return;
 
@@ -292,7 +295,11 @@ namespace Sunny.UI
                 if (legend.Orient == UIOrient.Horizontal)
                 {
                     if (legend.Style == UILegendStyle.Rectangle)
-                        g.FillRoundRectangle(color, (int)startLeft, (int)top + 1, 18, (int)oneHeight - 2, 5);
+                    {
+                        g.SetHighQuality();
+                        g.FillRoundRectangle(brush.SetColor(color), (int)startLeft, (int)top + 1, 18,
+                            (int)oneHeight - 2, 5);
+                    }
                     if (legend.Style == UILegendStyle.Line)
                         g.DrawLine(color, startLeft, top + oneHeight / 2, startLeft + 18, top + oneHeight / 2);
 
@@ -304,7 +311,11 @@ namespace Sunny.UI
                 if (legend.Orient == UIOrient.Vertical)
                 {
                     if (legend.Style == UILegendStyle.Rectangle)
-                        g.FillRoundRectangle(color, (int)left, (int)startTop + 1, 18, (int)oneHeight - 2, 5);
+                    {
+                        g.SetHighQuality();
+                        g.FillRoundRectangle(brush.SetColor(color), (int)left, (int)startTop + 1, 18,
+                            (int)oneHeight - 2, 5);
+                    }
                     if (legend.Style == UILegendStyle.Line)
                         g.DrawLine(color, left, startTop, left + 18, startTop + oneHeight / 2);
 
