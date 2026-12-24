@@ -366,6 +366,7 @@ namespace Sunny.UI
 
             // 绘制背景色
             e.Graphics.Clear(TabBackColor);
+            using var brush = new SolidBrush(TabBackColor);
             for (int index = 0; index <= TabCount - 1; index++)
             {
                 Rectangle TabRect = new Rectangle(GetTabRect(index).Location.X - 2, GetTabRect(index).Location.Y - 2, base.ItemSize.Height + 4, base.ItemSize.Width);
@@ -378,11 +379,12 @@ namespace Sunny.UI
 
                 if (index == SelectedIndex)
                 {
+                    e.Graphics.SetDefaultQuality();
                     // 绘制Tab选中背景色
-                    e.Graphics.FillRectangle(TabSelectedColor, TabRect.X, TabRect.Y, TabRect.Width, TabRect.Height + 4);
+                    e.Graphics.FillRectangle(brush.SetColor(TabSelectedColor), TabRect.X, TabRect.Y, TabRect.Width, TabRect.Height + 4);
 
                     // 绘制Tab选中高亮
-                    e.Graphics.FillRectangle(TabSelectedHighColor, TabRect.X, TabRect.Y, 4, TabRect.Height + 3);
+                    e.Graphics.FillRectangle(brush.SetColor(TabSelectedHighColor), TabRect.X, TabRect.Y, 4, TabRect.Height + 3);
                 }
 
                 // 绘制标题

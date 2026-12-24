@@ -139,12 +139,14 @@ namespace Sunny.UI
                 if (Height != height) Height = height;
             }
 
+            using var brush = new SolidBrush(MarkColor);
+            e.Graphics.SetDefaultQuality();
             switch (markPos)
             {
-                case UIMarkPos.Left: e.Graphics.FillRectangle(MarkColor, 0, 0, MarkSize, Height); break;
-                case UIMarkPos.Right: e.Graphics.FillRectangle(MarkColor, Width - MarkSize, 0, MarkSize, Height); break;
-                case UIMarkPos.Top: e.Graphics.FillRectangle(MarkColor, 0, 0, Width, MarkSize); break;
-                case UIMarkPos.Bottom: e.Graphics.FillRectangle(MarkColor, 0, Height - MarkSize, Width, MarkSize); break;
+                case UIMarkPos.Left: e.Graphics.FillRectangle(brush, 0, 0, MarkSize, Height); break;
+                case UIMarkPos.Right: e.Graphics.FillRectangle(brush, Width - MarkSize, 0, MarkSize, Height); break;
+                case UIMarkPos.Top: e.Graphics.FillRectangle(brush, 0, 0, Width, MarkSize); break;
+                case UIMarkPos.Bottom: e.Graphics.FillRectangle(brush, 0, Height - MarkSize, Width, MarkSize); break;
             }
         }
     }

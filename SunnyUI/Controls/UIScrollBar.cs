@@ -267,7 +267,9 @@ namespace Sunny.UI
                 clr_arrow = fillPressColor;
             }
 
-            g.FillRectangle(fillColor, rect);
+            g.SetDefaultQuality();
+            using var brush = new SolidBrush(fillColor);
+            g.FillRectangle(brush, rect);
             g.SetHighQuality();
             using var pen = new Pen(clr_arrow, 2);
             Point pt1, pt2, pt3;

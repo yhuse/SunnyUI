@@ -462,6 +462,7 @@ namespace Sunny.UI
                     break;
             }
 
+            using var brush = new SolidBrush(MenuHoverColor);
             for (int i = 0; i < Nodes.Count; i++)
             {
                 Rectangle rect = new Rectangle(NodeX + i * NodeSize.Width, NodeY, NodeSize.Width, NodeSize.Height);
@@ -481,16 +482,20 @@ namespace Sunny.UI
                 SizeF sf = TextRenderer.MeasureText(node.Text, Font);
                 Color textColor = ForeColor;
 
+
                 if (i == ActiveIndex)
                 {
                     if (radius == 0)
                     {
-                        e.Graphics.FillRectangle(MenuHoverColor, rect);
+                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.FillRectangle(brush.SetColor(MenuHoverColor), rect);
                     }
                     else
                     {
+                        e.Graphics.SetHighQuality();
                         using var path = rect.CreateRoundedRectanglePath(Radius, UICornerRadiusSides.LeftTop | UICornerRadiusSides.RightTop);
-                        e.Graphics.FillPath(MenuHoverColor, path);
+                        e.Graphics.FillPath(brush.SetColor(MenuHoverColor), path);
+                        e.Graphics.SetDefaultQuality();
                     }
 
                     textColor = SelectedForeColor;
@@ -502,18 +507,22 @@ namespace Sunny.UI
                     {
                         if (radius == 0)
                         {
-                            e.Graphics.FillRectangle(MenuSelectedColor, rect.X, Height - NodeSize.Height, rect.Width, NodeSize.Height);
+                            e.Graphics.SetDefaultQuality();
+                            e.Graphics.FillRectangle(brush.SetColor(MenuSelectedColor), rect.X, Height - NodeSize.Height, rect.Width, NodeSize.Height);
                         }
                         else
                         {
+                            e.Graphics.SetHighQuality();
                             using var path = new Rectangle(rect.X, Height - NodeSize.Height, rect.Width, NodeSize.Height).CreateRoundedRectanglePath(Radius, UICornerRadiusSides.LeftTop | UICornerRadiusSides.RightTop);
-                            e.Graphics.FillPath(MenuSelectedColor, path);
+                            e.Graphics.FillPath(brush.SetColor(MenuSelectedColor), path);
+                            e.Graphics.SetDefaultQuality();
                         }
                     }
 
                     if (!NavBarMenu.Visible && SelectedHighColorSize > 0)
                     {
-                        e.Graphics.FillRectangle(SelectedHighColor, rect.X, Height - SelectedHighColorSize, rect.Width, SelectedHighColorSize);
+                        e.Graphics.SetDefaultQuality();
+                        e.Graphics.FillRectangle(brush.SetColor(SelectedHighColor), rect.X, Height - SelectedHighColorSize, rect.Width, SelectedHighColorSize);
                     }
 
                     textColor = SelectedForeColor;

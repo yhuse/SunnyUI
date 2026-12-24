@@ -827,11 +827,13 @@ namespace Sunny.UI
                 Color backColor = isSelected ? ItemSelectBackColor : BackColor;
                 Color foreColor = isSelected ? ItemSelectForeColor : ForeColor;
                 Rectangle rect = new Rectangle(e.Bounds.X, e.Bounds.Y, e.Bounds.Width - 1, e.Bounds.Height - 1);
+                using var brush = new SolidBrush(BackColor);
+                e.Graphics.SetDefaultQuality();
 
                 if (!otherState)
                 {
-                    e.Graphics.FillRectangle(BackColor, e.Bounds);
-                    e.Graphics.FillRectangle(backColor, rect);
+                    e.Graphics.FillRectangle(brush, e.Bounds);
+                    e.Graphics.FillRectangle(brush.SetColor(backColor), rect);
                 }
                 else
                 {
@@ -847,8 +849,8 @@ namespace Sunny.UI
                         foreColor = ForeColor;
                     }
 
-                    e.Graphics.FillRectangle(BackColor, e.Bounds);
-                    e.Graphics.FillRectangle(backColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(BackColor), e.Bounds);
+                    e.Graphics.FillRectangle(brush.SetColor(backColor), rect);
                 }
 
                 Graphics g = e.Graphics;

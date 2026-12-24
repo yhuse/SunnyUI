@@ -163,7 +163,9 @@ namespace Sunny.UI
             TextRenderer.DrawText(e.Graphics, Message, Font, textRect, ForeColor,
                 TextFormatFlags.WordBreak | TextFormatFlags.TextBoxControl);
 
-            e.Graphics.FillRectangle(Color, new RectangleF(0, Height - 76, Width, 76));
+            using var brush = new SolidBrush(Color);
+            e.Graphics.SetDefaultQuality();
+            e.Graphics.FillRectangle(brush, new RectangleF(0, Height - 76, Width, 76));
             e.Graphics.DrawFontImage(Symbol, 72, SymbolColor, new RectangleF(28, 62, 64, 64));
         }
 

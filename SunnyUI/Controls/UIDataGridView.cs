@@ -522,17 +522,18 @@ namespace Sunny.UI
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
-
+            using var pen = new Pen(GridColor);
             if (BorderStyle == BorderStyle.FixedSingle)
             {
                 Color color = RectColor;
                 color = Enabled ? color : UIDisableColor.Fill;
-                e.Graphics.DrawRectangle(color, new Rectangle(0, 0, Width - 1, Height - 1));
+                e.Graphics.SetDefaultQuality();
+                e.Graphics.DrawRectangle(pen.SetColor(color), new Rectangle(0, 0, Width - 1, Height - 1));
             }
 
             if (isLightMode)
             {
-                using var pen = new Pen(GridColor);
+                pen.SetColor(GridColor);
                 e.Graphics.SetDefaultQuality();
                 e.Graphics.DrawLine(pen, 0, ColumnHeadersHeight - 1, Width, ColumnHeadersHeight - 1);
             }

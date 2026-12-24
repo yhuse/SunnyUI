@@ -332,10 +332,12 @@ namespace Sunny.UI
             Rectangle rect = new Rectangle(e.Bounds.X, e.Bounds.Y, e.Bounds.Width - 1, e.Bounds.Height - 1);
             string showText = DisplayMember.IsNullOrEmpty() ? Items[e.Index].ToString() : GetItemText(Items[e.Index]);
 
+            e.Graphics.SetDefaultQuality();
+            using var brush = new SolidBrush(BackColor);
             if (!otherState)
             {
-                e.Graphics.FillRectangle(BackColor, e.Bounds);
-                e.Graphics.FillRectangle(backColor, rect);
+                e.Graphics.FillRectangle(brush, e.Bounds);
+                e.Graphics.FillRectangle(brush.SetColor(backColor), rect);
                 e.Graphics.DrawString(showText, e.Font, foreColor, e.Bounds, textAlignment, StringAlignment.Center);
             }
             else
@@ -352,8 +354,8 @@ namespace Sunny.UI
                     foreColor = ForeColor;
                 }
 
-                e.Graphics.FillRectangle(BackColor, e.Bounds);
-                e.Graphics.FillRectangle(backColor, rect);
+                e.Graphics.FillRectangle(brush.SetColor(BackColor), e.Bounds);
+                e.Graphics.FillRectangle(brush.SetColor(backColor), rect);
                 e.Graphics.DrawString(showText, e.Font, foreColor, e.Bounds, textAlignment, StringAlignment.Center);
             }
 

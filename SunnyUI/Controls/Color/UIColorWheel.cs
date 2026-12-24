@@ -148,7 +148,10 @@ namespace Sunny.UI
             }
 
             e.Graphics.FillPie(m_brush, UIColorUtil.Rect(wheelRectangle), 0, 360);
-            e.Graphics.DrawEllipse(BackColor, wheelRectangle);
+            using var pen = new Pen(BackColor);
+            e.Graphics.Smooth(true);
+            e.Graphics.DrawEllipse(pen, wheelRectangle);
+            e.Graphics.Smooth(false);
 
             DrawColorSelector(e.Graphics);
 

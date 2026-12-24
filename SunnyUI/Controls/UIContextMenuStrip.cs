@@ -208,21 +208,22 @@ namespace Sunny.UI
             Rectangle textRect = new Rectangle(e.TextRectangle.Left, e.Item.ContentRectangle.Top, e.TextRectangle.Width, e.Item.ContentRectangle.Height);
             ToolStripMenuItem stripItem = (ToolStripMenuItem)e.Item;
             Rectangle backRect = new Rectangle(e.Item.Bounds.Left + 2, e.Item.Bounds.Top - 2, e.Item.Bounds.Width - 4, e.Item.Bounds.Height);
-
+            using var brush = new SolidBrush(ColorTable.MenuItemSelected);
+            e.Graphics.SetDefaultQuality();
             if (e.Item.Enabled)
             {
                 if (e.Item.Selected)
                 {
-                    e.Graphics.FillRectangle(ColorTable.MenuItemSelected, backRect);
+                    e.Graphics.FillRectangle(brush.SetColor(ColorTable.MenuItemSelected), backRect);
                 }
                 else
                 {
-                    e.Graphics.FillRectangle(ColorTable.ImageMarginGradientBegin, backRect);
+                    e.Graphics.FillRectangle(brush.SetColor(ColorTable.ImageMarginGradientBegin), backRect);
                 }
             }
             else
             {
-                e.Graphics.FillRectangle(ColorTable.ImageMarginGradientBegin, backRect);
+                e.Graphics.FillRectangle(brush.SetColor(ColorTable.ImageMarginGradientBegin), backRect);
             }
 
             Color textColor = e.TextColor;

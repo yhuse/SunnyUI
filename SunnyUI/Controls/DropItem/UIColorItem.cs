@@ -65,9 +65,9 @@ namespace Sunny.UI
             btnOK = new UISymbolButton();
             btnCancel = new UISymbolButton();
             SuspendLayout();
-            // 
+            //
             // m_colorTable
-            // 
+            //
             m_colorTable.BackColor = Color.Transparent;
             m_colorTable.Colors = new Color[]
     {
@@ -227,9 +227,9 @@ namespace Sunny.UI
             m_colorTable.TextAlign = ContentAlignment.MiddleLeft;
             m_colorTable.TextAngle = 0F;
             m_colorTable.SelectedIndexChanged += m_colorTable_SelectedIndexChanged;
-            // 
+            //
             // m_colorSample
-            // 
+            //
             m_colorSample.FrameColor = Color.FromArgb(80, 160, 255);
             m_colorSample.Location = new Point(10, 163);
             m_colorSample.Name = "m_colorSample";
@@ -241,9 +241,9 @@ namespace Sunny.UI
             m_colorSample.TextAlign = ContentAlignment.MiddleLeft;
             m_colorSample.TextAngle = 0F;
             m_colorSample.Paint += m_colorSample_Paint;
-            // 
+            //
             // edtA
-            // 
+            //
             edtA.Cursor = System.Windows.Forms.Cursors.IBeam;
             edtA.Font = new Font("宋体", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 134);
             edtA.Location = new Point(29, 197);
@@ -262,9 +262,9 @@ namespace Sunny.UI
             edtA.Type = UITextBox.UIEditType.Integer;
             edtA.Watermark = "";
             edtA.LostFocus += edtA_TextChanged;
-            // 
+            //
             // edtR
-            // 
+            //
             edtR.Cursor = System.Windows.Forms.Cursors.IBeam;
             edtR.Font = new Font("宋体", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 134);
             edtR.Location = new Point(93, 197);
@@ -283,9 +283,9 @@ namespace Sunny.UI
             edtR.Type = UITextBox.UIEditType.Integer;
             edtR.Watermark = "";
             edtR.LostFocus += edtR_TextChanged;
-            // 
+            //
             // edtG
-            // 
+            //
             edtG.Cursor = System.Windows.Forms.Cursors.IBeam;
             edtG.Font = new Font("宋体", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 134);
             edtG.Location = new Point(158, 197);
@@ -304,9 +304,9 @@ namespace Sunny.UI
             edtG.Type = UITextBox.UIEditType.Integer;
             edtG.Watermark = "";
             edtG.LostFocus += edtG_TextChanged;
-            // 
+            //
             // edtB
-            // 
+            //
             edtB.Cursor = System.Windows.Forms.Cursors.IBeam;
             edtB.Font = new Font("宋体", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 134);
             edtB.Location = new Point(222, 197);
@@ -325,9 +325,9 @@ namespace Sunny.UI
             edtB.Type = UITextBox.UIEditType.Integer;
             edtB.Watermark = "";
             edtB.LostFocus += edtB_TextChanged;
-            // 
+            //
             // lblA
-            // 
+            //
             lblA.AutoSize = true;
             lblA.BackColor = Color.Transparent;
             lblA.Font = new Font("宋体", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 134);
@@ -339,9 +339,9 @@ namespace Sunny.UI
             lblA.TabIndex = 6;
             lblA.Text = "A";
             lblA.TextAlign = ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblR
-            // 
+            //
             lblR.AutoSize = true;
             lblR.BackColor = Color.Transparent;
             lblR.Font = new Font("宋体", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 134);
@@ -353,9 +353,9 @@ namespace Sunny.UI
             lblR.TabIndex = 7;
             lblR.Text = "R";
             lblR.TextAlign = ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblG
-            // 
+            //
             lblG.AutoSize = true;
             lblG.BackColor = Color.Transparent;
             lblG.Font = new Font("宋体", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 134);
@@ -367,9 +367,9 @@ namespace Sunny.UI
             lblG.TabIndex = 8;
             lblG.Text = "G";
             lblG.TextAlign = ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblB
-            // 
+            //
             lblB.AutoSize = true;
             lblB.BackColor = Color.Transparent;
             lblB.Font = new Font("宋体", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 134);
@@ -381,9 +381,9 @@ namespace Sunny.UI
             lblB.TabIndex = 9;
             lblB.Text = "B";
             lblB.TextAlign = ContentAlignment.MiddleLeft;
-            // 
+            //
             // m_colorWheel
-            // 
+            //
             m_colorWheel.BackColor = Color.Transparent;
             m_colorWheel.FrameColor = Color.FromArgb(80, 160, 255);
             m_colorWheel.Location = new Point(269, 8);
@@ -394,9 +394,9 @@ namespace Sunny.UI
             m_colorWheel.TabIndex = 10;
             m_colorWheel.Text = "colorWheel1";
             m_colorWheel.SelectedColorChanged += m_colorWheel_SelectedColorChanged;
-            // 
+            //
             // m_colorBar
-            // 
+            //
             m_colorBar.BackColor = Color.Transparent;
             m_colorBar.BarPadding = new System.Windows.Forms.Padding(12, 5, 32, 10);
             m_colorBar.Color1 = Color.Black;
@@ -419,9 +419,9 @@ namespace Sunny.UI
             m_colorBar.TextAngle = 270F;
             m_colorBar.ValueOrientation = ColorSlider.eValueOrientation.MaxToMin;
             m_colorBar.SelectedValueChanged += m_colorBar_SelectedValueChanged;
-            // 
+            //
             // m_opacitySlider
-            // 
+            //
             m_opacitySlider.BackColor = Color.Transparent;
             m_opacitySlider.BarPadding = new System.Windows.Forms.Padding(60, 12, 80, 25);
             m_opacitySlider.Color1 = Color.White;
@@ -445,9 +445,9 @@ namespace Sunny.UI
             m_opacitySlider.TextAngle = 0F;
             m_opacitySlider.ValueOrientation = ColorSlider.eValueOrientation.MinToMax;
             m_opacitySlider.SelectedValueChanged += m_opacitySlider_SelectedValueChanged;
-            // 
+            //
             // btnOK
-            // 
+            //
             btnOK.Cursor = System.Windows.Forms.Cursors.Hand;
             btnOK.Font = new Font("宋体", 12F);
             btnOK.Location = new Point(269, 197);
@@ -462,9 +462,9 @@ namespace Sunny.UI
             btnOK.Text = "确定";
             btnOK.TipsFont = new Font("宋体", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
             btnOK.Click += btnOK_Click;
-            // 
+            //
             // btnCancel
-            // 
+            //
             btnCancel.Cursor = System.Windows.Forms.Cursors.Hand;
             btnCancel.Font = new Font("宋体", 12F);
             btnCancel.Location = new Point(372, 197);
@@ -480,9 +480,9 @@ namespace Sunny.UI
             btnCancel.Text = "取消";
             btnCancel.TipsFont = new Font("宋体", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
             btnCancel.Click += btnCancel_Click;
-            // 
+            //
             // UIColorItem
-            // 
+            //
             Controls.Add(btnCancel);
             Controls.Add(btnOK);
             Controls.Add(m_opacitySlider);
@@ -602,13 +602,15 @@ namespace Sunny.UI
             r.Width /= 2;
 
             Color c = Color.FromArgb((int)Math.Floor(255f * m_opacity), m_selectedColor);
-            e.Graphics.FillRectangle(c, r);
+            using var brush = new SolidBrush(c);
+            e.Graphics.SetDefaultQuality();
+            e.Graphics.FillRectangle(brush, r);
 
             r.X += r.Width;
 
-            e.Graphics.FillRectangle(Color.White, r);
+            e.Graphics.FillRectangle(brush.SetColor(Color.White), r);
             c = Color.FromArgb(255, m_selectedColor);
-            e.Graphics.FillRectangle(c, r);
+            e.Graphics.FillRectangle(brush.SetColor(c), r);
         }
 
         /// <summary>

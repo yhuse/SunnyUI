@@ -103,7 +103,7 @@ namespace Sunny.UI
         {
             if (Option == null) return;
             DrawTitle(g, Option.Title);
-            DrawSeries(g, Option.Series, brush);
+            DrawSeries(g, Option.Series, pen, brush);
             DrawLegend(g, Option.Legend, pen, brush);
         }
 
@@ -158,7 +158,7 @@ namespace Sunny.UI
             }
         }
 
-        private void DrawSeries(Graphics g, List<UIDoughnutSeries> series, SolidBrush brush)
+        private void DrawSeries(Graphics g, List<UIDoughnutSeries> series, Pen pen, SolidBrush brush)
         {
             if (series == null || series.Count == 0) return;
             using var TempFont = Font.DPIScaleFont(UIStyles.DefaultSubFontSize);
@@ -176,8 +176,10 @@ namespace Sunny.UI
                 if (all.IsZero())
                 {
                     Angle angle = Angles[pieIndex][0];
-                    g.DrawEllipse(rectColor, new RectangleF(angle.Center.X - angle.Inner, angle.Center.Y - angle.Inner, angle.Inner * 2, angle.Inner * 2));
-                    g.DrawEllipse(rectColor, new RectangleF(angle.Center.X - angle.Outer, angle.Center.Y - angle.Outer, angle.Outer * 2, angle.Outer * 2));
+                    g.SetHighQuality();
+                    pen.SetColor(rectColor);
+                    g.DrawEllipse(pen, new RectangleF(angle.Center.X - angle.Inner, angle.Center.Y - angle.Inner, angle.Inner * 2, angle.Inner * 2));
+                    g.DrawEllipse(pen, new RectangleF(angle.Center.X - angle.Outer, angle.Center.Y - angle.Outer, angle.Outer * 2, angle.Outer * 2));
                 }
                 else
                 {

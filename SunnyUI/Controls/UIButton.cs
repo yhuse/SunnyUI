@@ -384,8 +384,11 @@ namespace Sunny.UI
                 int sfMax = Math.Max(sf.Width, sf.Height);
                 int x = Width - 1 - 2 - sfMax;
                 int y = 1 + 1;
-                e.Graphics.FillEllipse(TipsColor, x - 1, y, sfMax, sfMax);
+
+                using var brush = new SolidBrush(TipsColor);
+                e.Graphics.FillEllipse(brush, x - 1, y, sfMax, sfMax);
                 e.Graphics.DrawString(TipsText, TempFont, TipsForeColor, new Rectangle(x, y, sfMax, sfMax), ContentAlignment.MiddleCenter);
+                e.Graphics.SetDefaultQuality();
             }
 
             if (Focused && ShowFocusLine)

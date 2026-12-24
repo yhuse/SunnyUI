@@ -645,6 +645,8 @@ namespace Sunny.UI
                 ImageSize = Image.Size;
 
             Color color = GetForeColor();
+            using var brush = new SolidBrush(color);
+            e.Graphics.SetHighQuality();
             switch (textImageRelation)
             {
                 case TextImageRelation.TextAboveImage:
@@ -662,7 +664,7 @@ namespace Sunny.UI
                                 bcColor = CircleHoverColor;
                             }
 
-                            e.Graphics.FillEllipse(bcColor, (Width - CircleSize) / 2.0f - 1, Height - Padding.Bottom - CircleSize - 1, CircleSize, CircleSize);
+                            e.Graphics.FillEllipse(brush.SetColor(bcColor), (Width - CircleSize) / 2.0f - 1, Height - Padding.Bottom - CircleSize - 1, CircleSize, CircleSize);
                             e.Graphics.DrawFontImage(Symbol, SymbolSize, SymbolColor, new Rectangle(0, Height - Padding.Bottom - CircleSize, Width, CircleSize), symbolOffset.X, symbolOffset.Y, SymbolRotate);
                         }
                         else if (Image != null)
@@ -685,7 +687,7 @@ namespace Sunny.UI
                                 bcColor = CircleHoverColor;
                             }
 
-                            e.Graphics.FillEllipse(bcColor, Padding.Left - 1, (Height - CircleSize) / 2.0f - 1, CircleSize, CircleSize);
+                            e.Graphics.FillEllipse(brush.SetColor(bcColor), Padding.Left - 1, (Height - CircleSize) / 2.0f - 1, CircleSize, CircleSize);
                             e.Graphics.DrawFontImage(Symbol, SymbolSize, SymbolColor, new Rectangle(Padding.Left, 0, CircleSize, Height), symbolOffset.X, symbolOffset.Y, SymbolRotate);
                         }
                         else if (Image != null)
@@ -712,7 +714,7 @@ namespace Sunny.UI
                                 bcColor = CircleHoverColor;
                             }
 
-                            e.Graphics.FillEllipse(bcColor, Width - Padding.Right - CircleSize - 1, (Height - CircleSize) / 2.0f - 1, CircleSize, CircleSize);
+                            e.Graphics.FillEllipse(brush.SetColor(bcColor), Width - Padding.Right - CircleSize - 1, (Height - CircleSize) / 2.0f - 1, CircleSize, CircleSize);
                             e.Graphics.DrawFontImage(Symbol, SymbolSize, SymbolColor, new Rectangle(Width - Padding.Right - CircleSize, 0, CircleSize, Height), symbolOffset.X, symbolOffset.Y, SymbolRotate);
                         }
                         else if (Image != null)
@@ -735,7 +737,7 @@ namespace Sunny.UI
                                 bcColor = CircleHoverColor;
                             }
 
-                            e.Graphics.FillEllipse(bcColor, (Width - CircleSize) / 2.0f - 1, Padding.Top - 1, CircleSize, CircleSize);
+                            e.Graphics.FillEllipse(brush.SetColor(bcColor), (Width - CircleSize) / 2.0f - 1, Padding.Top - 1, CircleSize, CircleSize);
                             e.Graphics.DrawFontImage(Symbol, SymbolSize, SymbolColor, new Rectangle(0, Padding.Top, Width, CircleSize), symbolOffset.X, symbolOffset.Y, SymbolRotate);
                         }
                         else if (Image != null)
@@ -757,9 +759,11 @@ namespace Sunny.UI
                 int sfMax = Math.Max(sf.Width, sf.Height);
                 int x = Width - 1 - 2 - sfMax;
                 int y = 1 + 1;
-                e.Graphics.FillEllipse(TipsColor, x - 1, y, sfMax, sfMax);
+                e.Graphics.FillEllipse(brush.SetColor(TipsColor), x - 1, y, sfMax, sfMax);
                 e.Graphics.DrawString(TipsText, TempFont, TipsForeColor, new Rectangle(x, y, sfMax, sfMax), ContentAlignment.MiddleCenter);
             }
+
+            e.Graphics.SetDefaultQuality();
         }
 
         [DefaultValue(null)]

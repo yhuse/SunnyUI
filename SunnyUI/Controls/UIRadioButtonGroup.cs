@@ -153,9 +153,11 @@ namespace Sunny.UI
             if (Items.Count == 0) return;
             InitRects();
 
+            using var brush = new SolidBrush(hoverColor);
             if (activeIndex >= 0 && CheckBoxRects.TryGetValue(activeIndex, out Rectangle boxRect))
             {
-                e.Graphics.FillRectangle(hoverColor, boxRect);
+                e.Graphics.SetDefaultQuality();
+                e.Graphics.FillRectangle(brush, boxRect);
             }
 
             int startX = StartPos.X;
@@ -178,18 +180,20 @@ namespace Sunny.UI
 
                 if (SelectedIndex == i)
                 {
-                    e.Graphics.FillEllipse(color, left, top, ImageSize, ImageSize);
+                    e.Graphics.SetHighQuality();
+                    e.Graphics.FillEllipse(brush.SetColor(color), left, top, ImageSize, ImageSize);
                     float pointSize = ImageSize - 4;
-                    e.Graphics.FillEllipse(BackColor.IsValid() ? BackColor : Color.White,
+                    e.Graphics.FillEllipse(brush.SetColor(BackColor.IsValid() ? BackColor : Color.White),
                         left + ImageSize / 2.0f - pointSize / 2.0f,
                         top + ImageSize / 2.0f - pointSize / 2.0f,
                         pointSize, pointSize);
 
                     pointSize = ImageSize - 8;
-                    e.Graphics.FillEllipse(color,
+                    e.Graphics.FillEllipse(brush.SetColor(color),
                         left + ImageSize / 2.0f - pointSize / 2.0f,
                         top + ImageSize / 2.0f - pointSize / 2.0f,
                         pointSize, pointSize);
+                    e.Graphics.SetDefaultQuality();
                 }
                 else
                 {

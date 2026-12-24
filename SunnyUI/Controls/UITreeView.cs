@@ -1197,6 +1197,10 @@ namespace Sunny.UI
                         }
 
                         var checkboxColor = ForeColor;
+                        e.Graphics.SetDefaultQuality();
+                        using var brush = new SolidBrush(UIColor.Blue);
+                        using var pen = new Pen(brush.Color);
+
                         if (e.Node != null)
                         {
                             if (e.Node == SelectedNode)
@@ -1209,7 +1213,7 @@ namespace Sunny.UI
                                     scf = Painter[e.Node].SelectedForeColor;
                                 }
 
-                                e.Graphics.FillRectangle(sc, new Rectangle(new Point(0, e.Node.Bounds.Y), new Size(Width, e.Node.Bounds.Height)));
+                                e.Graphics.FillRectangle(brush.SetColor(sc), new Rectangle(new Point(0, e.Node.Bounds.Y), new Size(Width, e.Node.Bounds.Height)));
                                 e.Graphics.DrawString(e.Node.Text, Font, scf, new Rectangle(drawLeft, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height), ContentAlignment.MiddleLeft);
                                 checkboxColor = SelectedForeColor;
                             }
@@ -1221,7 +1225,7 @@ namespace Sunny.UI
                                     hc = Painter[e.Node].HoverColor;
                                 }
 
-                                e.Graphics.FillRectangle(hc, new Rectangle(new Point(0, e.Node.Bounds.Y), new Size(Width, e.Node.Bounds.Height)));
+                                e.Graphics.FillRectangle(brush.SetColor(hc), new Rectangle(new Point(0, e.Node.Bounds.Y), new Size(Width, e.Node.Bounds.Height)));
                                 e.Graphics.DrawString(e.Node.Text, Font, ForeColor, new Rectangle(drawLeft, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height), ContentAlignment.MiddleLeft);
                             }
                             else
@@ -1234,7 +1238,7 @@ namespace Sunny.UI
                                     fcf = Painter[e.Node].ForeColor;
                                 }
 
-                                e.Graphics.FillRectangle(fc, new Rectangle(new Point(0, e.Node.Bounds.Y), new Size(Width, e.Node.Bounds.Height)));
+                                e.Graphics.FillRectangle(brush.SetColor(fc), new Rectangle(new Point(0, e.Node.Bounds.Y), new Size(Width, e.Node.Bounds.Height)));
                                 e.Graphics.DrawString(e.Node.Text, Font, fcf, new Rectangle(drawLeft, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height), ContentAlignment.MiddleLeft);
                             }
 
@@ -1262,7 +1266,8 @@ namespace Sunny.UI
                             {
                                 if (!e.Node.Checked)
                                 {
-                                    e.Graphics.DrawRectangle(checkboxColor,
+                                    e.Graphics.SetDefaultQuality();
+                                    e.Graphics.DrawRectangle(pen.SetColor(checkboxColor),
                                         new Rectangle(checkBoxLeft + 2, e.Bounds.Y + (ItemHeight - 12) / 2 - 1, 12, 12));
                                 }
                                 else
@@ -1277,7 +1282,7 @@ namespace Sunny.UI
                                     e.Graphics.SetHighQuality();
                                     e.Graphics.DrawLines(pn, CheckMarkLine);
                                     e.Graphics.SetDefaultQuality();
-                                    e.Graphics.DrawRectangle(checkboxColor, new Rectangle(checkBoxLeft + 2, e.Bounds.Y + (ItemHeight - 12) / 2 - 1, 12, 12));
+                                    e.Graphics.DrawRectangle(pen.SetColor(checkboxColor), new Rectangle(checkBoxLeft + 2, e.Bounds.Y + (ItemHeight - 12) / 2 - 1, 12, 12));
                                 }
 
                                 if (DicNodeStatus[e.Node.GetHashCode()])
@@ -1286,7 +1291,8 @@ namespace Sunny.UI
                                     //location.Offset(-29, 10);
                                     var location = new Point(checkBoxLeft + 5, e.Bounds.Y + (ItemHeight - 12) / 2 + 2);
                                     var size = new Size(7, 7);
-                                    e.Graphics.FillRectangle(checkboxColor, new Rectangle(location, size)); //这里绘制的是正方形
+                                    e.Graphics.SetDefaultQuality();
+                                    e.Graphics.FillRectangle(brush.SetColor(checkboxColor), new Rectangle(location, size)); //这里绘制的是正方形
 
                                 }
                             }
@@ -1359,10 +1365,9 @@ namespace Sunny.UI
                         {
                             if (ShowLinesEx)
                             {
-                                using var pen = new Pen(UIFontColor.Primary);
                                 e.Graphics.SetDefaultQuality();
-                                e.Graphics.FillRectangle(Color.White, new Rectangle(lineX - 4, lineY - 4, 8, 8));
-                                e.Graphics.DrawRectangle(pen, new Rectangle(lineX - 4, lineY - 4, 8, 8));
+                                e.Graphics.FillRectangle(brush.SetColor(Color.White), new Rectangle(lineX - 4, lineY - 4, 8, 8));
+                                e.Graphics.DrawRectangle(pen.SetColor(UIFontColor.Primary), new Rectangle(lineX - 4, lineY - 4, 8, 8));
                                 e.Graphics.DrawLine(pen, lineX - 2, lineY, lineX + 2, lineY);
                                 if (!e.Node.IsExpanded)
                                     e.Graphics.DrawLine(pen, lineX, lineY - 2, lineX, lineY + 2);

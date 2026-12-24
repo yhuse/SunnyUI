@@ -691,6 +691,7 @@ namespace Sunny.UI
                 }
             }
 
+            using var brush = new SolidBrush(TabBackColor);
             for (int index = 0; index <= TabCount - 1; index++)
             {
                 Rectangle TabRect = new Rectangle(GetTabRect(index).Location.X - 2, GetTabRect(index).Location.Y - 2, ItemSize.Width, ItemSize.Height);
@@ -713,12 +714,13 @@ namespace Sunny.UI
 
                 Size sf = TextRenderer.MeasureText(TabPages[index].Text, Font);
                 // 绘制标题
-                e.Graphics.FillRectangle(tabBackColor, TabRect);
+                e.Graphics.SetDefaultQuality();
+                e.Graphics.FillRectangle(brush.SetColor(tabBackColor), TabRect);
 
                 // 绘制背景
-                e.Graphics.FillRectangle(index == SelectedIndex ? TabSelectedColor : TabUnSelectedColor, TabRect);
+                e.Graphics.FillRectangle(brush.SetColor(index == SelectedIndex ? TabSelectedColor : TabUnSelectedColor), TabRect);
                 if (TabSelectedHighColorSize > 0 && index == SelectedIndex)
-                    e.Graphics.FillRectangle(TabSelectedHighColor, TabRect.Left, TabRect.Height - TabSelectedHighColorSize, TabRect.Width, TabSelectedHighColorSize);
+                    e.Graphics.FillRectangle(brush.SetColor(TabSelectedHighColor), TabRect.Left, TabRect.Height - TabSelectedHighColorSize, TabRect.Width, TabSelectedHighColorSize);
 
                 //e.Graphics.DrawString(TabPages[index].Text, Font, index == SelectedIndex ? tabSelectedForeColor : TabUnSelectedForeColor,
                 //    new Rectangle(TabRect.Left + textLeft, TabRect.Top, TabRect.Width, TabRect.Height), ContentAlignment.MiddleLeft);
@@ -765,8 +767,10 @@ namespace Sunny.UI
                     int x = TabRect.Width - 1 - 2 - sfMax;
                     if (showActiveCloseButton || ShowCloseButton) x -= 24;
                     int y = 1 + 1;
-                    e.Graphics.FillEllipse(TipsColor, TabRect.Left + x - 1, y, sfMax, sfMax);
+                    e.Graphics.SetHighQuality();
+                    e.Graphics.FillEllipse(brush.SetColor(TipsColor), TabRect.Left + x - 1, y, sfMax, sfMax);
                     e.Graphics.DrawString(TipsText, TempFont, TipsForeColor, new Rectangle(TabRect.Left + x, y, sfMax, sfMax), ContentAlignment.MiddleCenter);
+                    e.Graphics.SetDefaultQuality();
                 }
 
                 if (index <= TabCount - 2 && ShowTabDivider)

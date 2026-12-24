@@ -297,19 +297,20 @@ namespace Sunny.UI
             base.OnPaint(e);
             int w = Width;
             int h = Height;
-
+            using var brush = new SolidBrush(BackColor);
+            e.Graphics.SetDefaultQuality();
             //背景
-            e.Graphics.FillRectangle(BackColor, 0, 0, w, h);
+            e.Graphics.FillRectangle(brush, 0, 0, w, h);
             //外边框
-            e.Graphics.FillRectangle(BorderColor, 0, 0, w, BorderWidth);
-            e.Graphics.FillRectangle(BorderColor, 0, h - BorderWidth, w, BorderWidth);
-            e.Graphics.FillRectangle(BorderColor, 0, 0, BorderWidth, h);
-            e.Graphics.FillRectangle(BorderColor, w - BorderWidth, 0, BorderWidth, h);
+            e.Graphics.FillRectangle(brush.SetColor(BorderColor), 0, 0, w, BorderWidth);
+            e.Graphics.FillRectangle(brush, 0, h - BorderWidth, w, BorderWidth);
+            e.Graphics.FillRectangle(brush, 0, 0, BorderWidth, h);
+            e.Graphics.FillRectangle(brush, w - BorderWidth, 0, BorderWidth, h);
             //内边框
-            e.Graphics.FillRectangle(BorderInColor, BorderWidth, BorderWidth, w - BorderWidth * 2, BorderInWidth);
-            e.Graphics.FillRectangle(BorderInColor, BorderWidth, BorderWidth, BorderInWidth, h - BorderWidth * 2);
-            e.Graphics.FillRectangle(BorderInColor, BorderWidth, h - BorderWidth - BorderInWidth, w - BorderWidth * 2, BorderInWidth);
-            e.Graphics.FillRectangle(BorderInColor, w - BorderWidth - BorderInWidth, BorderWidth, BorderInWidth, h - BorderWidth * 2);
+            e.Graphics.FillRectangle(brush.SetColor(BorderInColor), BorderWidth, BorderWidth, w - BorderWidth * 2, BorderInWidth);
+            e.Graphics.FillRectangle(brush, BorderWidth, BorderWidth, BorderInWidth, h - BorderWidth * 2);
+            e.Graphics.FillRectangle(brush, BorderWidth, h - BorderWidth - BorderInWidth, w - BorderWidth * 2, BorderInWidth);
+            e.Graphics.FillRectangle(brush, w - BorderWidth - BorderInWidth, BorderWidth, BorderInWidth, h - BorderWidth * 2);
 
             int wc = CharCount * 5 + CharCount + 1;
             int hc = 7;
@@ -318,7 +319,7 @@ namespace Sunny.UI
                 for (int j = 0; j < hc; j++)
                 {
                     e.Graphics.FillRectangle(
-                        LedBackColor,
+                        brush.SetColor(LedBackColor),
                         BorderWidth + BorderInWidth + IntervalH + (IntervalOn + IntervalIn) * i,
                         BorderWidth + BorderInWidth + IntervalV + (IntervalOn + IntervalIn) * j,
                         IntervalOn,
@@ -345,7 +346,7 @@ namespace Sunny.UI
                         if (bon)
                         {
                             e.Graphics.FillRectangle(
-                                ForeColor,
+                                brush.SetColor(ForeColor),
                                 btStart,
                                 BorderWidth + BorderInWidth + IntervalV + (IntervalOn + IntervalIn) * j,
                                 IntervalOn,

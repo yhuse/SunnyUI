@@ -715,6 +715,8 @@ namespace Sunny.UI
                     }
                 }
 
+                using var brush = new SolidBrush(SelectedColor);
+                e.Graphics.SetDefaultQuality();
                 if (e.Node == SelectedNode)
                 {
                     if (SelectedColorGradient)
@@ -725,7 +727,7 @@ namespace Sunny.UI
                     }
                     else
                     {
-                        e.Graphics.FillRectangle(SelectedColor, new Rectangle(new Point(0, e.Node.Bounds.Y), new Size(Width, e.Node.Bounds.Height)));
+                        e.Graphics.FillRectangle(brush, new Rectangle(new Point(0, e.Node.Bounds.Y), new Size(Width, e.Node.Bounds.Height)));
                     }
 
                     if (NodeTextAlign == NodeTextAlign.Left)
@@ -735,11 +737,11 @@ namespace Sunny.UI
                     if (NodeTextAlign == NodeTextAlign.Center)
                         e.Graphics.DrawString(e.Node.Text, Font, SelectedForeColor, new Rectangle(e.Bounds.X, e.Bounds.Y, e.Bounds.Width, ItemHeight), ContentAlignment.MiddleCenter);
 
-                    e.Graphics.FillRectangle(SelectedHighColor, new Rectangle(0, e.Bounds.Y, 4, e.Bounds.Height));
+                    e.Graphics.FillRectangle(brush.SetColor(SelectedHighColor), new Rectangle(0, e.Bounds.Y, 4, e.Bounds.Height));
                 }
                 else if (e.Node == CurrentNode && (e.State & TreeNodeStates.Hot) != 0)
                 {
-                    e.Graphics.FillRectangle(HoverColor, new Rectangle(new Point(0, e.Node.Bounds.Y), new Size(Width, e.Node.Bounds.Height)));
+                    e.Graphics.FillRectangle(brush.SetColor(HoverColor), new Rectangle(new Point(0, e.Node.Bounds.Y), new Size(Width, e.Node.Bounds.Height)));
 
                     if (NodeTextAlign == NodeTextAlign.Left)
                         e.Graphics.DrawString(e.Node.Text, Font, ForeColor, new Rectangle(drawLeft, e.Bounds.Y, e.Bounds.Width - drawLeft, ItemHeight), ContentAlignment.MiddleLeft);
@@ -756,7 +758,7 @@ namespace Sunny.UI
                         color = SecondBackColor;
                     }
 
-                    e.Graphics.FillRectangle(color, new Rectangle(new Point(0, e.Node.Bounds.Y), new Size(Width, e.Node.Bounds.Height)));
+                    e.Graphics.FillRectangle(brush.SetColor(color), new Rectangle(new Point(0, e.Node.Bounds.Y), new Size(Width, e.Node.Bounds.Height)));
 
                     if (NodeTextAlign == NodeTextAlign.Left)
                         e.Graphics.DrawString(e.Node.Text, Font, ForeColor, new Rectangle(drawLeft, e.Bounds.Y, e.Bounds.Width - drawLeft, ItemHeight), ContentAlignment.MiddleLeft);
@@ -839,19 +841,21 @@ namespace Sunny.UI
                     if (TreeNodeSymbols.ContainsKey(e.Node)) tipsLeft -= TreeNodeSymbols[e.Node].Count * 30;
                     int tipsTop = e.Bounds.Y + (ItemHeight - sfMax) / 2;
 
+                    e.Graphics.SetHighQuality();
                     if (MenuHelper[e.Node] != null)
                     {
                         if (MenuHelper[e.Node].TipsCustom)
                         {
-                            e.Graphics.FillEllipse(MenuHelper[e.Node].TipsBackColor, tipsLeft - 1, tipsTop, sfMax, sfMax);
+                            e.Graphics.FillEllipse(brush.SetColor(MenuHelper[e.Node].TipsBackColor), tipsLeft - 1, tipsTop, sfMax, sfMax);
                             e.Graphics.DrawString(MenuHelper.GetTipsText(e.Node), TempFont, MenuHelper[e.Node].TipsForeColor, new Rectangle(tipsLeft, tipsTop, sfMax, sfMax), ContentAlignment.MiddleCenter);
                         }
                         else
                         {
-                            e.Graphics.FillEllipse(TipsColor, tipsLeft - 1, tipsTop, sfMax, sfMax);
+                            e.Graphics.FillEllipse(brush.SetColor(TipsColor), tipsLeft - 1, tipsTop, sfMax, sfMax);
                             e.Graphics.DrawString(MenuHelper.GetTipsText(e.Node), TempFont, TipsForeColor, new Rectangle(tipsLeft, tipsTop, sfMax, sfMax), ContentAlignment.MiddleCenter);
                         }
                     }
+                    e.Graphics.SetDefaultQuality();
                 }
             }
 

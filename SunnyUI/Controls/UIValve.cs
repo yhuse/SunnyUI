@@ -210,6 +210,7 @@ namespace Sunny.UI
             Color[] colors;
             Point pt1, pt2, pt3, pt4;
             using SolidBrush brush = new SolidBrush(UIColor.Blue);
+            using Pen pen = new Pen(rectColor);
 
             switch (direction)
             {
@@ -234,30 +235,31 @@ namespace Sunny.UI
                         e.Graphics.DrawImage(bmp, new Rectangle(Width - w - 8, -5, w, Height + 50), new Rectangle(0, 5, w, Height + 20), GraphicsUnit.Pixel);
                     }
 
-                    e.Graphics.DrawRectangle(RectColor, new Rectangle(Width - pipeSize - 8, 0, pipeSize - 1, Height - 1));
+                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.DrawRectangle(pen.SetColor(RectColor), new Rectangle(Width - pipeSize - 8, 0, pipeSize - 1, Height - 1));
 
                     rect = new Rectangle(Width - pipeSize - 8 - 2, 4, pipeSize + 4, 6);
-                    e.Graphics.FillRectangle(rectColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(rectColor), rect);
 
                     rect = new Rectangle(Width - pipeSize - 8 - 2, Height - 4 - 6, pipeSize + 4, 6);
-                    e.Graphics.FillRectangle(rectColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(rectColor), rect);
 
                     rect = new Rectangle(Width - pipeSize - 8 - 14, Height / 2 - 2, 14, 4);
-                    e.Graphics.FillRectangle(rectColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(rectColor), rect);
 
                     rect = new Rectangle(Width - pipeSize - 8 - 14 - 10, Height / 2 - 14, 10, 27);
-                    e.Graphics.FillRectangle(valveColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(valveColor), rect);
 
                     colors = Color.White.GradientColors(valveColor, 14);
                     rect = new Rectangle(Width - pipeSize - 8 - 14 - 10, Height / 2 - 14 + 4, 10, 4);
-                    e.Graphics.FillRectangle(colors[4], rect);
+                    e.Graphics.FillRectangle(brush.SetColor(colors[4]), rect);
                     rect = new Rectangle(Width - pipeSize - 8 - 14 - 10, Height / 2 - 14 + 12, 10, 4);
-                    e.Graphics.FillRectangle(colors[4], rect);
+                    e.Graphics.FillRectangle(brush.SetColor(colors[4]), rect);
                     rect = new Rectangle(Width - pipeSize - 8 - 14 - 10, Height / 2 - 14 + 20, 10, 4);
-                    e.Graphics.FillRectangle(colors[4], rect);
+                    e.Graphics.FillRectangle(brush.SetColor(colors[4]), rect);
 
                     rect = new Rectangle(Width - pipeSize - 8 - 14 - 10, Height / 2 - 14, 10, 27);
-                    e.Graphics.DrawRectangle(valveColor, rect);
+                    e.Graphics.DrawRectangle(pen.SetColor(valveColor), rect);
 
                     pt1 = new Point(Width - pipeSize - 8 - 7, Height / 2 - 5);
                     pt2 = new Point(Width - pipeSize - 8 + 2, Height / 2 - 5 - 5);
@@ -289,30 +291,31 @@ namespace Sunny.UI
                         e.Graphics.DrawImage(bmp, new Rectangle(-5, w + 8, Width + 50, w), new Rectangle(5, 0, Width + 20, w), GraphicsUnit.Pixel);
                     }
 
-                    e.Graphics.DrawRectangle(RectColor, new Rectangle(0, 8, Width - 1, pipeSize - 1));
+                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.DrawRectangle(pen.SetColor(RectColor), new Rectangle(0, 8, Width - 1, pipeSize - 1));
 
                     rect = new Rectangle(4, 8 - 2, 6, pipeSize + 4);
-                    e.Graphics.FillRectangle(rectColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(rectColor), rect);
 
                     rect = new Rectangle(Width - 4 - 6, 8 - 2, 6, pipeSize + 4);
-                    e.Graphics.FillRectangle(rectColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(rectColor), rect);
 
                     rect = new Rectangle(Width / 2 - 2, pipeSize + 8, 4, 14);
-                    e.Graphics.FillRectangle(rectColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(rectColor), rect);
 
                     rect = new Rectangle(Width / 2 - 14, pipeSize + 8 + 10 + 4, 27, 10);
-                    e.Graphics.FillRectangle(valveColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(valveColor), rect);
 
                     colors = Color.White.GradientColors(valveColor, 14);
                     rect = new Rectangle(Width / 2 - 14 + 4, pipeSize + 8 + 10 + 4, 4, 10);
-                    e.Graphics.FillRectangle(colors[4], rect);
+                    e.Graphics.FillRectangle(brush.SetColor(colors[4]), rect);
                     rect = new Rectangle(Width / 2 - 14 + 12, pipeSize + 8 + 10 + 4, 4, 10);
-                    e.Graphics.FillRectangle(colors[4], rect);
+                    e.Graphics.FillRectangle(brush.SetColor(colors[4]), rect);
                     rect = new Rectangle(Width / 2 - 14 + 20, pipeSize + 8 + 10 + 4, 4, 10);
-                    e.Graphics.FillRectangle(colors[4], rect);
+                    e.Graphics.FillRectangle(brush.SetColor(colors[4]), rect);
 
                     rect = new Rectangle(Width / 2 - 14, pipeSize + 8 + 10 + 4, 27, 10);
-                    e.Graphics.DrawRectangle(valveColor, rect);
+                    e.Graphics.DrawRectangle(pen.SetColor(valveColor), rect);
 
                     pt1 = new Point(Width / 2 - 5, pipeSize + 8 + 7);
                     pt2 = new Point(Width / 2 - 5 - 5, pipeSize + 8 - 2);
@@ -343,30 +346,31 @@ namespace Sunny.UI
                         e.Graphics.DrawImage(bmp, new Rectangle(w + 8, -5, w, Height + 50), new Rectangle(0, 5, w, Height + 20), GraphicsUnit.Pixel);
                     }
 
-                    e.Graphics.DrawRectangle(RectColor, new Rectangle(8, 0, pipeSize - 1, Height - 1));
+                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.DrawRectangle(pen.SetColor(RectColor), new Rectangle(8, 0, pipeSize - 1, Height - 1));
 
                     rect = new Rectangle(8 - 2, 4, pipeSize + 4, 6);
-                    e.Graphics.FillRectangle(rectColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(rectColor), rect);
 
                     rect = new Rectangle(8 - 2, Height - 4 - 6, pipeSize + 4, 6);
-                    e.Graphics.FillRectangle(rectColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(rectColor), rect);
 
                     rect = new Rectangle(pipeSize + 8, Height / 2 - 2, 14, 4);
-                    e.Graphics.FillRectangle(rectColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(rectColor), rect);
 
                     rect = new Rectangle(pipeSize + 8 + 10 + 4, Height / 2 - 14, 10, 27);
-                    e.Graphics.FillRectangle(valveColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(valveColor), rect);
 
                     colors = Color.White.GradientColors(valveColor, 14);
                     rect = new Rectangle(pipeSize + 8 + 10 + 4, Height / 2 - 14 + 4, 10, 4);
-                    e.Graphics.FillRectangle(colors[4], rect);
+                    e.Graphics.FillRectangle(brush.SetColor(colors[4]), rect);
                     rect = new Rectangle(pipeSize + 8 + 10 + 4, Height / 2 - 14 + 12, 10, 4);
-                    e.Graphics.FillRectangle(colors[4], rect);
+                    e.Graphics.FillRectangle(brush.SetColor(colors[4]), rect);
                     rect = new Rectangle(pipeSize + 8 + 10 + 4, Height / 2 - 14 + 20, 10, 4);
-                    e.Graphics.FillRectangle(colors[4], rect);
+                    e.Graphics.FillRectangle(brush.SetColor(colors[4]), rect);
 
                     rect = new Rectangle(pipeSize + 8 + 10 + 4, Height / 2 - 14, 10, 27);
-                    e.Graphics.DrawRectangle(valveColor, rect);
+                    e.Graphics.DrawRectangle(pen.SetColor(valveColor), rect);
 
                     pt1 = new Point(pipeSize + 8 + 7, Height / 2 - 5);
                     pt2 = new Point(pipeSize + 8 - 2, Height / 2 - 5 - 5);
@@ -396,30 +400,31 @@ namespace Sunny.UI
                         e.Graphics.DrawImage(bmp, new Rectangle(-5, Height - w - 8, Width + 50, w), new Rectangle(5, 0, Width + 20, w), GraphicsUnit.Pixel);
                     }
 
-                    e.Graphics.DrawRectangle(RectColor, new Rectangle(0, Height - pipeSize - 8, Width - 1, pipeSize - 1));
+                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.DrawRectangle(pen.SetColor(RectColor), new Rectangle(0, Height - pipeSize - 8, Width - 1, pipeSize - 1));
 
                     rect = new Rectangle(4, Height - pipeSize - 8 - 2, 6, pipeSize + 4);
-                    e.Graphics.FillRectangle(rectColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(rectColor), rect);
 
                     rect = new Rectangle(Width - 4 - 6, Height - pipeSize - 8 - 2, 6, pipeSize + 4);
-                    e.Graphics.FillRectangle(rectColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(rectColor), rect);
 
                     rect = new Rectangle(Width / 2 - 2, Height - pipeSize - 8 - 14, 4, 14);
-                    e.Graphics.FillRectangle(rectColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(rectColor), rect);
 
                     rect = new Rectangle(Width / 2 - 14, Height - pipeSize - 8 - 14 - 10, 27, 10);
-                    e.Graphics.FillRectangle(valveColor, rect);
+                    e.Graphics.FillRectangle(brush.SetColor(valveColor), rect);
 
                     colors = Color.White.GradientColors(valveColor, 14);
                     rect = new Rectangle(Width / 2 - 14 + 4, Height - pipeSize - 8 - 14 - 10, 4, 10);
-                    e.Graphics.FillRectangle(colors[4], rect);
+                    e.Graphics.FillRectangle(brush.SetColor(colors[4]), rect);
                     rect = new Rectangle(Width / 2 - 14 + 12, Height - pipeSize - 8 - 14 - 10, 4, 10);
-                    e.Graphics.FillRectangle(colors[4], rect);
+                    e.Graphics.FillRectangle(brush.SetColor(colors[4]), rect);
                     rect = new Rectangle(Width / 2 - 14 + 20, Height - pipeSize - 8 - 14 - 10, 4, 10);
-                    e.Graphics.FillRectangle(colors[4], rect);
+                    e.Graphics.FillRectangle(brush.SetColor(colors[4]), rect);
 
                     rect = new Rectangle(Width / 2 - 14, Height - pipeSize - 8 - 14 - 10, 27, 10);
-                    e.Graphics.DrawRectangle(valveColor, rect);
+                    e.Graphics.DrawRectangle(pen.SetColor(valveColor), rect);
 
                     pt1 = new Point(Width / 2 - 5, Height - pipeSize - 8 - 7);
                     pt2 = new Point(Width / 2 - 5 - 5, Height - pipeSize - 8 + 2);

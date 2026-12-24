@@ -102,7 +102,7 @@ namespace Sunny.UI
         {
             if (Option == null) return;
             DrawTitle(g, Option.Title);
-            DrawSeries(g, Option.Series, brush);
+            DrawSeries(g, Option.Series, pen, brush);
             DrawLegend(g, Option.Legend, pen, brush);
         }
 
@@ -159,7 +159,7 @@ namespace Sunny.UI
             }
         }
 
-        private void DrawSeries(Graphics g, List<UIPieSeries> series, SolidBrush brush)
+        private void DrawSeries(Graphics g, List<UIPieSeries> series, Pen pen, SolidBrush brush)
         {
             if (series == null || series.Count == 0) return;
 
@@ -168,7 +168,9 @@ namespace Sunny.UI
                 if (series.Count > 0)
                 {
                     RectangleF rect = GetSeriesRect(series[0]);
-                    g.DrawEllipse(Color.Red, rect);
+                    g.SetHighQuality();
+                    g.DrawEllipse(pen.SetColor(Color.Red), rect);
+                    g.SetDefaultQuality();
                 }
 
                 return;

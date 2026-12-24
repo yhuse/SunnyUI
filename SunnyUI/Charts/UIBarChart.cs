@@ -454,7 +454,7 @@ namespace Sunny.UI
 
             if (Option.ToolTip != null && Option.ToolTip.AxisPointer.Type == UIAxisPointerType.Shadow) DrawToolTip(g, pen, brush);
 
-            DrawSeries(g, Option.Series);
+            DrawSeries(g, Option.Series, pen, brush);
             DrawAxis(g, pen, brush);
             DrawTitle(g, Option.Title);
             if (Option.ToolTip != null && Option.ToolTip.AxisPointer.Type == UIAxisPointerType.Line) DrawToolTip(g, pen, brush);
@@ -606,18 +606,17 @@ namespace Sunny.UI
         /// <summary>
         /// 绘制序列
         /// </summary>
-        /// <param name="g">绘制图面</param>
-        /// <param name="series">序列</param>
-        protected virtual void DrawSeries(Graphics g, List<UIBarSeries> series)
+        protected virtual void DrawSeries(Graphics g, List<UIBarSeries> series, Pen pen, SolidBrush brush)
         {
             if (series == null || series.Count == 0) return;
             using var TempFont = Font.DPIScaleFont(UIStyles.DefaultSubFontSize);
+            g.SetDefaultQuality();
             for (int i = 0; i < Bars.Count; i++)
             {
                 var bars = Bars[i];
                 foreach (var info in bars)
                 {
-                    g.FillRectangle(info.Color, info.Rect);
+                    g.FillRectangle(brush.SetColor(info.Color), info.Rect);
 
                     if (Option.ShowValue)
                     {

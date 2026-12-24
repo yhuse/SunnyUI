@@ -1282,7 +1282,8 @@ namespace Sunny.UI
 
                 if (days[i].DateString() == date.DateString())
                 {
-                    e.Graphics.DrawRectangle(b1.FillPressColor, new Rectangle(left + 1, top + 30 * SizeMultiple + 1, width - 2, height - 2));
+                    e.Graphics.SetDefaultQuality();
+                    e.Graphics.DrawRectangle(pen.SetColor(b1.FillPressColor), new Rectangle(left + 1, top + 30 * SizeMultiple + 1, width - 2, height - 2));
                 }
 
                 if (!maxDrawer)
@@ -1299,10 +1300,12 @@ namespace Sunny.UI
             if (ShowToday)
             {
                 using Font SubFont = this.Font.DPIScaleFont(SizeMultiple == 1 ? 10.5f : 15.75f);
-                e.Graphics.FillRectangle(p3.FillColor, p3.Width - width * 4 + 1, p3.Height - height + 1, width * 4 - 2, height - 2);
+                using var brush = new SolidBrush(p3.FillColor);
+                e.Graphics.SetDefaultQuality();
+                e.Graphics.FillRectangle(brush, p3.Width - width * 4 + 1, p3.Height - height + 1, width * 4 - 2, height - 2);
                 e.Graphics.DrawString(UIStyles.CurrentResources.Today + "  " + DateTime.Now.DateString(), SubFont, isToday ? b1.FillPressColor : Color.DarkGray, new Rectangle(p3.Width - width * 4, p3.Height - height - 1, Width, height), ContentAlignment.MiddleLeft);
                 SizeF sf = TextRenderer.MeasureText(UIStyles.CurrentResources.Today, SubFont);
-                e.Graphics.DrawRectangle(b1.FillPressColor, new Rectangle(p3.Width - width * 4 + 1, p3.Height - height + 1, (int)sf.Width - 2, height - 4));
+                e.Graphics.DrawRectangle(pen.SetColor(b1.FillPressColor), new Rectangle(p3.Width - width * 4 + 1, p3.Height - height + 1, (int)sf.Width - 2, height - 4));
             }
         }
 

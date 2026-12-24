@@ -143,11 +143,13 @@ namespace Sunny.UI
             int top = (Height - lineHeight * 5) / 2;
             int bottom = top + lineHeight * 5;
 
+            e.Graphics.SetDefaultQuality();
+            using var brush = new SolidBrush(UIColor.Blue);
             for (int i = 1; i <= 5; i++)
             {
                 Color color = level >= i ? onColor : offColor;
                 top = bottom - lineHeight * i;
-                e.Graphics.FillRectangle(color, left, top, lineWidth, lineHeight * i);
+                e.Graphics.FillRectangle(brush.SetColor(color), left, top, lineWidth, lineHeight * i);
                 left += lineWidth + lineInterval;
             }
         }

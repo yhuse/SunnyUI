@@ -11,7 +11,9 @@ namespace Sunny.UI.Demo
 
         private void UIFlowItem_Paint(object sender, System.Windows.Forms.PaintEventArgs e)
         {
-            e.Graphics.FillEllipse(Color.Lime, new Rectangle(10, 10, 20, 20));
+            using SolidBrush brush = new SolidBrush(Color.Lime);
+            e.Graphics.SetHighQuality();
+            e.Graphics.FillEllipse(brush, new Rectangle(10, 10, 20, 20));
             e.Graphics.DrawString(Text, Font, ForeColor, new Rectangle(35, 0, Width, 40), ContentAlignment.MiddleLeft);
             e.Graphics.SetDefaultQuality();
             Pen pen = new Pen(ForeColor);

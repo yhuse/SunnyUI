@@ -212,18 +212,17 @@ namespace Sunny.UI
             if (TitleTop == 0 && Text.IsValid()) Text = "";
             if (Items.Count == 0) return;
             InitRects();
+            using Pen pen = new Pen(UIColor.White);
+            using SolidBrush brush = new SolidBrush(UIColor.Blue);
 
             if (activeIndex >= 0 && CheckBoxRects.TryGetValue(activeIndex, out Rectangle boxRect))
             {
-                e.Graphics.FillRectangle(hoverColor, boxRect);
+                e.Graphics.SetDefaultQuality();
+                e.Graphics.FillRectangle(brush.SetColor(hoverColor), boxRect);
             }
 
             int startX = StartPos.X;
             int startY = TitleTop + StartPos.Y;
-
-            using Pen pen = new Pen(UIColor.White);
-            using SolidBrush brush = new SolidBrush(UIColor.Blue);
-
             for (int i = 0; i < Items.Count; i++)
             {
                 string text = Items[i].ToString();

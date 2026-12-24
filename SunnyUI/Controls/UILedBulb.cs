@@ -172,7 +172,9 @@ namespace Sunny.UI
 
             // Draw the background ellipse
             var rectangle = new Rectangle(Padding.Left, Padding.Top, diameter, diameter);
-            g.FillEllipse(darkColor, rectangle);
+            using var brush = new SolidBrush(darkColor);
+            g.SetHighQuality();
+            g.FillEllipse(brush, rectangle);
 
             // Draw the glow gradient
             using var path = new GraphicsPath();

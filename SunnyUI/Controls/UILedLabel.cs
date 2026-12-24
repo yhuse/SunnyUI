@@ -103,6 +103,8 @@ namespace Sunny.UI
             }
 
             int idx = 0;
+            using var brush = new SolidBrush(ForeColor);
+            e.Graphics.SetDefaultQuality();
             foreach (char c in Text)
             {
                 float charStart = left + (IntervalOn + IntervalIn) * 6 * idx;
@@ -118,7 +120,7 @@ namespace Sunny.UI
                         bool bon = array[7 - j];
                         if (bon)
                         {
-                            e.Graphics.FillRectangle(ForeColor, btStart, top + (IntervalOn + IntervalIn) * j, IntervalOn, IntervalOn);
+                            e.Graphics.FillRectangle(brush, btStart, top + (IntervalOn + IntervalIn) * j, IntervalOn, IntervalOn);
                         }
                     }
                 }

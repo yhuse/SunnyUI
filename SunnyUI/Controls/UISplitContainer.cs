@@ -366,8 +366,9 @@ namespace Sunny.UI
 
             Rectangle rect = SplitterRectangle;
             bool bHorizontal = Orientation == Orientation.Horizontal;
-
-            e.Graphics.FillRectangle(BarColor, rect);
+            using var brush = new SolidBrush(BarColor);
+            e.Graphics.SetDefaultQuality();
+            e.Graphics.FillRectangle(brush, rect);
             if (_collapsePanel == UICollapsePanel.None)
             {
                 return;

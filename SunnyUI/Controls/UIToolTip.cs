@@ -208,8 +208,11 @@ namespace Sunny.UI
         private void ToolTipExDraw(object sender, DrawToolTipEventArgs e)
         {
             var bounds = new Rectangle(e.Bounds.Left, e.Bounds.Top, e.Bounds.Width - 1, e.Bounds.Height - 1);
-            e.Graphics.FillRectangle(BackColor, bounds);
-            e.Graphics.DrawRectangle(RectColor, bounds);
+            using var pen = new Pen(RectColor);
+            using var brush = new SolidBrush(BackColor);
+            e.Graphics.SetDefaultQuality();
+            e.Graphics.FillRectangle(brush, bounds);
+            e.Graphics.DrawRectangle(pen, bounds);
             using var TempFont = Font.DPIScaleFont(Font.Size);
             using var TempTitleFont = TitleFont.DPIScaleFont(TitleFont.Size);
 
@@ -235,7 +238,7 @@ namespace Sunny.UI
 
                 if (titleSize.Height > 0)
                 {
-                    using var pen = new Pen(ForeColor);
+                    pen.SetColor(ForeColor);
                     e.Graphics.SetDefaultQuality();
                     e.Graphics.DrawLine(pen, symbolWidth == 0 ? 5 : symbolWidth + 5, 5 + titleSize.Height + 3,
                         e.Bounds.Width - 5, 5 + titleSize.Height + 3);

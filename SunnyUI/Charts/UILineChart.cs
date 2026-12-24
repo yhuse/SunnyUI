@@ -300,7 +300,7 @@ namespace Sunny.UI
             DrawAxis(g, pen, brush);
             DrawAxisScales(g);
             DrawPointSymbols(g);
-            DrawOther(g);
+            DrawOther(g, pen, brush);
 
             if (MousePoint.InRect(DrawRect))
             {
@@ -599,7 +599,8 @@ namespace Sunny.UI
                     points.AddRange(lineSeries.Points);
                     points.Add(new PointF(lineSeries.Points[series.Points.Count - 1].X, lineSeries.YOffsetPos));
                     using var path = points.ToArray().Path();
-                    g.FillPath(color, path);
+                    g.SetHighQuality();
+                    g.FillPath(brush.SetColor(color), path);
                     g.SetDefaultQuality();
                     g.DrawLine(pen.SetColor(color), points[0], points[points.Count - 1]);
                     points.Clear();
@@ -1364,46 +1365,46 @@ namespace Sunny.UI
             IsMouseDown = false;
         }
 
-        protected virtual void DrawOther(Graphics g)
+        protected virtual void DrawOther(Graphics g, Pen pen, SolidBrush brush)
         {
             if (IsMouseDown)
             {
                 Color color = Color.FromArgb(50, UIColor.Blue);
-
+                g.SetDefaultQuality();
 
                 switch (MouseDownType)
                 {
                     case UILineChartMouseDownType.Zoom:
-                        g.FillRectangle(color,
+                        g.FillRectangle(brush.SetColor(color),
                             Math.Min(StartPoint.X, StopPoint.X),
                             Math.Min(StartPoint.Y, StopPoint.Y),
                             Math.Abs(StopPoint.X - StartPoint.X),
                             Math.Abs(StopPoint.Y - StartPoint.Y));
-                        g.DrawRectangle(UIColor.Blue,
+                        g.DrawRectangle(pen.SetColor(UIColor.Blue),
                             Math.Min(StartPoint.X, StopPoint.X),
                             Math.Min(StartPoint.Y, StopPoint.Y),
                             Math.Abs(StopPoint.X - StartPoint.X),
                             Math.Abs(StopPoint.Y - StartPoint.Y));
                         break;
                     case UILineChartMouseDownType.XArea:
-                        g.FillRectangle(color,
+                        g.FillRectangle(brush.SetColor(color),
                             Math.Min(StartPoint.X, StopPoint.X),
                             Option.Grid.Top,
                             Math.Abs(StopPoint.X - StartPoint.X),
                             DrawSize.Height);
-                        g.DrawRectangle(UIColor.Blue,
+                        g.DrawRectangle(pen.SetColor(UIColor.Blue),
                             Math.Min(StartPoint.X, StopPoint.X),
                             Option.Grid.Top,
                             Math.Abs(StopPoint.X - StartPoint.X),
                             DrawSize.Height);
                         break;
                     case UILineChartMouseDownType.YArea:
-                        g.FillRectangle(color,
+                        g.FillRectangle(brush.SetColor(color),
                             Option.Grid.Left,
                             Math.Min(StartPoint.Y, StopPoint.Y),
                              DrawSize.Width,
                             Math.Abs(StopPoint.Y - StartPoint.Y));
-                        g.DrawRectangle(UIColor.Blue,
+                        g.DrawRectangle(pen.SetColor(UIColor.Blue),
                             Option.Grid.Left,
                             Math.Min(StartPoint.Y, StopPoint.Y),
                              DrawSize.Width,

@@ -110,7 +110,9 @@ namespace Sunny.UI
         /// <param name="e">»æÍ¼²ÎÊý</param>
         protected override void OnPaint(PaintEventArgs e)
         {
-            e.Graphics.FillRectangle(BackColor, ClientRectangle);
+            using var brush = new SolidBrush(BackColor);
+            e.Graphics.SetDefaultQuality();
+            e.Graphics.FillRectangle(brush, ClientRectangle);
 
             RectangleF lr = ClientRectangleF;
             UIColorUtil.DrawFrame(e.Graphics, lr, 6, m_frameColor);
