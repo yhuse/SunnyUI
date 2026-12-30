@@ -26,9 +26,9 @@ namespace Sunny.UI.Demo
             gradientBrush.CenterPoint = new PointF(18, 18);
             gradientBrush.CenterColor = Color.White;
             gradientBrush.SurroundColors = surroundColor;
-            e.Graphics.SetHighQuality();
+            e.Graphics.Smooth();
             e.Graphics.FillPath(gradientBrush, CirclePath);
-            e.Graphics.SetDefaultQuality();
+            e.Graphics.Default();
         }
 
         private void timer1_Tick(object sender, System.EventArgs e)
